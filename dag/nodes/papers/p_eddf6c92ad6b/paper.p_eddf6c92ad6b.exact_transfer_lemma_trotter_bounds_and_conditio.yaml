@@ -1,0 +1,30 @@
+id: paper.p_eddf6c92ad6b.exact_transfer_lemma_trotter_bounds_and_conditio
+kind: theorem
+title: Exact-transfer lemma, Trotter bounds and conditional Theorem 1
+statement: 'Induction therefore proves circuit transfer, including entangled inputs.
+
+
+  This is useful only when the bound is smaller than the initial weight.
+
+
+  With arbitrarily small overlap, nearly degenerate lines, or unrestricted implementation bias, no uniform
+  energy-error guarantee follows'
+description: 'From "[No skill · GPT-6.1 Sol/high · 2026-11-22] Measurement-based fermionic spectroscopy
+  with first-order Trotter evolution: an explicit graph construction and a conditional spectral guarantee",
+  pages 3, 4, 5, 6 on the review site. Added by `dagtool pull-papers`; it stays open until depends_on
+  edges and checks are added.'
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_eddf6c92ad6b.exact_transfer_lemma_trotter_bounds_and_conditio
+  paper_id: p_eddf6c92ad6b
+  module_id: m_a09b39faffa2
+  paper_title: '[No skill · GPT-6.1 Sol/high · 2026-11-22] Measurement-based fermionic spectroscopy with
+    first-order Trotter evolution: an explicit graph construction and a conditional spectral guarantee'
+  pages:
+  - 3
+  - 4
+  - 5
+  - 6
+tags:
+- paper
+- open

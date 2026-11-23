@@ -1,0 +1,36 @@
+id: paper.p_c7c35cd1384e.proved_statements_models_and_empirical_rules
+kind: theorem
+title: Proved statements, models and empirical rules
+statement: 'conditioned on any outcome string, the frame-corrected probe state equals the probe state
+  of the corresponding gate circuit
+
+
+  Part (c) is a model, not a theorem.
+
+
+  A rigorous second-order bound for real models (Theorem 10) is left open.'
+description: 'From "[No skill · Opus 5.5/high · 2026-11-22] Measurement-based spectroscopy of fermionic
+  chains: a one-way translation of the Jordan–Wigner/Trotter/time-series method of Somma, Ortiz, Gubernatis,
+  Knill and Laflamme", pages 6, 7, 8, 9, 10, 11, 12, 15, 16 on the review site. Added by `dagtool pull-papers`;
+  it stays open until depends_on edges and checks are added.'
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_c7c35cd1384e.proved_statements_models_and_empirical_rules
+  paper_id: p_c7c35cd1384e
+  module_id: m_e4cfc8d4ea37
+  paper_title: '[No skill · Opus 5.5/high · 2026-11-22] Measurement-based spectroscopy of fermionic chains:
+    a one-way translation of the Jordan–Wigner/Trotter/time-series method of Somma, Ortiz, Gubernatis,
+    Knill and Laflamme'
+  pages:
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 15
+  - 16
+tags:
+- paper
+- open

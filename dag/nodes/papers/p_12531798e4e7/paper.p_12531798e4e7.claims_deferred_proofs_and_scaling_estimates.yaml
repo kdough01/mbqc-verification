@@ -1,0 +1,28 @@
+id: paper.p_12531798e4e7.claims_deferred_proofs_and_scaling_estimates
+kind: theorem
+title: Claims, deferred proofs and scaling estimates
+statement: 'this measurement pattern effectively time-evolves a hop between sites 1 and 2
+
+
+  Our central ﬁnding is that MBQC can yield a runtime advantage over CBQC
+
+
+  δT is a strict upper bound on Trotter error, and estimates of energies with lower M are possible'
+description: From "Measurement-based time evolution for quantum simulation of fermionic systems", pages
+  1, 2, 4, 5, 6 on the review site. Added by `dagtool pull-papers`; it stays open until depends_on edges
+  and checks are added.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_12531798e4e7.claims_deferred_proofs_and_scaling_estimates
+  paper_id: p_12531798e4e7
+  module_id: m_bb3f5aa619bb
+  paper_title: Measurement-based time evolution for quantum simulation of fermionic systems
+  pages:
+  - 1
+  - 2
+  - 4
+  - 5
+  - 6
+tags:
+- paper
+- open

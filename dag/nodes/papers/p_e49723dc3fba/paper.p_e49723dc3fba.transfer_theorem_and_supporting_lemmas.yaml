@@ -1,0 +1,33 @@
+id: paper.p_e49723dc3fba.transfer_theorem_and_supporting_lemmas
+kind: theorem
+title: Transfer theorem and supporting lemmas
+statement: 'We prove that a J-decomposition measurement pattern of the source circuit is deterministic
+  for every measurement record.
+
+
+  in general it is a property of the compiled c ˆW that must hold for the theorem to apply
+
+
+  Each non-Pauli measurement adds at most one round.'
+description: 'From "[No skill · Opus 5.5/high · 2026-11-22] Measurement-based quantum signal processing
+  for sparse Hamiltonian simulation: a deterministic pattern for the Low–Chuang algorithm, explicit oracles,
+  and fault-tolerant resources on a below-threshold superconducting platform", pages 1, 3, 4, 5, 6 on
+  the review site. Added by `dagtool pull-papers`; it stays open until depends_on edges and checks are
+  added.'
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_e49723dc3fba.transfer_theorem_and_supporting_lemmas
+  paper_id: p_e49723dc3fba
+  module_id: m_8d9901300273
+  paper_title: '[No skill · Opus 5.5/high · 2026-11-22] Measurement-based quantum signal processing for
+    sparse Hamiltonian simulation: a deterministic pattern for the Low–Chuang algorithm, explicit oracles,
+    and fault-tolerant resources on a below-threshold superconducting platform'
+  pages:
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+tags:
+- paper
+- open
