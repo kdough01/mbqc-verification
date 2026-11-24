@@ -1,0 +1,28 @@
+id: paper.p_900225562a8b.theorem_1_transfer_resources_and_success
+kind: theorem
+title: 'Theorem 1: transfer, resources and success'
+statement: 'It realizes the same simulation instrument on arbitrary inputs, including a reference system.
+
+
+  This theorem preserves the source accuracy and success contract with explicit slack.
+
+
+  This is a sufficient construction bound, not an optimal finite degree or a fit to the asymptotic query
+  theorem.'
+description: 'From "[Skill · GPT-6.1 Sol/high · 2026-11-23] Sparse-walk quantum signal processing as a
+  coherent measurement pattern: constructive transfer and a conditional surface-code resource study",
+  pages 2, 4 on the review site. Added by `dagtool pull-papers`; it stays open until depends_on edges
+  and checks are added.'
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_900225562a8b.theorem_1_transfer_resources_and_success
+  paper_id: p_900225562a8b
+  module_id: m_4ad8165e0f81
+  paper_title: '[Skill · GPT-6.1 Sol/high · 2026-11-23] Sparse-walk quantum signal processing as a coherent
+    measurement pattern: constructive transfer and a conditional surface-code resource study'
+  pages:
+  - 2
+  - 4
+tags:
+- paper
+- open

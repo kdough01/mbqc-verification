@@ -1,0 +1,31 @@
+id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics
+kind: theorem
+title: Proved statements, cited bounds and heuristics
+statement: 'the leading Trotter frequency shift cancels for every Hamiltonian, not only for real ones
+
+
+  it is not a bound, and we only check its order of magnitude numerically
+
+
+  We need only the localisation above, which is what peak assignment requires.'
+description: 'From "[Skill · Opus 5.5/high · 2026-11-23] Measurement-based one-ancilla spectroscopy of
+  fermionic chains: Pauli-gadget patterns, Trotter-echo structure and logical resources for the time-series
+  eigenvalue method of Somma et al.", pages 5, 6, 7, 8, 9 on the review site. Added by `dagtool pull-papers`;
+  it stays open until depends_on edges and checks are added.'
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics
+  paper_id: p_97ca943c6c03
+  module_id: m_a1b10962495c
+  paper_title: '[Skill · Opus 5.5/high · 2026-11-23] Measurement-based one-ancilla spectroscopy of fermionic
+    chains: Pauli-gadget patterns, Trotter-echo structure and logical resources for the time-series eigenvalue
+    method of Somma et al.'
+  pages:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+tags:
+- paper
+- open

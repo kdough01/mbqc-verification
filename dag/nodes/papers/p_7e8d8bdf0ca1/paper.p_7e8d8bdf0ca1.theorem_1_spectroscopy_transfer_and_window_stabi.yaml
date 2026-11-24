@@ -1,0 +1,30 @@
+id: paper.p_7e8d8bdf0ca1.theorem_1_spectroscopy_transfer_and_window_stabi
+kind: theorem
+title: Theorem 1 (spectroscopy transfer) and window-stability lemma
+statement: 'We do not interpret every finite-step Fourier line as an eigenvalue of one effective Hermitian
+  Hamiltonian.
+
+
+  There is no unconditional energy-error guarantee from a signal norm alone when weights are arbitrarily
+  small or gaps unresolved.
+
+
+  The test is an a posteriori finite certificate using known spectra, not an efficient unknown-spectrum
+  locator.'
+description: From "[Skill · GPT-6.1 Sol/high · 2026-11-23] Deterministic measurement patterns for fermionic
+  time-series spectroscopy", pages 4, 5, 6 on the review site. Added by `dagtool pull-papers`; it stays
+  open until depends_on edges and checks are added.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_7e8d8bdf0ca1.theorem_1_spectroscopy_transfer_and_window_stabi
+  paper_id: p_7e8d8bdf0ca1
+  module_id: m_18456ff6a682
+  paper_title: '[Skill · GPT-6.1 Sol/high · 2026-11-23] Deterministic measurement patterns for fermionic
+    time-series spectroscopy'
+  pages:
+  - 4
+  - 5
+  - 6
+tags:
+- paper
+- open

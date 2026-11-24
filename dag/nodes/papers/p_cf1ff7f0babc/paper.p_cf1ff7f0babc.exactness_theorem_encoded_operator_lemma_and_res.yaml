@@ -1,0 +1,29 @@
+id: paper.p_cf1ff7f0babc.exactness_theorem_encoded_operator_lemma_and_res
+kind: theorem
+title: Exactness theorem, encoded-operator lemma and resource formulas
+statement: 'The corrected output equals the circuit output exactly.
+
+
+  This argument never uses a property of the input, so it holds for arbitrary coherent inputs.
+
+
+  This is a numerical observation, not part of (b).'
+description: 'From "[Skill · Opus 5.5/high · 2026-11-23] Measurement-based quantum signal processing for
+  sparse Hamiltonian simulation: an exact MBQC translation of the Low–Chuang algorithm with explicit oracles
+  and surface-code resource estimates", pages 2, 3, 4 on the review site. Added by `dagtool pull-papers`;
+  it stays open until depends_on edges and checks are added.'
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_cf1ff7f0babc.exactness_theorem_encoded_operator_lemma_and_res
+  paper_id: p_cf1ff7f0babc
+  module_id: m_6da9ed6c785b
+  paper_title: '[Skill · Opus 5.5/high · 2026-11-23] Measurement-based quantum signal processing for sparse
+    Hamiltonian simulation: an exact MBQC translation of the Low–Chuang algorithm with explicit oracles
+    and surface-code resource estimates'
+  pages:
+  - 2
+  - 3
+  - 4
+tags:
+- paper
+- open
