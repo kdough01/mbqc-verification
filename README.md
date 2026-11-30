@@ -103,7 +103,7 @@ dagtool run --stale && dagtool status && dagtool check
 Other commands: `dagtool show <id>`, `dagtool queue`, `dagtool render`, `dagtool summary`, `dagtool repro`,
 `dagtool pull-papers`, `dagtool export`, `dagtool report`, `dagtool open-theorems`, `dagtool feedback`,
 `dagtool apply-proposals`, `dagtool verdict-report`, `dagtool enhance-targets`, `dagtool enhance-feedback`,
-`dagtool tighten-targets`, `dagtool lean-check`, `dagtool proof-targets`, `dagtool heldout`, `dagtool tool`.
+`dagtool tighten-targets`, `dagtool families`, `dagtool unsplit`, `dagtool lean-check`, `dagtool proof-targets`, `dagtool heldout`, `dagtool tool`.
 `python experiments/hamsim/run_all.py` prints the full Hamiltonian-simulation report.
 
 ## Papers from the Thrust 2 review site
@@ -180,6 +180,14 @@ module becomes a DAG theorem, and the site's **Theorem DAG** tab shows this DAG.
   node `<id>_tighter<k>` (proposal.json adds `variant_of`, `title`, `statement`, `implies_original`). It is checked as a
   formalization plus `equivalence/implies_original`, which proves stmt(variant) → stmt(original) without the
   original's proof. A rejected or dry-run proposal leaves no node behind.
+- **Split** (theorem families): a paper theorem that bundles several claims (that a pattern realizes the same map,
+  its resource counts, an error or success bound) is proposed as parts (proposal.json `outcome: split`, `parts`
+  [{suffix, title, statement, kind resource | semantic | error_bound | lemma, depends_on}], `coverage`). Each part
+  becomes the open theorem `<id>__<suffix>`; the theorem gets `part_of` edges to them and the tag `family`, and is
+  as true as its weakest part (refuted when one part is). Structural checks only; the parts' statements await review.
+  `no_split` changes nothing. A person rejects a split with `outcome: unsplit` (or `dagtool unsplit ID --reason ...`):
+  the parts go, the theorem is reopened and tagged `split-rejected`, so it is not split again. `dagtool families`
+  lists families and their parts.
 - **Verdict** (`dagtool/verdict.py`): *rejected* if refuted or broken, *verified* if effective truth is at least
   `empirical` (listing the test types that passed), otherwise *open*. `core_support` counts the definition, core and
   transfer nodes a claim rests on.
