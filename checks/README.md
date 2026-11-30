@@ -80,7 +80,7 @@ a row in `checks/_kinds.py` (its question and ceiling) and a README in its folde
 | [differential](differential/README.md) | faithfulness | tested | Lean's computable definitions reproduce the independent implementation's numbers | [`lean_counts`](differential/lean_counts.py), [`lean_gate_streams`](differential/lean_gate_streams.py) |
 | [mutation](mutation/README.md) | faithfulness | tested | Perturbed statements are rejected | [`scaling_coefficients`](mutation/scaling_coefficients.py) |
 | [nonvacuity](nonvacuity/README.md) | faithfulness | tested | The hypotheses are jointly satisfiable (witness) | [`witness`](nonvacuity/witness.py) |
-| [equivalence](equivalence/README.md) | faithfulness | tested | Independent formalizations are provably equivalent | [`iff_proof`](equivalence/iff_proof.py) |
+| [equivalence](equivalence/README.md) | faithfulness | tested | Independent formalizations are provably equivalent | [`iff_proof`](equivalence/iff_proof.py), [`implies_original`](equivalence/implies_original.py) |
 | [lean](lean/README.md) | truth | proved | Lean proof; #print axioms lists only standard axioms and declared assumptions | [`disproof`](lean/disproof.py), [`proof`](lean/proof.py) |
 | [lean_proof](lean_proof/README.md) | truth | proved | Another Lean proof of the same statement, written separately: identical statement, a different proof term, no access to the other proofs | [`independent_proof`](lean_proof/independent_proof.py) |
 | [finite](finite/README.md) | truth | bounded | Exhaustive check on a stated finite domain | [`exhaustive`](finite/exhaustive.py) |
@@ -88,6 +88,7 @@ a row in `checks/_kinds.py` (its question and ceiling) and a README in its folde
 | [translation](translation/README.md) | truth | bounded | Compiled pattern equals its circuit, per checked instance | [`graphix_pattern`](translation/graphix_pattern.py), [`recorded_compiler`](translation/recorded_compiler.py) |
 | [numerical](numerical/README.md) | truth | empirical | Simulation against the exact answer on a stated domain | [`equal_accuracy`](numerical/equal_accuracy.py), [`hamsim_accuracy`](numerical/hamsim_accuracy.py), [`trotter_circuit`](numerical/trotter_circuit.py) |
 | [scaling](scaling/README.md) | truth | empirical | Formula reproduces every count on a grid incl. held-out points | [`bilinear_formula`](scaling/bilinear_formula.py), [`circuit_width`](scaling/circuit_width.py), [`gate_counts`](scaling/gate_counts.py), [`no_cancel`](scaling/no_cancel.py), [`not_bilinear`](scaling/not_bilinear.py) |
+| [smt](smt/README.md) | truth | bounded | Δ-complete decision of the negation over a box: unsat proves it on the box, a confirmed δ-sat witness refutes it | [`delta_sat`](smt/delta_sat.py) |
 | [refuter](refuter/README.md) | truth | empirical | Counterexample search; finds one (refuted) or records what was searched | [`hypothesis`](refuter/hypothesis.py), [`qsvt_exceeds_gqsp_counts`](refuter/qsvt_exceeds_gqsp_counts.py), [`qsvt_exceeds_gqsp_formulas`](refuter/qsvt_exceeds_gqsp_formulas.py) |
 | [literature](literature/README.md) | truth | assumed | Imported result: citation, exact form, convention map | [`source_record`](literature/source_record.py) |
 | [reproduction](reproduction/README.md) | truth | empirical | A recorded run of a pinned pipeline agrees with the claimed value | [`recorded_value`](reproduction/recorded_value.py) |

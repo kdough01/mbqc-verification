@@ -1,0 +1,25 @@
+# Enhancement targets: theorems whose construction an enhancement proposal may try to make cheaper.
+#
+# Each target names a DAG node and the reference circuit that node is about. The reference is the computation a
+# cheaper construction must still implement, and its naive gate-by-gate Graphix compilation is the baseline every
+# reduction is measured against. Proposals never supply a reference: they propose a candidate circuit and choose
+# tools from dag/enhance/toolbox.yaml; `dagtool enhance-feedback` decides. Changing this file is a change to the
+# verifier and needs the code owner's review.
+#
+#   name:       stable id of the target (used by tickets and in reports)
+#   node:       the DAG node whose construction it is
+#   reference:  {hamsim: {method: trotter2, n, seed, t, r}} (built by src/mbqc_verify/hamsim) or {qasm: PATH}
+#   metric:     the default resource to minimize (N vertices, E CZ edges, M measurements, space): tickets may override
+#   claim_type: what the router uses to pick the enhancement profile (dashboard/verifier.py ROUTES)
+
+targets:
+  - name: trotter2_n2_r3
+    node: hamsim.compiled_patterns_match
+    reference: {hamsim: {method: trotter2, n: 2, seed: 2, t: 1.0, r: 3}}
+    metric: N
+    claim_type: translation
+  - name: trotter2_n4_r2
+    node: hamsim.compiled_patterns_match
+    reference: {hamsim: {method: trotter2, n: 4, seed: 4, t: 1.0, r: 2}}
+    metric: N
+    claim_type: translation

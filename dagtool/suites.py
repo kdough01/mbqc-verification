@@ -7,7 +7,7 @@ suites.py — a proposal's test suite: what it must contain, what it may contain
 A suite (proposals/<node>/suite.json) is
     {"claim_type": "<one of the policy's claim types>",
      "checks": [{"test": "<type>/<name>", "name": "...", "params": {...}, "rationale": "why this check tests the claim"}]}
-with predicates for `finite` and `refuter` in proposals/<node>/checks.py, referenced as "checks.py:FUNCTION".
+with predicates for `finite`, `refuter` and `smt` in proposals/<node>/checks.py, referenced as "checks.py:FUNCTION".
 The older form {"kind": "<type>", "params": {...}} is still accepted and translated (dagtool/legacy.py).
 
 The verifier decides, not the proposer:
@@ -179,6 +179,20 @@ def validate_suite(root: Path, node_id: str, ns: str, suite, checks_py: str | No
             if not pred.startswith("checks.py:") or pred.split(":", 1)[1] not in preds:
                 errs.append(f"{where}: predicate must be checks.py:FUNCTION, a function in the proposal's checks.py")
             params["predicate"] = f"dag/predicates/{node_id}.py:" + pred.split(":", 1)[-1]
+        if kind == "smt":
+            for key in ("negation", "confirm"):
+                if key not in params and key == "confirm":
+                    continue
+                pred = str(params.get(key, ""))
+                if not pred.startswith("checks.py:") or pred.split(":", 1)[1] not in preds:
+                    errs.append(f"{where}: {key} must be checks.py:FUNCTION, a function in the proposal's checks.py")
+                params[key] = f"dag/predicates/{node_id}.py:" + pred.split(":", 1)[-1]
+            d = float(params.get("delta", 1e-9))
+            if not rule.get("min_delta", 0) <= d <= rule.get("max_delta", 1):
+                errs.append(f"{where}: delta must be in [{rule.get('min_delta')}, {rule.get('max_delta')}]")
+            if int(params.get("max_boxes", 200_000)) > rule.get("max_boxes", 10 ** 7) \
+                    or float(params.get("seconds", 120)) > rule.get("max_seconds", 3600):
+                errs.append(f"{where}: max_boxes ≤ {rule.get('max_boxes')} and seconds ≤ {rule.get('max_seconds')}")
         if kind == "finite":
             size = 1
             for k, v in (params.get("domain") or {}).items():
@@ -256,7 +270,8 @@ def _compare(old: dict, new: dict) -> str:
         return "modified"
     moves = []
     rest_o, rest_n = dict(po), dict(pn)
-    for key, bigger_is_tighter in (("max_examples", True), ("max_points", True), ("rel_tol", False)):
+    for key, bigger_is_tighter in (("max_examples", True), ("max_points", True), ("rel_tol", False),
+                                   ("delta", False), ("refute_margin", False)):
         if key in po or key in pn:
             a, b = po.get(key), pn.get(key)
             rest_o.pop(key, None), rest_n.pop(key, None)
@@ -270,6 +285,11 @@ def _compare(old: dict, new: dict) -> str:
         if po.get("domain") != pn.get("domain"):
             moves.append("tightened" if b > a and _contains(pn.get("domain"), po.get("domain")) else
                          "loosened" if b < a and _contains(po.get("domain"), pn.get("domain")) else "modified")
+    if "box" in po or "box" in pn:
+        a, b = po.get("box") or {}, pn.get("box") or {}
+        rest_o.pop("box", None), rest_n.pop("box", None)
+        if a != b:
+            moves.append("tightened" if _box_contains(b, a) else "loosened" if _box_contains(a, b) else "modified")
     args_o, args_n = (rest_o.pop("args", {}) or {}), (rest_n.pop("args", {}) or {})
     if args_o != args_n:
         if set(args_o) == set(args_n) and all(args_o[k] == args_n[k] for k in args_o if k != "shots"):
@@ -286,6 +306,19 @@ def _compare(old: dict, new: dict) -> str:
 def _axis(v) -> set:
     vals = range(int(v["range"][0]), int(v["range"][1]) + 1) if "range" in v else v.get("values", [])
     return {json.dumps(x) for x in vals}
+
+
+def _interval(v) -> tuple[float, float]:
+    lo, hi = v["integers"] if isinstance(v, dict) else v
+    return float(lo), float(hi)
+
+
+def _box_contains(big: dict, small: dict) -> bool:
+    """Every axis of box `small` lies inside the same axis of box `big` (same variables, same integer/real kind)."""
+    if set(big) != set(small) or any(isinstance(big[k], dict) != isinstance(small[k], dict) for k in big):
+        return False
+    return all(_interval(big[k])[0] <= _interval(small[k])[0] and _interval(small[k])[1] <= _interval(big[k])[1]
+               for k in big)
 
 
 def _contains(big, small) -> bool:

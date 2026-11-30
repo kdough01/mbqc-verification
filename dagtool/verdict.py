@@ -38,6 +38,9 @@ REJECTION = [
      "Lean proves the negation of the claim, from the formulas and assumptions it names"),
     ("refuter", "Counterexample found",
      "a counterexample search found an instance where the claim fails"),
+    ("smt", "Counterexample confirmed",
+     "a δ-complete search of the claim's negation found a point where it fails, and an exact computation "
+     "confirmed it by more than δ"),
     ("finite", "Fails on a checked case",
      "an exhaustive check over a stated finite domain found a case where it fails"),
     ("symbolic", "Fails symbolic check",
