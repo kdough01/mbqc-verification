@@ -61,7 +61,7 @@ class EvidenceView:
 @dataclass
 class Flag:
     level: str      # warn | info
-    code: str       # convention_mismatch | variant_conventions | check_failed | mutation_survived | stale | review_rejected | missing_evidence | edge_mismatch
+    code: str       # convention_mismatch | variant_conventions | check_failed | mutation_survived | stale | review_rejected | missing_evidence | edge_mismatch | own_definitions
     message: str
 
 
@@ -169,10 +169,19 @@ def compute(dag: Dag, evidence: dict | None = None, reviews: dict | None = None)
         def satisfied(k: str) -> bool:
             for e in fresh:
                 if e.kind == k and e.outcome == "pass":
-                    if k == "literature" and not e.record.get("result", {}).get("evidence", {}).get("convention_map"):
+                    ev = e.record.get("result", {}).get("evidence", {})
+                    if k == "literature" and not ev.get("convention_map"):
                         return False
+                    if k == "vocabulary" and ev.get("own"):
+                        return False      # its own, unvetted definitions: accepted, but no faithfulness evidence
                     return True
             return False
+        own_defs = sorted({c for e in fresh if e.kind == "vocabulary" and e.outcome == "pass"
+                           for c in e.record.get("result", {}).get("evidence", {}).get("own") or []})
+        if own_defs:
+            s.flags.append(Flag("info", "own_definitions",
+                                "faithfulness not tested: the statement uses its own definitions, not yet vetted: "
+                                + ", ".join(c.rsplit(".", 1)[-1] for c in own_defs)))
         s.faith_missing = [k for k in required if not satisfied(k)]
         if required and not s.faith_missing:
             s.own_faith = "tested"

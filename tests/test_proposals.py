@@ -144,7 +144,7 @@ def test_apply_formalized_without_checks_keeps_the_attempt_record(repo):
     assert r["statement"] == "Theorem 1. Counts add up."                      # never touched
     assert r["lean_decl"] == f"{NS}.counts_add"
     pred = "dag/predicates/paper.p_abc.theorem_1_counts_add.py"
-    assert r["checks"] == [{"test": "lean/proof", "origin": "verifier"}, {"test": "vocabulary/vetted_constants", "origin": "verifier"},
+    assert r["checks"] == [{"test": "lean/proof", "origin": "verifier"}, {"test": "vocabulary/vetted_constants", "params": {"own_definitions": True}, "origin": "verifier"},
                            {"test": "nonvacuity/witness", "params": {"witness": f"{NS}.counts_add_nonvacuous"}, "origin": "verifier"},
                            {"test": "finite/exhaustive", "name": "small", "params": {"predicate": f"{pred}:counts_add",
                             "domain": {"a": {"range": [0, 12]}, "b": {"range": [0, 12]}}}, "origin": "proposal",

@@ -147,8 +147,10 @@ def describe_tighten(dag: Dag, node: Node) -> dict:
     fmt["proposal.json"] = {**fmt["proposal.json"], "node": new_id, "outcome": "formalized", "variant_of": node.id,
                             "title": "short title of the stronger statement",
                             "statement": "the stronger statement, in words, as precise as the original's",
-                            "implies_original": f"{ns}.<name>: a theorem of type stmt(lean_decl) -> stmt({node.lean_decl})"}
+                            "implies_original": f"{ns}.<name>: a theorem of type stmt(lean_decl) -> stmt({node.lean_decl})",
+                            "own_definitions": [{"name": f"{ns}.<name>", "meaning": "what it means in the paper"}]}
     return {**base, "node": new_id, "variant_of": node.id, "original_title": node.title,
+            "original_faithfulness": st.eff_faith, "original_own_definitions": node.raw.get("own_definitions") or [],
             "original_statement": node.statement.strip(), "original_decl": node.lean_decl,
             "original_truth": st.display_truth, "original_lean_file": lean_names(node)[1].as_posix(),
             "original_lean_source": main_file.read_text(encoding="utf-8") if main_file.exists() else None,
@@ -199,10 +201,23 @@ def describe(dag: Dag, node: Node) -> dict:
                               "lean_decl": f"{ns}.<theorem name>", "witness": f"{ns}.<witness name> or null",
                               "depends_on": [{"node": "<existing node id>", "kind": "uses | assumes | instantiates",
                                               "note": "text"}],
-                              "statement_tex": "LaTeX or null", "notes": "text"},
+                              "statement_tex": "LaTeX or null", "notes": "text",
+                              "own_definitions": [{"name": f"{ns}.<name>", "meaning": "what it means in the paper"}]},
             "lean_forbidden": [why for _, why in FORBIDDEN_LEAN],
         },
+        "own_definitions": OWN_DEFINITIONS,
     }
+
+
+# What a proposer may do when the vetted vocabulary lacks a concept (also in the brief; part of its fingerprint).
+OWN_DEFINITIONS = {
+    "allowed": True,
+    "rule": "Use the vetted vocabulary wherever it has the concept. When it lacks one, define it yourself inside your "
+            "namespace with an ordinary def or structure that says exactly what the paper means (no axiom, opaque or "
+            "sorry; nothing that makes the statement trivially true) and list each in proposal.json own_definitions "
+            "with its meaning. The vocabulary check then accepts them but grants no faithfulness: the theorem's "
+            "truth is judged as usual and its faithfulness stays unreviewed until a person vets those definitions.",
+}
 
 
 def describe_proof(dag: Dag, node: Node, root: Path | None = None) -> dict:
@@ -363,7 +378,22 @@ def validate_proposal(dag: Dag, node: Node, prop: dict, ns: str) -> list[str]:
             errs.append(f"depends_on names an unknown node: {d!r}")
         elif d.get("kind", "uses") not in EDGE_KINDS or d.get("kind") == "variant_of":
             errs.append(f"edge kind {d.get('kind')!r} not allowed")
+    own = prop.get("own_definitions") or []
+    if not isinstance(own, list) or len(own) > 30:
+        errs.append("own_definitions must be a list of at most 30 {name, meaning}")
+    else:
+        for d in own:
+            if not (isinstance(d, dict) and set(d) <= {"name", "meaning"}
+                    and re.fullmatch(re.escape(ns) + r"\.[A-Za-z_][A-Za-z0-9_'.]*", str(d.get("name") or ""))
+                    and 3 <= len(str(d.get("meaning") or "").strip()) <= 1000):
+                errs.append(f"own_definitions entries are {{name: {ns}.<name>, meaning: what it means in the paper}}; "
+                            f"got {str(d)[:120]}")
     return errs
+
+
+def own_definitions(prop: dict) -> list[dict]:
+    return [{"name": str(d["name"]), "meaning": " ".join(str(d["meaning"]).split())}
+            for d in prop.get("own_definitions") or []]
 
 
 def _load_raw(node: Node) -> dict:
@@ -546,11 +576,15 @@ def apply_one(root: Path, node_id: str, src: Path, run_checks: bool = True, dry_
             return reject("the Lean file does not compile", compiler=compiled)
     raw = _load_raw(node)
     raw["lean_decl"] = prop["lean_decl"]
+    if own_definitions(prop):
+        raw["own_definitions"] = own_definitions(prop)
+    else:
+        raw.pop("own_definitions", None)
     deps = [{k: v for k, v in {"node": d["node"], "kind": d.get("kind", "uses"), "note": d.get("note")}.items() if v}
             for d in prop.get("depends_on") or []]
     if deps:
         raw["depends_on"] = deps
-    fixed = [{"test": "lean/proof"}, {"test": "vocabulary/vetted_constants"},
+    fixed = [{"test": "lean/proof"}, {"test": "vocabulary/vetted_constants", "params": {"own_definitions": True}},
              {"test": "nonvacuity/witness", "params": {"witness": prop["witness"]}} if prop.get("witness")
              else {"test": "nonvacuity/witness"}]
     raw["checks"] = [{**c, "origin": "verifier"} for c in fixed + list(extra_fixed or [])] + suite_checks
@@ -560,7 +594,9 @@ def apply_one(root: Path, node_id: str, src: Path, run_checks: bool = True, dry_
     if prop.get("statement_tex"):
         raw["statement_tex"] = str(prop["statement_tex"])[:4000]
     raw["tags"] = [t for t in raw.get("tags", []) if t not in ("open",) + DONE_TAGS] + ["formalized"]
-    _note(raw, "formalized from a submitted proposal; the statement awaits human review. " + str(prop.get("notes") or ""))
+    _note(raw, "formalized from a submitted proposal; the statement awaits human review. "
+          + (f"It uses {len(raw['own_definitions'])} definition(s) of its own, not yet vetted, so its faithfulness is "
+             "not tested. " if raw.get("own_definitions") else "") + str(prop.get("notes") or ""))
     _save_raw(node, raw)
     try:
         dag = load_dag(root)

@@ -261,6 +261,20 @@
     "notes": {
       "type": "string"
     },
+    "own_definitions": {
+      "type": "array",
+      "description": "Definitions a formalization made itself because the vetted vocabulary lacked them: each Lean name with what it means in the paper. Until a person vets them (a review of the statement, or moving them into definition nodes) the statement's faithfulness is not tested.",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "meaning"],
+        "properties": {
+          "name": {"type": "string", "pattern": "^[A-Z][A-Za-z0-9_]*(\\.[A-Za-z0-9_']+)+$"},
+          "meaning": {"type": "string", "minLength": 3, "maxLength": 1000}
+        }
+      }
+    },
     "acknowledged": {
       "type": "array",
       "description": "Results accepted on purpose, each with the reason. An acknowledged warning shows as information and does not fail `dagtool check`; an acknowledged `refuted` means the claim is expected to be false, so its refutation is not a regression.",
