@@ -531,10 +531,21 @@ def family_parts(dag: Dag, node_id: str) -> list[str]:
     return [e.src for e in dag.edges if e.dst == node_id and e.kind == "part_of"]
 
 
+NONRESULT_TAGS = ("not-formalizable", "unproved")
+
+
 def splittable(node: Node) -> bool:
-    """A bundled paper theorem that can still be split: no Lean yet, no checks, not a family, not itself a part."""
+    """A bundled paper theorem that can still be split: no Lean yet, no checks, not a family, not itself a part,
+    and either open or closed with an honest non-result (one of its claims could not be stated or proved, which is
+    exactly when splitting helps)."""
     return (isinstance(node.raw.get("paper"), dict) and not node.lean_decl and not node.checks
-            and "family" not in node.tags and "split-rejected" not in node.tags and not is_part(node))
+            and not set(node.tags) & {"family", "split-rejected", "formalized", "counterexample-suspected"}
+            and not is_part(node))
+
+
+def split_targets(dag: Dag, only: set[str] | None = None) -> list[Node]:
+    """Paper theorems the splitter may look at: the open ones and those closed as not formalizable or unproved."""
+    return sorted((n for n in dag.nodes.values() if (not only or n.id in only) and splittable(n)), key=lambda n: n.id)
 
 
 def validate_split(dag: Dag, node: Node, prop: dict) -> list[str]:
@@ -674,7 +685,7 @@ def apply_split(root: Path, dag: Dag, node: Node, src: Path, prop: dict, dry_run
             f.write_text(yaml.safe_dump(praw, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
             written.append(f)
         raw["depends_on"] = list(raw.get("depends_on") or []) + [{"node": i, "kind": "part_of"} for i in ids]
-        raw["tags"] = [t for t in raw.get("tags", []) if t != "open"] + ["family"]
+        raw["tags"] = [t for t in raw.get("tags", []) if t != "open" and t not in NONRESULT_TAGS] + ["family"]
         cov = "; ".join(f"{c['part']}: {str(c['claim'])[:120]}" for c in prop["coverage"])[:1500]
         _note(raw, f"split into {len(ids)} parts by the theorem splitter ({reason}). Coverage: {cov}")
         _save_raw(node, raw)
