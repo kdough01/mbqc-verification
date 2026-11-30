@@ -1,0 +1,14 @@
+{
+  "node": "paper.p_900225562a8b.theorem_1_transfer_resources_and_success",
+  "outcome": "not_formalizable",
+  "reason": "missing: pattern semantics (the map a measurement pattern implements on inputs including a reference system, up to global phase); operator norm on finite-dimensional operators; trace distance between (sub-normalized, conditional) states; unitary time evolution exp(-itH) and Duhamel's formula; measurement-outcome success probability with stochastic fault probability; streaming peak width of a J/CZ stream; serial adaptive depth of a pattern; count of non-data measured ports (M = K + w - n)",
+  "lean_decl": null,
+  "witness": null,
+  "depends_on": [
+    {"node": "transfer.gate_to_mbqc_counts", "kind": "uses", "note": "would give vertices w+K and edges at most K+C for the resource part"},
+    {"node": "def.pattern", "kind": "uses", "note": "semantics is not formalized in the vocabulary"}
+  ],
+  "statement_tex": null,
+  "notes": "Theorem 1 has a resource part (w+K vertices, at most K+C edges, K+w-n measurements, streaming peak w+1, serial adaptive depth at most K+1) and an error part (delta = 8e + xi + t||H-H_m||; success at least (1-delta)^2 - eta; conditional trace distance at most 2delta/(1-delta) + eta/((1-delta)^2-eta); corollary for eps <= 0.1). The error part is about operator norms, trace distance and unitary evolution, which core Lean without Mathlib cannot express even with own definitions, and the vocabulary has no pattern semantics. The resource part is only partly covered: compile_counts gives N = w+K, M = K and E <= K+C, but not the paper's M = K+w-n (non-data ports also measured), peak width or adaptive depth. I did not formalize only the resource fragment, because that would be a different, weaker claim than the theorem. Nothing here was compiled or run.",
+  "own_definitions": []
+}

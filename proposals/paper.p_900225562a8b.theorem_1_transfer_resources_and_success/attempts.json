@@ -1,0 +1,35 @@
+[
+ {
+  "n": 1,
+  "fingerprint": "5a044bfca8d2c56c",
+  "files": [
+   "formalization.json"
+  ],
+  "rationale": "Outcome not_formalizable. The error and success part of Theorem 1 needs Hilbert-space semantics (operator norm, trace distance, unitary evolution, Duhamel's formula, reference systems) that core Lean without Mathlib cannot express and the vetted vocabulary lacks. I wrote formalization.json recording this. No theorem.lean or suite.json, since neither is required for this outcome.",
+  "passed": false,
+  "accepted": true,
+  "summary": "not-formalizable: missing: pattern semantics (the map a measurement pattern implements on inputs including a reference system, up to global phase); operator norm on finite-dimensional operators; trace distance between (sub-normalized, conditional) states; unitary time evolution exp(-itH) and Duhamel's formula; measurement-outcome success probability with stochastic fault probability; streaming peak width of a J/CZ stream; serial adaptive depth of a pattern; count of non-data measured ports (M = K + w - n)",
+  "checks": [],
+  "report": {
+   "verdict": "inconclusive",
+   "reason": "not-formalizable: missing: pattern semantics (the map a measurement pattern implements on inputs including a reference system, up to global phase); operator norm on finite-dimensional operators; trace distance between (sub-normalized, conditional) states; unitary time evolution exp(-itH) and Duhamel's formula; measurement-outcome success probability with stochastic fault probability; streaming peak width of a J/CZ stream; serial adaptive depth of a pattern; count of non-data measured ports (M = K + w - n)",
+   "tool": null,
+   "delta": null,
+   "witness": null,
+   "violation_margin": null,
+   "minimized_counterexample": null,
+   "faithfulness": "unreviewed"
+  },
+  "feedback": {
+   "node": "paper.p_900225562a8b.theorem_1_transfer_resources_and_success",
+   "dry_run": true,
+   "outcome": "not-formalizable",
+   "reason": "missing: pattern semantics (the map a measurement pattern implements on inputs including a reference system, up to global phase); operator norm on finite-dimensional operators; trace distance between (sub-normalized, conditional) states; unitary time evolution exp(-itH) and Duhamel's formula; measurement-outcome success probability with stochastic fault probability; streaming peak width of a J/CZ stream; serial adaptive depth of a pattern; count of non-data measured ports (M = K + w - n)",
+   "accepted": true
+  },
+  "time": "2026-11-30T20:47:26Z",
+  "diagnosis_after": "proof",
+  "explanation_after": "Attempt 1 returned not_formalizable. The verifier accepted it as an honest non-result and ran no checks (feedback.checks is empty). The verdict was inconclusive, not refuted, so nothing counts against the claim. The blocker is missing vocabulary. The error part of Theorem 1 needs operator norm, trace distance, unitary evolution with Duhamel's formula, pattern semantics with a reference system, and success probability under stochastic faults. Neither the vetted vocabulary nor core Lean without Mathlib provides these. Part of the resource part is also uncovered: M = K+w-n, streaming peak w+1 and serial adaptive depth. compile_counts only gives M = K, N = w+K and E <= K+C. A resource-only fragment would be a weaker claim than the paper's theorem, and a retry that formalizes it would make the statement unfaithful just to get a pass. A further retry would probably give the same inconclusive result, which would stop the loop anyway.",
+  "stopped": "No revision. The statement must stay faithful to the paper, and no check result points to a fixable proof or test. The right next step is for a person to add vocabulary (pattern semantics, operator norm, trace distance), or to approve a separately scoped resource-only sub-node."
+ }
+]
