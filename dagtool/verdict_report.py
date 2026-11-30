@@ -37,7 +37,7 @@ VERDICTS = ("proved", "true_within_delta", "refuted", "inconclusive")
 PROVED = ("proved", "proved_modulo", "bounded")
 BASELINE = "graphix"
 WITNESS_KEYS = ("witness", "violation_margin", "minimized_counterexample", "minimized_margin", "counterexample",
-                "delta", "answer", "near_misses")
+                "delta", "answer", "near_misses", "own")
 FIDELITY_MAX_QUBITS = 10
 
 
@@ -106,6 +106,7 @@ def from_dag(dag: Dag, node_id: str) -> dict:
                                                f"{s.eff_truth}")
     return {"source": "dag", "truth": s.display_truth, "own_truth": s.own_truth, "domain": s.own_domain,
             "frontier": s.frontier, "faithfulness": s.eff_faith, "statement_hash": s.statement_hash,
+            "own_definitions": dag.nodes[node_id].raw.get("own_definitions") or [],
             "verdict": verdict, "reason": reason, "decided_by": deciding, "checks": rows}
 
 
@@ -121,6 +122,8 @@ def from_feedback(dag: Dag, node_id: str, fb: dict) -> dict:
     s = compute(dag).get(node_id)
     return {"source": "proposal", "proposal_outcome": fb.get("outcome"), "truth": None, "domain": None,
             "frontier": [], "faithfulness": "unreviewed", "statement_hash": s.statement_hash if s else None,
+            "own_definitions": [{"name": n, "meaning": ""} for c in fb.get("checks") or [] if c.get("kind") == "vocabulary"
+                                for n in ((c.get("payload") or {}).get("own") or [])],
             "verdict": verdict, "reason": reason, "decided_by": deciding, "checks": rows}
 
 

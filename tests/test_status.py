@@ -282,3 +282,19 @@ def test_regression_is_detected(repo):
         [("t.a", "empirical", "refuted")]
     assert regressions(st, {"t.a": {"truth": "conjecture", "last_truth": "conjecture", "stale": True}}) == \
         [("t.a", "conjecture", "refuted")]
+
+
+def test_own_definitions_are_accepted_but_give_no_faithfulness(repo):
+    """A statement that had to define its own words is judged on truth as usual; its faithfulness stays unreviewed
+    (with a flag naming the definitions) until a person vets them."""
+    checks = [{"test": "vocabulary/vetted_constants", "params": {"own_definitions": True}}]
+    node(repo, "t.own", checks=checks, lean_decl="MBQC.Papers.P.T.thm")
+    evidence(repo, "t.own", "vocabulary", params={"own_definitions": True},
+             payload={"own": ["MBQC.Papers.P.T.Hamiltonian"], "unvetted": [], "vetted_nodes": {}})
+    s = status(repo)["t.own"]
+    assert s.own_faith == "unreviewed" and "vocabulary" in s.faith_missing
+    assert any(f.code == "own_definitions" and "Hamiltonian" in f.message and f.level == "info" for f in s.flags)
+    assert not any(f.code == "check_failed" for f in s.flags)                 # it does not fail the CI gate
+    node(repo, "t.vetted", checks=checks, lean_decl="MBQC.Papers.P.U.thm")
+    evidence(repo, "t.vetted", "vocabulary", params={"own_definitions": True}, payload={"own": [], "unvetted": []})
+    assert "vocabulary" not in status(repo)["t.vetted"].faith_missing
