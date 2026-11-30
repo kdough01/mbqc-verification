@@ -1,5 +1,5 @@
 {
- "input_hash": "012420bdcee5c474",
+ "input_hash": "65e49999970f8e94",
  "inputs": {
   "check_code": {
    "checks/_shared/lean.py": "2a2901de98a2fcc7261dd2d3cfeb4e6ad73014ebedc11bfa22ec700c91448fc1",
@@ -14,7 +14,8 @@
    "def.pattern": "20379a417004e168",
    "def.resource_counts": "b75d507a2b247ac8"
   },
-  "lean_sources": "70186db16941b81859b28589b418b3a69f519ce68964557d375181d587b317d8",
+  "lean_packages": "d4c5afb0cf89b07805e3494fa7f0c71fda1339f1dfbd9c6ba3da4523a8a7f160",
+  "lean_sources": "a3155dbf47a14f56845f0dadeeefeadc9584c9d3444a9ae909d7fe013ffc229d",
   "lean_toolchain": "d24fed434d3b13adfaab57724a0a7f270ea8bf1c818b5ae5cf25cbce24dd685c",
   "parents": {
    "assume.jacobi_anger_truncation": "5793a1f38eaba2cb:e10808d4",
@@ -35,11 +36,11 @@
   "witness": "MBQC.Results.HamSim.big_o_unopt_nonvacuous"
  },
  "provenance": {
-  "commit": "b27868a6f993778c3e3222712ca6c09617478049",
+  "commit": "9ee8f74b3b0da7efd2ba7a34ae33e854cdb5722b",
   "dirty": true,
-  "finished": "2026-11-10T18:13:19+00:00",
+  "finished": "2026-11-30T22:11:13+00:00",
   "quick": false,
-  "seconds": 0.01,
+  "seconds": 0.2,
   "versions": {
    "graphix": "0.4.1",
    "numpy": "2.5.4",
