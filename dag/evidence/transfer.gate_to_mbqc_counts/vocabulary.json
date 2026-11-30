@@ -1,9 +1,9 @@
 {
- "input_hash": "eb89b1a363adca00",
+ "input_hash": "db3aa26f09d17b4a",
  "inputs": {
   "check_code": {
    "checks/_shared/lean.py": "2a2901de98a2fcc7261dd2d3cfeb4e6ad73014ebedc11bfa22ec700c91448fc1",
-   "checks/vocabulary/vetted_constants.py": "6a1df429108dd9edc3fd25921288a233fa7115de84ea90db18a78f0229f5a940"
+   "checks/vocabulary/vetted_constants.py": "964373290d328b52c56dac8bc1fa834ced2679bb8fb9dc22d852c6957109f5dc"
   },
   "check_params": "44136fa355b3678a",
   "code": {},
@@ -13,7 +13,8 @@
    "def.pattern": "20379a417004e168",
    "def.resource_counts": "b75d507a2b247ac8"
   },
-  "lean_sources": "70186db16941b81859b28589b418b3a69f519ce68964557d375181d587b317d8",
+  "lean_packages": "d4c5afb0cf89b07805e3494fa7f0c71fda1339f1dfbd9c6ba3da4523a8a7f160",
+  "lean_sources": "a3155dbf47a14f56845f0dadeeefeadc9584c9d3444a9ae909d7fe013ffc229d",
   "lean_toolchain": "d24fed434d3b13adfaab57724a0a7f270ea8bf1c818b5ae5cf25cbce24dd685c",
   "parents": {
    "def.jcz_construction": "392cb6fd4770bc56:b8ffd8b5"
@@ -26,11 +27,11 @@
  "node": "transfer.gate_to_mbqc_counts",
  "params": {},
  "provenance": {
-  "commit": "b27868a6f993778c3e3222712ca6c09617478049",
+  "commit": "75316ed475c4c0f1e3752018cd64c9143ebab4c7",
   "dirty": true,
-  "finished": "2026-11-10T18:13:15+00:00",
+  "finished": "2026-11-30T22:14:15+00:00",
   "quick": false,
-  "seconds": 0.01,
+  "seconds": 0.23,
   "versions": {
    "graphix": "0.4.1",
    "numpy": "2.5.4",
@@ -43,6 +44,7 @@
  "result": {
   "domain": null,
   "evidence": {
+   "own": [],
    "unvetted": [],
    "vetted_nodes": {
     "def.jcz_construction": [
