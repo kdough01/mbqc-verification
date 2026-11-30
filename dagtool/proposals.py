@@ -55,13 +55,23 @@ import yaml
 
 from .model import EDGE_KINDS, Dag, Node, load_dag
 
-DONE_TAGS = ("formalized", "not-formalizable", "counterexample-suspected", "unproved")
+DONE_TAGS = ("formalized", "not-formalizable", "counterexample-suspected", "unproved", "family")
+SPLIT_OUTCOMES = ("split", "no_split", "unsplit")
+PART_KINDS = ("resource", "semantic", "error_bound", "lemma")
+MAX_PARTS = 12
 OUTCOMES = ("formalized", "unproved", "not_formalizable", "counterexample")
 PROOF_OUTCOME = "proof"      # another Lean proof of a formalized theorem
 PROPOSAL_FILES = ("proposal.json", "theorem.lean", "attempts.json", "suite.json", "checks.py")
 SECRET_ENV = ("GITHUB_TOKEN", "GH_TOKEN", "ACTIONS_RUNTIME_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_TOKEN",
               "ACTIONS_ID_TOKEN_REQUEST_URL")
 SECRET_PATTERN = re.compile(r"(TOKEN|SECRET|PASSWORD|API_KEY|CREDENTIAL)", re.I)
+
+# What a proposed Lean file may import (dag/suites/policy.yaml lean_imports): Mathlib, pinned in lean/lakefile.lean,
+# and the verifier's own modules outside MBQC.Papers.
+LEAN_IMPORT_ROOTS = ("MBQC", "Mathlib")
+LEAN_LIBRARIES = ("core Lean and Mathlib v4.21.0 (import Mathlib.<module>; its definitions are trusted vocabulary); the "
+                  "pattern semantics in MBQC.Defs.Semantics (import MBQC.Defs.Semantics: Bits, QOp, branch, Implements, "
+                  "Deterministic, IsIsometry, successProb, jGate, jPattern)")
 
 # Lean constructs a proposed file may not contain: they bypass the kernel, run code at build time,
 # or extend the syntax. Proof automation (simp, omega, grind, decide) is fine.
@@ -224,6 +234,8 @@ def describe(dag: Dag, node: Node, sources: bool = False) -> dict:
             "lean_forbidden": [why for _, why in FORBIDDEN_LEAN],
         },
         "own_definitions": OWN_DEFINITIONS,
+        "lean_libraries": LEAN_LIBRARIES,
+        "split": describe_split(dag, node),
         **({"lean_sources": lean_sources(dag.root)} if sources else {}),
     }
 
@@ -317,8 +329,9 @@ def scan_lean(text: str) -> list[str]:
             problems.append(why)
     for m in re.finditer(r"^\s*import\s+(.+)$", code, flags=re.M):
         for mod in m.group(1).split():
-            if not mod.startswith("MBQC.") or mod.startswith("MBQC.Papers."):
-                problems.append(f"imports {mod} (only existing MBQC modules outside MBQC.Papers)")
+            ok = any(mod == r or mod.startswith(r + ".") for r in LEAN_IMPORT_ROOTS) and not mod.startswith("MBQC.Papers.")
+            if not ok:
+                problems.append(f"imports {mod} (only Mathlib and existing MBQC modules outside MBQC.Papers)")
     return sorted(set(problems))
 
 
@@ -504,6 +517,198 @@ def apply_variant(root: Path, dag: Dag, node_id: str, src: Path, prop: dict, run
             path.unlink(missing_ok=True)
 
 
+# ---------------------------------------------------------------- theorem families
+
+def part_id(parent: str, suffix: str) -> str:
+    return f"{parent}__{suffix}"
+
+
+def is_part(node: Node) -> bool:
+    return "part" in node.tags or bool((node.raw.get("paper") or {}).get("part_of"))
+
+
+def family_parts(dag: Dag, node_id: str) -> list[str]:
+    return [e.src for e in dag.edges if e.dst == node_id and e.kind == "part_of"]
+
+
+def splittable(node: Node) -> bool:
+    """A bundled paper theorem that can still be split: no Lean yet, no checks, not a family, not itself a part."""
+    return (isinstance(node.raw.get("paper"), dict) and not node.lean_decl and not node.checks
+            and "family" not in node.tags and "split-rejected" not in node.tags and not is_part(node))
+
+
+def validate_split(dag: Dag, node: Node, prop: dict) -> list[str]:
+    """Structural checks only: what the parts say is reviewed by a person, like any formalized statement."""
+    errs = []
+    if prop.get("node") not in (None, node.id):
+        errs.append(f"proposal.json names node {prop.get('node')!r}, not {node.id}")
+    parts = prop.get("parts")
+    if not isinstance(parts, list) or not 2 <= len(parts) <= MAX_PARTS:
+        return errs + [f"a split has 2 to {MAX_PARTS} parts (use outcome no_split for a single claim)"]
+    suffixes = []
+    for i, part in enumerate(parts):
+        if not isinstance(part, dict):
+            errs.append(f"part {i} is not an object")
+            continue
+        suf = str(part.get("suffix") or "")
+        if not re.fullmatch(r"[a-z][a-z0-9_]{0,39}", suf):
+            errs.append(f"part {i}: suffix must be lowercase letters, digits and _ (got {suf!r})")
+        if part_id(node.id, suf) in dag.nodes:
+            errs.append(f"part {i}: {part_id(node.id, suf)} already exists")
+        suffixes.append(suf)
+        title, statement = str(part.get("title") or "").strip(), str(part.get("statement") or "").strip()
+        if not 3 <= len(title) <= 200:
+            errs.append(f"part {suf}: title of 3 to 200 characters")
+        if not 20 <= len(statement) <= 4000:
+            errs.append(f"part {suf}: a self-contained statement of 20 to 4000 characters")
+        if " ".join(statement.split()) == " ".join(node.statement.split()):
+            errs.append(f"part {suf}: repeats the whole theorem; a part states one claim")
+        if part.get("kind") not in PART_KINDS:
+            errs.append(f"part {suf}: kind must be one of {', '.join(PART_KINDS)}")
+    if len(set(suffixes)) != len(suffixes):
+        errs.append("part suffixes must be distinct")
+    known = set(suffixes)
+    deps = {str(p.get("suffix")): [str(d) for d in (p.get("depends_on") or [])] for p in parts if isinstance(p, dict)}
+    for suf, ds in deps.items():
+        for d in ds:
+            if d not in known or d == suf:
+                errs.append(f"part {suf}: depends_on names {d!r}, not another part")
+    seen, stack = set(), set()
+
+    def cyclic(u):
+        if u in stack:
+            return True
+        if u in seen:
+            return False
+        seen.add(u)
+        stack.add(u)
+        bad = any(cyclic(v) for v in deps.get(u, []) if v in known)
+        stack.discard(u)
+        return bad
+    if any(cyclic(u) for u in deps):
+        errs.append("the parts' depends_on edges form a cycle")
+    cov = prop.get("coverage")
+    if not isinstance(cov, list) or not cov:
+        errs.append("coverage maps every claim of the theorem to the part that carries it: [{claim, part}]")
+    else:
+        for c in cov:
+            if not (isinstance(c, dict) and str(c.get("claim") or "").strip() and c.get("part") in known):
+                errs.append(f"coverage entries are {{claim, part}} with part one of the suffixes; got {str(c)[:120]}")
+                break
+        else:
+            missing = known - {c["part"] for c in cov}
+            if missing:
+                errs.append("every part must carry at least one claim of the theorem: " + ", ".join(sorted(missing)))
+    return errs
+
+
+def apply_split(root: Path, dag: Dag, node: Node, src: Path, prop: dict, dry_run: bool = False, echo=print) -> dict:
+    """split: the parts become theorem nodes beside the parent, which becomes a family (part_of edges, tag "family",
+    no longer an open theorem). no_split: nothing changes. unsplit: a person rejected the split; the parts are removed
+    and the parent is open again (refused once a part has Lean). Rejected proposals change nothing."""
+    row = {"node": node.id, "dry_run": dry_run}
+    outcome, reason = prop["outcome"], str(prop.get("reason") or "")[:600]
+    if outcome == "no_split":
+        return {**row, "outcome": "no_split", "reason": reason, "accepted": True}
+    attempts = src / "attempts.json"
+    raw_before = node.path.read_text(encoding="utf-8")
+    written: list[Path] = []
+    removed: dict[Path, str] = {}
+
+    def restore():
+        node.path.write_text(raw_before, encoding="utf-8")
+        for f in written:
+            f.unlink(missing_ok=True)
+        for f, text in removed.items():
+            f.write_text(text, encoding="utf-8")
+
+    def keep_record() -> None:
+        if attempts.exists():
+            dest = root / "dag" / "proposals" / node.id
+            dest.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(attempts, dest / time.strftime("attempts-%Y%m%dT%H%M%SZ.json", time.gmtime()))
+
+    raw = _load_raw(node)
+    if outcome == "unsplit":
+        if "family" not in node.tags:
+            return {**row, "outcome": "rejected", "reason": "not a theorem family: nothing to unsplit"}
+        parts = [dag.nodes[i] for i in family_parts(dag, node.id) if i in dag.nodes]
+        formal = [p.id for p in parts if p.lean_decl or p.checks]
+        if formal:
+            return {**row, "outcome": "rejected", "reason": "parts already formalized, remove them by hand: " + ", ".join(formal)}
+        users = sorted({e.dst for e in dag.edges if e.src in {p.id for p in parts} and e.dst != node.id
+                        and e.dst not in {p.id for p in parts}})
+        if users:
+            return {**row, "outcome": "rejected", "reason": "other nodes rely on the parts: " + ", ".join(users)}
+        for p in parts:
+            removed[p.path] = p.path.read_text(encoding="utf-8")
+            p.path.unlink()
+        raw["depends_on"] = [d for d in raw.get("depends_on") or [] if d.get("kind") != "part_of"] or None
+        if raw["depends_on"] is None:
+            raw.pop("depends_on")
+        raw["tags"] = [t for t in raw.get("tags", []) if t not in ("family", "open")] + ["open", "split-rejected"]
+        _note(raw, f"split rejected, {len(parts)} part(s) removed: {reason}")
+        _save_raw(node, raw)
+        result = {**row, "outcome": "unsplit", "reason": reason, "accepted": True, "removed": [p.id for p in parts]}
+    else:
+        if not splittable(node):
+            return {**row, "outcome": "rejected", "reason": "only an open paper theorem (no Lean, no checks, not a family "
+                                                            "or a part) can be split"}
+        errs = validate_split(dag, node, prop)
+        if errs:
+            return {**row, "outcome": "rejected", "reason": "; ".join(errs)}
+        ids = []
+        for part in prop["parts"]:
+            pid = part_id(node.id, part["suffix"])
+            ids.append(pid)
+            praw = {"id": pid, "kind": "theorem", "title": str(part["title"]).strip()[:200],
+                    "statement": str(part["statement"]).strip()[:4000],
+                    "description": f"Part of {node.id} ({part['kind']}), split from it by the theorem splitter; the "
+                                   "statement awaits human review.",
+                    "paper": {**raw["paper"], "theorem_id": pid, "part_of": node.id, "part_kind": part["kind"]},
+                    "tags": ["paper", "open", "part", f"part:{part['kind']}"]}
+            deps = [{"node": part_id(node.id, d), "kind": "uses"} for d in part.get("depends_on") or []]
+            if deps:
+                praw["depends_on"] = deps
+            f = node.path.parent / f"{pid}.yaml"
+            f.write_text(yaml.safe_dump(praw, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
+            written.append(f)
+        raw["depends_on"] = list(raw.get("depends_on") or []) + [{"node": i, "kind": "part_of"} for i in ids]
+        raw["tags"] = [t for t in raw.get("tags", []) if t != "open"] + ["family"]
+        cov = "; ".join(f"{c['part']}: {str(c['claim'])[:120]}" for c in prop["coverage"])[:1500]
+        _note(raw, f"split into {len(ids)} parts by the theorem splitter ({reason}). Coverage: {cov}")
+        _save_raw(node, raw)
+        result = {**row, "outcome": "split", "reason": reason, "accepted": True, "parts": ids}
+    try:
+        load_dag(root)
+    except Exception as e:  # noqa: BLE001 - schema or edge problems
+        restore()
+        return {**row, "outcome": "rejected", "reason": f"the proposal makes the DAG invalid: {e}"}
+    if dry_run:
+        restore()
+    else:
+        keep_record()
+        echo(f"{node.id}: {result['outcome']} " + ", ".join(result.get("parts") or result.get("removed") or []))
+    return result
+
+
+def describe_split(dag: Dag, node: Node) -> dict:
+    """What a split proposal for a bundled theorem looks like (part of the open-theorem brief)."""
+    return {
+        "splittable": splittable(node), "is_part": is_part(node), "part_of": (node.raw.get("paper") or {}).get("part_of"),
+        "part_of_title": dag.nodes[parent].title if (parent := (node.raw.get("paper") or {}).get("part_of")) in dag.nodes else None,
+        "part_kind": (node.raw.get("paper") or {}).get("part_kind"),
+        "proposal.json": {"node": node.id, "outcome": "split | no_split", "reason": "why (or why it is one claim)",
+                          "parts": [{"suffix": "short_name (lowercase)", "title": "short title",
+                                     "statement": "one claim, self-contained, with its hypotheses stated",
+                                     "kind": " | ".join(PART_KINDS), "depends_on": ["suffix of another part"]}],
+                          "coverage": [{"claim": "a claim of the theorem, quoted or paraphrased", "part": "suffix"}]},
+        "rules": [f"2 to {MAX_PARTS} parts; one claim each; every claim of the theorem carried by a part",
+                  f"each part becomes the node {node.id}__<suffix> and an open theorem of its own",
+                  "a theorem with a single claim: outcome no_split (nothing changes)"],
+    }
+
+
 def apply_one(root: Path, node_id: str, src: Path, run_checks: bool = True, dry_run: bool = False,
               echo=print, extra_fixed: list[dict] | None = None) -> dict:
     """Check one proposal and, unless dry_run, add it to the DAG. Rejected proposals change nothing."""
@@ -518,6 +723,8 @@ def apply_one(root: Path, node_id: str, src: Path, run_checks: bool = True, dry_
         return apply_variant(root, dag, node_id, src, peek, run_checks=run_checks, dry_run=dry_run, echo=echo)
     if node is not None and isinstance(peek, dict) and peek.get("outcome") == PROOF_OUTCOME:
         return apply_proof(root, dag, node, src, peek, run_checks=run_checks, dry_run=dry_run, echo=echo)
+    if node is not None and isinstance(peek, dict) and peek.get("outcome") in SPLIT_OUTCOMES:
+        return apply_split(root, dag, node, src, peek, dry_run=dry_run, echo=echo)
     if node is None or node_id not in {n.id for n in open_theorems(dag)}:
         return {**row, "outcome": "skipped", "reason": "not an open paper theorem"}
     ns, lean_file = lean_names(node)

@@ -22,7 +22,8 @@ src/mbqc_verify/          the code the tests call
   hamsim/                 Hamiltonian-simulation circuits, QSP angles, cost analysis
   tools/                  adapters for the pinned external tools (Stim, gridsynth, Qualtran, Azure RE)
   conventions.py          the convention axes every node declares
-lean/                     Lean 4 project (core Lean, no Mathlib): definitions, proofs, assumption axioms
+lean/                     Lean 4 project: definitions, proofs, assumption axioms; Mathlib (pinned) for the pattern
+                          semantics and for proposals that need analysis or linear algebra
 tools/                    external tools' pins and environments: requirements.txt (Stim, PyMatching, Qualtran, ...),
                           rre/ (the RRE + Cabaliser environment)
 dag/
@@ -103,7 +104,7 @@ dagtool run --stale && dagtool status && dagtool check
 Other commands: `dagtool show <id>`, `dagtool queue`, `dagtool render`, `dagtool summary`, `dagtool repro`,
 `dagtool pull-papers`, `dagtool export`, `dagtool report`, `dagtool open-theorems`, `dagtool feedback`,
 `dagtool apply-proposals`, `dagtool verdict-report`, `dagtool enhance-targets`, `dagtool enhance-feedback`,
-`dagtool tighten-targets`, `dagtool lean-check`, `dagtool proof-targets`, `dagtool heldout`, `dagtool tool`.
+`dagtool tighten-targets`, `dagtool families`, `dagtool unsplit`, `dagtool lean-check`, `dagtool proof-targets`, `dagtool heldout`, `dagtool tool`.
 `python experiments/hamsim/run_all.py` prints the full Hamiltonian-simulation report.
 
 ## Papers from the Thrust 2 review site
@@ -180,6 +181,14 @@ module becomes a DAG theorem, and the site's **Theorem DAG** tab shows this DAG.
   node `<id>_tighter<k>` (proposal.json adds `variant_of`, `title`, `statement`, `implies_original`). It is checked as a
   formalization plus `equivalence/implies_original`, which proves stmt(variant) → stmt(original) without the
   original's proof. A rejected or dry-run proposal leaves no node behind.
+- **Split** (theorem families): a paper theorem that bundles several claims (that a pattern realizes the same map,
+  its resource counts, an error or success bound) is proposed as parts (proposal.json `outcome: split`, `parts`
+  [{suffix, title, statement, kind resource | semantic | error_bound | lemma, depends_on}], `coverage`). Each part
+  becomes the open theorem `<id>__<suffix>`; the theorem gets `part_of` edges to them and the tag `family`, and is
+  as true as its weakest part (refuted when one part is). Structural checks only; the parts' statements await review.
+  `no_split` changes nothing. A person rejects a split with `outcome: unsplit` (or `dagtool unsplit ID --reason ...`):
+  the parts go, the theorem is reopened and tagged `split-rejected`, so it is not split again. `dagtool families`
+  lists families and their parts.
 - **Verdict** (`dagtool/verdict.py`): *rejected* if refuted or broken, *verified* if effective truth is at least
   `empirical` (listing the test types that passed), otherwise *open*. `core_support` counts the definition, core and
   transfer nodes a claim rests on.
@@ -219,6 +228,28 @@ evidence and the committed results when it renders, so the page cannot drift fro
 for another paper, copy `dag/reports/saadatmand2024.yaml`, point it at that paper's nodes
 (`dag/nodes/reproductions/<id>/` are included automatically) and results, and run
 `dagtool report` (output in `dag/build/reports/`).
+
+## Mathlib and the pattern semantics
+
+`lean/lakefile.lean` requires Mathlib at the release matching `lean/lean-toolchain` (`v4.21.0`; bump both together).
+CI fetches Mathlib's prebuilt build (`lake exe cache get`, cached per manifest) and never compiles Mathlib. Locally:
+`cd lean && lake exe cache get && lake build`.
+
+- **Pattern semantics** (`lean/MBQC/Defs/Semantics.lean`, node `def.pattern_semantics`): what a pattern does to
+  states, in the computational basis of its qubits. `branch θ P o` is its map from inputs to outputs in the branch
+  with outcomes `o`; `Implements θ P U` (every branch is c·U with |c| = 2^(-m/2): strong determinism),
+  `Deterministic`, `IsIsometry`, `branchProb`, `successProb`, and the J step (`jGate`, `jPattern`,
+  `JPatternImplements`, stated, not assumed). The node's faithfulness needs a person's review against Graphix
+  (measurement bases per plane, angle signs, signal order); until then every theorem stated with it is unreviewed.
+- **Trust policy** (`dag/suites/policy.yaml`): `vocabulary.trusted_modules` (Init, Mathlib, Batteries) are general
+  mathematics, which the vocabulary check accepts as it accepts core Lean. Quantum and MBQC notions are not trusted
+  from any library: they come from vetted definition nodes. `lean_imports` (MBQC, Mathlib) is what a proposal may
+  import (`MBQC.Papers.*` excepted).
+- Proposals see the libraries in their brief (`lean_libraries`) and the vetted Lean sources (`lean_sources`).
+
+A quantum-information library (QuantumInfo, Lean-QIT, Lean-Quantum) is not added yet: none of their releases pins
+this Mathlib, and their builds are not in Mathlib's cache. Trace distance and channels can be added as vetted
+definitions on Mathlib, or the library once the toolchain moves.
 
 ## How status works
 

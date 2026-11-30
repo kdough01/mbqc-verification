@@ -255,8 +255,20 @@ def compute(dag: Dag, evidence: dict | None = None, reviews: dict | None = None)
         front: set[str] = set()
         broken = False
         proof_grade = TRUTH_RANK.get(s.own_truth, -1) >= TRUTH_RANK["proved_modulo"] and node.kind != "definition"
+        parts = [e.src for e in parents_of(node_id) if e.kind == "part_of"]
+        if parts and not s.evidence:
+            # A theorem family (a bundled theorem split into its parts): as true as its weakest part, and false as
+            # soon as one part is refuted.
+            truths = [st[p].eff_truth for p in parts]
+            eff = "refuted" if "refuted" in truths else _rank_min(truths)
         for e in parents_of(node_id):
             p, ps = dag.nodes[e.src], st[e.src]
+            if e.kind == "part_of":
+                front |= frontier[e.src]
+                broken = broken or ps.broken
+                if ps.stale or ps.upstream_stale:
+                    s.upstream_stale = True
+                continue
             if e.kind == "instantiates" and not proof_grade:
                 continue
             if ps.eff_truth == "refuted" or ps.broken:
@@ -272,6 +284,8 @@ def compute(dag: Dag, evidence: dict | None = None, reviews: dict | None = None)
                 eff = _rank_min([eff, "proved" if ps.eff_truth == "defined" else ps.eff_truth])
         faith = [s.own_faith] + [st[a].own_faith for a in dag.ancestors(node_id)
                                  if dag.nodes[a].kind in ("definition", "core")]
+        if parts and not s.evidence:
+            faith = [st[p].eff_faith for p in parts] + faith[1:]
         if eff == "proved" and front:
             eff = "proved_modulo"
         if broken and eff != "refuted":

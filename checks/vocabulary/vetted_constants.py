@@ -3,12 +3,13 @@ vocabulary/vetted_constants — every constant in the Lean statement comes from 
 
 What it checks
     That the statement of the node's Lean theorem (its type, not its proof) uses only constants from core Lean
-    (an Init.* module) or from the Lean names of definition and assumption nodes. A statement that passes
+    (an Init.* module), from the trusted libraries of dag/suites/policy.yaml (vocabulary.trusted_modules:
+    Mathlib, general mathematics), or from the Lean names of definition and assumption nodes. A statement that passes
     inherits most of its faithfulness from those definitions, which a person reviews once.
 
 How it works
     1. Inspects the node's declaration (checks/_shared/lean.py) and lists the constants in its type.
-    2. Skips those from Init.* modules.
+    2. Skips those from Init.* modules and the trusted libraries' modules.
     3. Looks up the node that owns each remaining constant (longest matching Lean name or namespace), keeping
        only definition and assumption nodes.
 
@@ -61,8 +62,9 @@ def run(node, params, ctx):
                 if ctx.dag.nodes[nid].kind in ("definition", "assumption")}
     spaces = own_namespaces(node, ctx.dag) if params.get("own_definitions") else []
     used, unvetted, own = {}, [], []
+    trusted = trusted_modules(ctx)
     for c in info["type_consts"]:
-        if c["module"].startswith("Init"):
+        if any(c["module"] == m or c["module"].startswith(m + ".") for m in trusted):
             continue
         nid = owner(c["name"], prefixes)
         if nid is not None:
@@ -80,6 +82,17 @@ def run(node, params, ctx):
                                       f"tested", evidence=ev)
     return Result("pass", summary=f"statement uses only core Lean and {len(used)} vetted node(s): "
                                   f"{', '.join(sorted(used)) or 'none'}", evidence=ev)
+
+
+def trusted_modules(ctx) -> tuple[str, ...]:
+    """Module prefixes whose constants count as vocabulary as they are: Init always, plus the policy's list."""
+    import yaml
+    root = getattr(ctx, "root", None) or getattr(ctx.dag, "root", None)
+    try:
+        policy = yaml.safe_load((root / "dag" / "suites" / "policy.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, TypeError, AttributeError):
+        policy = {}
+    return tuple(dict.fromkeys(["Init"] + list((policy.get("vocabulary") or {}).get("trusted_modules") or [])))
 
 
 def own_namespaces(node, dag) -> list[str]:

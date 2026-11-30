@@ -85,4 +85,6 @@ def input_hash(dag: Dag, node: Node, check_params: dict, check_files: list[Path]
     if node.lean_decl or uses_lean:
         parts["lean_sources"] = tree_hash(root / "lean", "*.lean")
         parts["lean_toolchain"] = file_hash(root / "lean" / "lean-toolchain")
+        if (root / "lean" / "lake-manifest.json").exists():     # the pinned Mathlib is an input too
+            parts["lean_packages"] = file_hash(root / "lean" / "lake-manifest.json")
     return _sha(json.dumps(parts, sort_keys=True).encode())[:16], parts

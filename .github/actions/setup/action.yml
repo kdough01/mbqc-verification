@@ -56,12 +56,29 @@ runs:
         fi
         echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+    # Mathlib (pinned in lean/lakefile.lean and lake-manifest.json) and its prebuilt build: fetched once per
+    # manifest, never compiled here.
+    - name: Cache the Lean packages (Mathlib and its build)
+      if: inputs.lean == 'true'
+      uses: actions/cache@v4
+      with:
+        path: lean/.lake/packages
+        key: lake-packages-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+
+    - name: Fetch Mathlib's prebuilt build
+      if: inputs.lean == 'true'
+      shell: bash
+      working-directory: lean
+      run: lake exe cache get
+
     - name: Cache the Lean build
       if: inputs.lean == 'true'
       uses: actions/cache@v4
       with:
-        path: lean/.lake
-        key: lake-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.lean', 'lean/**/*.lean') }}
+        path: |
+          lean/.lake
+          !lean/.lake/packages
+        key: lake-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.lean', 'lean/**/*.lean') }}
         restore-keys: lake-${{ runner.os }}-
 
     - name: Build the Lean project
