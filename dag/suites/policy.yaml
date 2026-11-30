@@ -10,6 +10,13 @@
 
 required: [lean, vocabulary, nonvacuity]          # added by the verifier for every formalized theorem
 
+# Lean libraries whose definitions a statement may use as they are (the vocabulary check treats their constants
+# like core Lean's): general mathematics, reviewed by its own community. Quantum and MBQC notions are not here:
+# they come from vetted definition nodes (e.g. def.pattern_semantics). A proposal may import these and MBQC.*.
+vocabulary:
+  trusted_modules: [Init, Mathlib, Batteries]
+lean_imports: [MBQC, Mathlib]
+
 # The tests a proposal may use for each type (checks/<type>/<name>.py).
 tests:
   finite:       [finite/exhaustive]

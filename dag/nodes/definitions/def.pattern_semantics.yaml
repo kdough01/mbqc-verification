@@ -1,0 +1,17 @@
+id: def.pattern_semantics
+kind: definition
+title: The map a measurement pattern implements
+statement: |
+  For a pattern P and a reading θ of its stored angles (units of π), in the computational basis of the qubits P names: every non-input qubit starts in |+⟩; commands act in order, E_ij as CZ, X_i^s and Z_i^s as Pauli corrections conditioned on the parity of the named outcomes, and ᵗ[M_i^α]ˢ = M_i^α X_i^s Z_i^t measures i in its plane (XY, YZ or XZ, Graphix's basis vectors) at the signal-corrected angle. For an outcome record o, branch(θ, P, o) is the resulting unnormalized map from the input qubits to the output qubits; its squared norm on a state is the probability of the branch. P implements U when every branch is c·U with |c| = 2^(-m/2) (m measurements: strong determinism, every branch equally likely); P is deterministic when it implements some U; successProb sums the probabilities of the accepted outcome records. jGate(α) and jPattern give the J(α) step, and JPatternImplements states (does not assume) that the J pattern implements J(α).
+statement_tex: |
+  \mathrm{branch}_\theta(P,o) = R_P \cdot \prod_{c \in P}^{\leftarrow} \mathrm{op}_{\theta,o}(c) \cdot J_P,\qquad
+  P \text{ implements } U \iff \forall o\ \exists c,\ |c| = 2^{-m/2},\ \mathrm{branch}_\theta(P,o) = c\,U
+description: |
+  The semantics of def.pattern (Danos, Kashefi and Panangaden's measurement calculus), on Mathlib's complex matrices.
+  Read the docstrings in lean/MBQC/Defs/Semantics.lean line by line against Graphix: the measurement basis of each
+  plane, the sign of the angle, the order of the signals, and |0⟩ = false. Until a person reviews it, every theorem
+  stated with it has unreviewed faithfulness.
+lean_decl: [MBQC.Semantics]
+depends_on:
+- {node: def.pattern, kind: uses}
+tags: [mbqc, vocabulary, semantics]

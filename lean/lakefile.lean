@@ -1,8 +1,12 @@
 import Lake
 open Lake DSL
 
-/-! The Lean side of mbqc-verification. Core Lean only (no Mathlib), so it builds
-anywhere elan can fetch the toolchain. `grind` is used for ring identities. -/
+/-! The Lean side of mbqc-verification. Most of it is core Lean (`grind` for ring identities); the pattern
+semantics (MBQC/Defs/Semantics.lean) and proposals that state analytic or semantic claims use Mathlib, pinned to
+the release that matches lean-toolchain. CI fetches Mathlib's prebuilt build (`lake exe cache get`) before
+`lake build`, so Mathlib itself is never compiled here. Bumping it means bumping lean-toolchain to the same release. -/
+
+require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v4.21.0"
 
 package mbqc where
   leanOptions := #[⟨`autoImplicit, false⟩]

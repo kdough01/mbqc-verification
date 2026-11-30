@@ -22,7 +22,8 @@ src/mbqc_verify/          the code the tests call
   hamsim/                 Hamiltonian-simulation circuits, QSP angles, cost analysis
   tools/                  adapters for the pinned external tools (Stim, gridsynth, Qualtran, Azure RE)
   conventions.py          the convention axes every node declares
-lean/                     Lean 4 project (core Lean, no Mathlib): definitions, proofs, assumption axioms
+lean/                     Lean 4 project: definitions, proofs, assumption axioms; Mathlib (pinned) for the pattern
+                          semantics and for proposals that need analysis or linear algebra
 tools/                    external tools' pins and environments: requirements.txt (Stim, PyMatching, Qualtran, ...),
                           rre/ (the RRE + Cabaliser environment)
 dag/
@@ -227,6 +228,28 @@ evidence and the committed results when it renders, so the page cannot drift fro
 for another paper, copy `dag/reports/saadatmand2024.yaml`, point it at that paper's nodes
 (`dag/nodes/reproductions/<id>/` are included automatically) and results, and run
 `dagtool report` (output in `dag/build/reports/`).
+
+## Mathlib and the pattern semantics
+
+`lean/lakefile.lean` requires Mathlib at the release matching `lean/lean-toolchain` (`v4.21.0`; bump both together).
+CI fetches Mathlib's prebuilt build (`lake exe cache get`, cached per manifest) and never compiles Mathlib. Locally:
+`cd lean && lake exe cache get && lake build`.
+
+- **Pattern semantics** (`lean/MBQC/Defs/Semantics.lean`, node `def.pattern_semantics`): what a pattern does to
+  states, in the computational basis of its qubits. `branch θ P o` is its map from inputs to outputs in the branch
+  with outcomes `o`; `Implements θ P U` (every branch is c·U with |c| = 2^(-m/2): strong determinism),
+  `Deterministic`, `IsIsometry`, `branchProb`, `successProb`, and the J step (`jGate`, `jPattern`,
+  `JPatternImplements`, stated, not assumed). The node's faithfulness needs a person's review against Graphix
+  (measurement bases per plane, angle signs, signal order); until then every theorem stated with it is unreviewed.
+- **Trust policy** (`dag/suites/policy.yaml`): `vocabulary.trusted_modules` (Init, Mathlib, Batteries) are general
+  mathematics, which the vocabulary check accepts as it accepts core Lean. Quantum and MBQC notions are not trusted
+  from any library: they come from vetted definition nodes. `lean_imports` (MBQC, Mathlib) is what a proposal may
+  import (`MBQC.Papers.*` excepted).
+- Proposals see the libraries in their brief (`lean_libraries`) and the vetted Lean sources (`lean_sources`).
+
+A quantum-information library (QuantumInfo, Lean-QIT, Lean-Quantum) is not added yet: none of their releases pins
+this Mathlib, and their builds are not in Mathlib's cache. Trace distance and channels can be added as vetted
+definitions on Mathlib, or the library once the toolchain moves.
 
 ## How status works
 

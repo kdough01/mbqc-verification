@@ -66,6 +66,13 @@ SECRET_ENV = ("GITHUB_TOKEN", "GH_TOKEN", "ACTIONS_RUNTIME_TOKEN", "ACTIONS_ID_T
               "ACTIONS_ID_TOKEN_REQUEST_URL")
 SECRET_PATTERN = re.compile(r"(TOKEN|SECRET|PASSWORD|API_KEY|CREDENTIAL)", re.I)
 
+# What a proposed Lean file may import (dag/suites/policy.yaml lean_imports): Mathlib, pinned in lean/lakefile.lean,
+# and the verifier's own modules outside MBQC.Papers.
+LEAN_IMPORT_ROOTS = ("MBQC", "Mathlib")
+LEAN_LIBRARIES = ("core Lean and Mathlib v4.21.0 (import Mathlib.<module>; its definitions are trusted vocabulary); the "
+                  "pattern semantics in MBQC.Defs.Semantics (import MBQC.Defs.Semantics: Bits, QOp, branch, Implements, "
+                  "Deterministic, IsIsometry, successProb, jGate, jPattern)")
+
 # Lean constructs a proposed file may not contain: they bypass the kernel, run code at build time,
 # or extend the syntax. Proof automation (simp, omega, grind, decide) is fine.
 FORBIDDEN_LEAN = [
@@ -227,6 +234,7 @@ def describe(dag: Dag, node: Node, sources: bool = False) -> dict:
             "lean_forbidden": [why for _, why in FORBIDDEN_LEAN],
         },
         "own_definitions": OWN_DEFINITIONS,
+        "lean_libraries": LEAN_LIBRARIES,
         "split": describe_split(dag, node),
         **({"lean_sources": lean_sources(dag.root)} if sources else {}),
     }
@@ -321,8 +329,9 @@ def scan_lean(text: str) -> list[str]:
             problems.append(why)
     for m in re.finditer(r"^\s*import\s+(.+)$", code, flags=re.M):
         for mod in m.group(1).split():
-            if not mod.startswith("MBQC.") or mod.startswith("MBQC.Papers."):
-                problems.append(f"imports {mod} (only existing MBQC modules outside MBQC.Papers)")
+            ok = any(mod == r or mod.startswith(r + ".") for r in LEAN_IMPORT_ROOTS) and not mod.startswith("MBQC.Papers.")
+            if not ok:
+                problems.append(f"imports {mod} (only Mathlib and existing MBQC modules outside MBQC.Papers)")
     return sorted(set(problems))
 
 

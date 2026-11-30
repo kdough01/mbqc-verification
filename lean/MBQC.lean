@@ -1,4 +1,5 @@
 import MBQC.Defs.Pattern
+import MBQC.Defs.Semantics
 import MBQC.Defs.JCZ
 import MBQC.Defs.HamSimSlide
 import MBQC.Core.ResourceAdditivity
