@@ -152,13 +152,20 @@ def resources(circuit: Path, compiler: str, fidelity: bool = True) -> dict:
 
 def build(dag: Dag, node_id: str, feedback: dict | None = None, circuit: Path | None = None,
           compiler: str | None = None, fidelity: bool = True) -> dict:
-    if node_id not in dag.nodes:
+    node = dag.nodes.get(node_id)
+    variant = feedback is not None and node is None and feedback.get("variant_of") in dag.nodes
+    if node is None and not variant:
         raise KeyError(f"unknown node {node_id}")
-    node = dag.nodes[node_id]
     from .evidence import git_commit
     body = from_feedback(dag, node_id, feedback) if feedback is not None else from_dag(dag, node_id)
-    rep = {"format": FORMAT, "theorem_id": node_id, "title": node.title, "kind": node.kind,
-           "statement": node.statement.strip(), "paper": node.raw.get("paper"),
+    if variant:      # a tighten proposal's new node exists only inside its dry run
+        orig = dag.nodes[feedback["variant_of"]]
+        title, kind, statement = feedback.get("title") or node_id, "theorem", feedback.get("statement") or ""
+        paper = {**(orig.raw.get("paper") or {}), "theorem_id": node_id}
+    else:
+        title, kind, statement, paper = node.title, node.kind, node.statement.strip(), node.raw.get("paper")
+    rep = {"format": FORMAT, "theorem_id": node_id, "title": title, "kind": kind,
+           "statement": statement, "paper": paper, "variant_of": feedback.get("variant_of") if feedback else None,
            "verifier": {"repo": "kdough01/mbqc-verification", **git_commit(dag.root)}, "generated": now(), **body}
     top = body["decided_by"][0] if body["decided_by"] else None
     rep["tool"] = top["test"] if top else None

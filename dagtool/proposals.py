@@ -18,6 +18,11 @@ repositories, such as the Quantum Genesis dashboard) and reach the verifier as d
     proposals/<node id>/suite.json      required for a formalization: claim type and proposed checks (suites.py)
     proposals/<node id>/checks.py       optional: predicates the suite's finite/refuter checks call (scanned)
 
+A tighten proposal states a stronger version of a formalized theorem as a new node, `<theorem id>_tighter<k>`
+(`dagtool tighten-targets`): proposal.json gives `variant_of` (the original), `title`, `statement` and
+`implies_original`, a theorem proving stmt(new) -> stmt(original). The verifier creates the node with a variant_of
+edge, adds the equivalence/implies_original check to the fixed ones, and treats the rest as a formalization.
+
 A proposal with outcome `proof` adds another Lean proof to a theorem that is already formalized. It goes in its
 own file and namespace (lean/MBQC/Papers/<paper>/<theorem>/Proof_<k>.lean, <namespace>.Proof_<k>), cannot import
 the other proofs, must state the theorem exactly as the main declaration does and must not repeat its proof term
@@ -110,6 +115,46 @@ def proof_targets(dag: Dag, only: set[str] | None = None) -> list[Node]:
     """Formalized paper theorems (a main Lean declaration with a lean check) that can take another proof."""
     return sorted((n for n in dag.nodes.values() if (not only or n.id in only) and isinstance(n.raw.get("paper"), dict)
                    and n.lean_decl and any(c.kind == "lean" for c in n.checks)), key=lambda n: n.id)
+
+
+TIGHTER = "_tighter"
+
+
+def tighten_targets(dag: Dag, only: set[str] | None = None) -> list[Node]:
+    """Formalized paper theorems (not variants themselves) that a stronger variant can be proposed for."""
+    return [n for n in proof_targets(dag, only) if TIGHTER not in n.id.rsplit(".", 1)[-1]]
+
+
+def next_variant_id(dag: Dag, node: Node) -> str:
+    k = 1
+    while f"{node.id}{TIGHTER}{k}" in dag.nodes:
+        k += 1
+    return f"{node.id}{TIGHTER}{k}"
+
+
+def describe_tighten(dag: Dag, node: Node) -> dict:
+    """What a stronger variant of a formalized theorem must look like: the original (to strengthen and to imply),
+    the new node's id, namespace and file, and the formalization format plus the fields a variant adds."""
+    from .status import compute
+    new_id = next_variant_id(dag, node)
+    virtual = Node(id=new_id, kind="theorem", title="", statement="", path=node.path, raw={"paper": node.raw["paper"]})
+    ns, path = lean_names(virtual)
+    base = describe(dag, node)
+    main_file = dag.root / lean_names(node)[1]
+    st = compute(dag)[node.id]
+    fmt = dict(base["proposal_format"])
+    fmt["directory"] = f"proposals/{new_id}/"
+    fmt["proposal.json"] = {**fmt["proposal.json"], "node": new_id, "outcome": "formalized", "variant_of": node.id,
+                            "title": "short title of the stronger statement",
+                            "statement": "the stronger statement, in words, as precise as the original's",
+                            "implies_original": f"{ns}.<name>: a theorem of type stmt(lean_decl) -> stmt({node.lean_decl})"}
+    return {**base, "node": new_id, "variant_of": node.id, "original_title": node.title,
+            "original_statement": node.statement.strip(), "original_decl": node.lean_decl,
+            "original_truth": st.display_truth, "original_lean_file": lean_names(node)[1].as_posix(),
+            "original_lean_source": main_file.read_text(encoding="utf-8") if main_file.exists() else None,
+            "namespace": ns, "lean_file": path.as_posix(),
+            "checks_run": ["lean", "vocabulary", "nonvacuity", "equivalence/implies_original", "+ the suite's checks"],
+            "proposal_format": fmt}
 
 
 def open_theorems(dag: Dag, only: set[str] | None = None) -> list[Node]:
@@ -372,8 +417,46 @@ class _Snapshot:
             p.write_bytes(data)
 
 
+def apply_variant(root: Path, dag: Dag, node_id: str, src: Path, prop: dict, run_checks: bool = True,
+                  dry_run: bool = False, echo=print) -> dict:
+    """A tighten proposal: create the variant node, then check it as a formalization with the implication check
+    added. The node file is removed again on a dry run or when the proposal is rejected."""
+    row = {"node": node_id, "dry_run": dry_run, "variant_of": prop.get("variant_of")}
+    orig = dag.nodes.get(str(prop.get("variant_of")))
+    if orig is None or orig.id not in {n.id for n in tighten_targets(dag)}:
+        return {**row, "outcome": "rejected", "reason": "variant_of must be a formalized paper theorem (dagtool tighten-targets)"}
+    if node_id != next_variant_id(dag, orig):
+        return {**row, "outcome": "rejected", "reason": f"the next variant of {orig.id} is {next_variant_id(dag, orig)}"}
+    if prop.get("outcome") != "formalized":
+        return {**row, "outcome": "rejected", "reason": "a tighten proposal must be a formalization (outcome formalized)"}
+    title, statement = str(prop.get("title") or "").strip(), str(prop.get("statement") or "").strip()
+    if not title or not statement:
+        return {**row, "outcome": "rejected", "reason": "a tighten proposal needs a title and a statement"}
+    virtual = Node(id=node_id, kind="theorem", title=title, statement=statement, path=orig.path, raw={"paper": orig.raw["paper"]})
+    ns, _ = lean_names(virtual)
+    imp = str(prop.get("implies_original") or "")
+    if not re.fullmatch(re.escape(ns) + r"\.[A-Za-z_][A-Za-z0-9_']*", imp):
+        return {**row, "outcome": "rejected", "reason": f"implies_original must be {ns}.<name>"}
+    path = orig.path.parent / f"{node_id}.yaml"
+    raw = {"id": node_id, "kind": "theorem", "title": title[:200], "statement": statement[:4000],
+           "description": f"A stronger version of {orig.id}, proposed as a tighten proposal.",
+           "paper": {**orig.raw["paper"], "theorem_id": node_id},
+           "depends_on": [{"node": orig.id, "kind": "variant_of"}], "tags": ["paper", "open", "tighter"]}
+    path.write_text(yaml.safe_dump(raw, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
+    keep = False
+    try:
+        out = apply_one(root, node_id, src, run_checks=run_checks, dry_run=dry_run, echo=echo,
+                        extra_fixed=[{"test": "equivalence/implies_original", "name": "implies-original",
+                                      "params": {"original": orig.lean_decl, "proof": imp}}])
+        keep = bool(out.get("accepted")) and out.get("outcome") == "formalized" and not dry_run
+        return {**out, "variant_of": orig.id, "title": title, "statement": statement}
+    finally:
+        if not keep:
+            path.unlink(missing_ok=True)
+
+
 def apply_one(root: Path, node_id: str, src: Path, run_checks: bool = True, dry_run: bool = False,
-              echo=print) -> dict:
+              echo=print, extra_fixed: list[dict] | None = None) -> dict:
     """Check one proposal and, unless dry_run, add it to the DAG. Rejected proposals change nothing."""
     dag = load_dag(root)
     node = dag.nodes.get(node_id)
@@ -382,6 +465,8 @@ def apply_one(root: Path, node_id: str, src: Path, run_checks: bool = True, dry_
         peek = json.loads((src / "proposal.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         peek = None
+    if node is None and isinstance(peek, dict) and peek.get("variant_of"):
+        return apply_variant(root, dag, node_id, src, peek, run_checks=run_checks, dry_run=dry_run, echo=echo)
     if node is not None and isinstance(peek, dict) and peek.get("outcome") == PROOF_OUTCOME:
         return apply_proof(root, dag, node, src, peek, run_checks=run_checks, dry_run=dry_run, echo=echo)
     if node is None or node_id not in {n.id for n in open_theorems(dag)}:
@@ -468,7 +553,7 @@ def apply_one(root: Path, node_id: str, src: Path, run_checks: bool = True, dry_
     fixed = [{"test": "lean/proof"}, {"test": "vocabulary/vetted_constants"},
              {"test": "nonvacuity/witness", "params": {"witness": prop["witness"]}} if prop.get("witness")
              else {"test": "nonvacuity/witness"}]
-    raw["checks"] = [{**c, "origin": "verifier"} for c in fixed] + suite_checks
+    raw["checks"] = [{**c, "origin": "verifier"} for c in fixed + list(extra_fixed or [])] + suite_checks
     if checks_py is not None:
         raw["code"] = sorted(set(raw.get("code") or []) | {pred_file.relative_to(root).as_posix()})
     raw["tags"] = [t for t in raw.get("tags", []) if not t.startswith("claim:")] + [f"claim:{suite['claim_type']}"]

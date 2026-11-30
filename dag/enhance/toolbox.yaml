@@ -1,0 +1,46 @@
+# The enhancement toolbox: what an enhancement proposal may ask the verifier to run on its candidate circuit.
+#
+# A proposal (enhance.json) picks one compiler, an ordered list of passes (each at most once per pass name, with
+# parameters inside the declared ranges) and optionally one plug-in. The verifier runs them; the proposal never
+# runs anything. Changing this file is a change to the verifier and needs the code owner's review.
+
+compilers: [graphix, graphix_opt]          # src/mbqc_verify/compilers, environment "main" only
+
+passes:                                    # Qiskit transpiler passes, applied in the order the proposal lists
+  transpile:
+    describe: Qiskit's preset pass manager at an optimization level (basis rz, sx, x, cx; seed fixed)
+    params: {optimization_level: {values: [0, 1, 2, 3]}, seed: {integers: [0, 1000000]}}
+  optimize_1q:
+    describe: merge runs of single-qubit gates (Optimize1qGatesDecomposition, basis rz, sx, x)
+    params: {}
+  commutative_cancellation:
+    describe: cancel self-inverse gates and merge rotations across commuting gates (CommutativeCancellation)
+    params: {}
+  inverse_cancellation:
+    describe: cancel adjacent gate-inverse pairs of cx, cz, h, x, y, z (InverseCancellation)
+    params: {}
+  commutative_inverse_cancellation:
+    describe: cancel gate-inverse pairs that commute into each other (CommutativeInverseCancellation)
+    params: {}
+  remove_identity:
+    describe: drop gates equal to the identity up to a tolerance (RemoveIdentityEquivalent)
+    params: {}
+
+# Plug-ins: optimizers from other thrusts that need their own environment. A plug-in reads the candidate as OpenQASM
+# 2 and writes an equivalent OpenQASM 2 circuit; the verifier then checks equivalence and counts resources as for
+# any candidate. It runs only when its environment variable names a Python with the thrust's package installed and
+# `command` is set (the command gets --in FILE --out FILE). T1 and T3 produce measurement maps and graph states, not
+# circuits, so each needs a small adapter that writes the equivalent circuit before it can run here.
+plugins:
+  t1_fmcc_dac:
+    thrust: T1 (pattern optimization)
+    describe: FMCC / DAC circuit search (thrusts/1-pattern-optimization); minimizes cluster depth and photon use
+    env: MBQC_T1_PYTHON
+    command: null            # adapter needed: DAC result -> equivalent OpenQASM 2 circuit
+  t3_rlgs:
+    thrust: T3 (graph compilation)
+    describe: RLGS graph-state generation (thrusts/3-graph-compilation/RLGS); minimizes T + λE
+    env: MBQC_T3_PYTHON
+    command: null            # adapter needed: generated graph state -> equivalent OpenQASM 2 circuit
+
+limits: {max_qubits_unitary: 10, max_qubits_states: 20, states: 8, max_gates: 20000, delta: 1.0e-9}

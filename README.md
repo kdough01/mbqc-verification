@@ -102,7 +102,8 @@ dagtool run --stale && dagtool status && dagtool check
 `dagtool tests` lists every test; `dagtool test <type>/<name> --node <id>` runs one without writing anything.
 Other commands: `dagtool show <id>`, `dagtool queue`, `dagtool render`, `dagtool summary`, `dagtool repro`,
 `dagtool pull-papers`, `dagtool export`, `dagtool report`, `dagtool open-theorems`, `dagtool feedback`,
-`dagtool apply-proposals`, `dagtool verdict-report`, `dagtool lean-check`, `dagtool proof-targets`, `dagtool heldout`, `dagtool tool`.
+`dagtool apply-proposals`, `dagtool verdict-report`, `dagtool enhance-targets`, `dagtool enhance-feedback`,
+`dagtool tighten-targets`, `dagtool lean-check`, `dagtool proof-targets`, `dagtool heldout`, `dagtool tool`.
 `python experiments/hamsim/run_all.py` prints the full Hamiltonian-simulation report.
 
 ## Papers from the Thrust 2 review site
@@ -167,6 +168,18 @@ module becomes a DAG theorem, and the site's **Theorem DAG** tab shows this DAG.
   branch and prune, the procedure dReal implements): unsat proves it on the box (`bounded`); a δ-sat candidate
   refutes it only once an exact computation (`confirm`) shows it fails by more than δ; near misses grant `empirical`
   (true within δ). Proposals may use it with predicates from their `checks.py`.
+- **Enhancement** (`dagtool enhance-targets`, `dagtool enhance-feedback --target NAME --candidate DIR`): a cheaper
+  construction of a theorem's computation. `dag/enhance/targets.yaml` names each target's node and frozen reference
+  circuit; a proposal is `candidate.qasm` plus `enhance.json` choosing a compiler, Qiskit passes and optionally a
+  plug-in from `dag/enhance/toolbox.yaml` (T1's FMCC/DAC and T3's RLGS have plug-in slots that need an adapter and
+  their own environment). The verifier checks the result implements the reference (whole unitary up to global phase,
+  or seeded random states above 10 qubits), checks the compiled pattern, and reports the metric against the naive
+  Graphix compilation of the reference. A broken construction is reported as refuted: the construction is wrong,
+  not the theorem, and recorders keep the last good version.
+- **Tighten** (`dagtool tighten-targets`): a stronger statement of a formalized theorem is proposed as the variant
+  node `<id>_tighter<k>` (proposal.json adds `variant_of`, `title`, `statement`, `implies_original`). It is checked as a
+  formalization plus `equivalence/implies_original`, which proves stmt(variant) → stmt(original) without the
+  original's proof. A rejected or dry-run proposal leaves no node behind.
 - **Verdict** (`dagtool/verdict.py`): *rejected* if refuted or broken, *verified* if effective truth is at least
   `empirical` (listing the test types that passed), otherwise *open*. `core_support` counts the definition, core and
   transfer nodes a claim rests on.
