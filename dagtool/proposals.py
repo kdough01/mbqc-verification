@@ -132,14 +132,14 @@ def next_variant_id(dag: Dag, node: Node) -> str:
     return f"{node.id}{TIGHTER}{k}"
 
 
-def describe_tighten(dag: Dag, node: Node) -> dict:
+def describe_tighten(dag: Dag, node: Node, sources: bool = False) -> dict:
     """What a stronger variant of a formalized theorem must look like: the original (to strengthen and to imply),
     the new node's id, namespace and file, and the formalization format plus the fields a variant adds."""
     from .status import compute
     new_id = next_variant_id(dag, node)
     virtual = Node(id=new_id, kind="theorem", title="", statement="", path=node.path, raw={"paper": node.raw["paper"]})
     ns, path = lean_names(virtual)
-    base = describe(dag, node)
+    base = describe(dag, node, sources=sources)
     main_file = dag.root / lean_names(node)[1]
     st = compute(dag)[node.id]
     fmt = dict(base["proposal_format"])
@@ -170,7 +170,25 @@ def open_theorems(dag: Dag, only: set[str] | None = None) -> list[Node]:
     return sorted(out, key=lambda n: n.id)
 
 
-def describe(dag: Dag, node: Node) -> dict:
+LEAN_SOURCE_DIRS = ("Defs", "Assumptions", "Core", "Transfer")   # the vetted vocabulary and the proved core results
+LEAN_SOURCE_CAP = 60_000
+
+
+def lean_sources(root: Path) -> dict[str, str]:
+    """The Lean a proposal builds on, by path: the vetted vocabulary (Defs, Assumptions) and the core and transfer
+    results, so a proposer can use their exact names and signatures."""
+    out, total = {}, 0
+    for d in LEAN_SOURCE_DIRS:
+        for f in sorted((root / "lean" / "MBQC" / d).rglob("*.lean")):
+            text = f.read_text(encoding="utf-8")
+            if total + len(text) > LEAN_SOURCE_CAP:
+                return out
+            out[f.relative_to(root).as_posix()] = text
+            total += len(text)
+    return out
+
+
+def describe(dag: Dag, node: Node, sources: bool = False) -> dict:
     """Everything a proposer needs, as data: the statement, where the Lean must go, the vetted vocabulary and the
     proved results it may build on, and the proposal format. No instructions, only facts about the verifier."""
     from .status import compute
@@ -206,6 +224,7 @@ def describe(dag: Dag, node: Node) -> dict:
             "lean_forbidden": [why for _, why in FORBIDDEN_LEAN],
         },
         "own_definitions": OWN_DEFINITIONS,
+        **({"lean_sources": lean_sources(dag.root)} if sources else {}),
     }
 
 
