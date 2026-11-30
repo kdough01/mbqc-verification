@@ -522,6 +522,17 @@ def cmd_unsplit(dag, args):
     return 0 if out.get("accepted") else 1
 
 
+def cmd_split_targets(dag, args):
+    from . import proposals as pr
+    todo = pr.split_targets(dag, set(args.node) if args.node else None)
+    if args.json:
+        print(json.dumps([pr.describe(dag, n) for n in todo], indent=1, ensure_ascii=False, default=str))
+    else:
+        print("\n".join(n.id + ("" if "open" in n.tags else "  (closed: " + ", ".join(t for t in n.tags if t in pr.NONRESULT_TAGS) + ")")
+                        for n in todo) or "nothing to split")
+    return 0
+
+
 def cmd_families(dag, args):
     from . import proposals as pr
     from .status import compute
@@ -651,6 +662,9 @@ def main(argv=None) -> int:
     p.add_argument("node")
     p.add_argument("--reason", required=True)
     p = sub.add_parser("families", help="theorem families and their parts (JSON)")
+    p = sub.add_parser("split-targets", help="paper theorems the splitter may split (open, or closed as a non-result)")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--node", action="append")
     args = ap.parse_args(argv)
 
     root = Path(args.root).resolve()

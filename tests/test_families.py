@@ -123,3 +123,18 @@ def test_unsplit_is_refused_once_a_part_has_lean(repo):  # noqa: F811
     f.write_text(yaml.safe_dump(raw))
     out = pr.apply_one(repo, TID, submit(repo, {"outcome": "unsplit", "reason": "no"}, "undo"), echo=lambda *a, **k: None)
     assert out["outcome"] == "rejected" and "already formalized" in out["reason"]
+
+
+def test_a_theorem_closed_as_a_nonresult_can_still_be_split(repo):  # noqa: F811
+    f = repo / f"dag/nodes/papers/p_abc/{TID}.yaml"
+    raw = yaml.safe_load(f.read_text())
+    raw["tags"] = ["paper", "not-formalizable"]                               # one claim needed missing semantics
+    f.write_text(yaml.safe_dump(raw))
+    dag = load_dag(repo)
+    assert pr.open_theorems(dag) == [] and [n.id for n in pr.split_targets(dag)] == [TID]
+    assert split(repo)["outcome"] == "split"
+    after = yaml.safe_load(f.read_text())
+    assert "family" in after["tags"] and "not-formalizable" not in after["tags"]
+    raw["tags"] = ["paper", "formalized"]
+    f.write_text(yaml.safe_dump(raw))
+    assert not pr.splittable(load_dag(repo).nodes[TID])                      # formalized theorems are not split
