@@ -53,6 +53,7 @@ def test_a_split_makes_a_family_of_open_parts(repo):  # noqa: F811
     assert {(e.src, e.kind) for e in dag.edges if e.dst == f"{TID}__success"} == {(f"{TID}__same_map", "uses")}
     d = pr.describe(dag, res)
     assert d["split"]["part_of"] == TID and d["split"]["splittable"] is False
+    assert d["split"]["part_of_title"] == "Theorem 1: counts add" and d["split"]["part_kind"] == "resource"
 
 
 def test_the_family_is_as_true_as_its_weakest_part(repo):  # noqa: F811
@@ -106,8 +107,12 @@ def test_a_person_rejects_a_split(repo):  # noqa: F811
     assert out["accepted"] and out["outcome"] == "unsplit" and len(out["removed"]) == 3
     after = yaml.safe_load((repo / f"dag/nodes/papers/p_abc/{TID}.yaml").read_text())
     assert "family" not in after["tags"] and "open" in after["tags"] and "depends_on" not in after
-    assert {k: v for k, v in after.items() if k != "notes"} == {k: v for k, v in before.items() if k != "notes"}
-    assert [n.id for n in pr.open_theorems(load_dag(repo))] == [TID]
+    assert after["tags"] == before["tags"] + ["split-rejected"]
+    assert {k: v for k, v in after.items() if k not in ("notes", "tags")} == {k: v for k, v in before.items() if k not in ("notes", "tags")}
+    dag = load_dag(repo)
+    assert [n.id for n in pr.open_theorems(dag)] == [TID]
+    assert not pr.splittable(dag.nodes[TID])                                 # a rejected split is not proposed again
+    assert split(repo)["outcome"] == "rejected"
 
 
 def test_unsplit_is_refused_once_a_part_has_lean(repo):  # noqa: F811

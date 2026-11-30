@@ -525,7 +525,7 @@ def family_parts(dag: Dag, node_id: str) -> list[str]:
 def splittable(node: Node) -> bool:
     """A bundled paper theorem that can still be split: no Lean yet, no checks, not a family, not itself a part."""
     return (isinstance(node.raw.get("paper"), dict) and not node.lean_decl and not node.checks
-            and "family" not in node.tags and not is_part(node))
+            and "family" not in node.tags and "split-rejected" not in node.tags and not is_part(node))
 
 
 def validate_split(dag: Dag, node: Node, prop: dict) -> list[str]:
@@ -637,7 +637,7 @@ def apply_split(root: Path, dag: Dag, node: Node, src: Path, prop: dict, dry_run
         raw["depends_on"] = [d for d in raw.get("depends_on") or [] if d.get("kind") != "part_of"] or None
         if raw["depends_on"] is None:
             raw.pop("depends_on")
-        raw["tags"] = [t for t in raw.get("tags", []) if t != "family"] + (["open"] if "open" not in raw.get("tags", []) else [])
+        raw["tags"] = [t for t in raw.get("tags", []) if t not in ("family", "open")] + ["open", "split-rejected"]
         _note(raw, f"split rejected, {len(parts)} part(s) removed: {reason}")
         _save_raw(node, raw)
         result = {**row, "outcome": "unsplit", "reason": reason, "accepted": True, "removed": [p.id for p in parts]}
@@ -687,6 +687,8 @@ def describe_split(dag: Dag, node: Node) -> dict:
     """What a split proposal for a bundled theorem looks like (part of the open-theorem brief)."""
     return {
         "splittable": splittable(node), "is_part": is_part(node), "part_of": (node.raw.get("paper") or {}).get("part_of"),
+        "part_of_title": dag.nodes[parent].title if (parent := (node.raw.get("paper") or {}).get("part_of")) in dag.nodes else None,
+        "part_kind": (node.raw.get("paper") or {}).get("part_kind"),
         "proposal.json": {"node": node.id, "outcome": "split | no_split", "reason": "why (or why it is one claim)",
                           "parts": [{"suffix": "short_name (lowercase)", "title": "short title",
                                      "statement": "one claim, self-contained, with its hypotheses stated",
