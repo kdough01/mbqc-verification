@@ -66,3 +66,12 @@ def test_proposals_declare_their_own_definitions():
                 [{"name": f"{NS}.H", "meaning": "x" * 2000}], [{"name": f"{NS}.H", "meaning": "ok here", "extra": 1}]):
         assert pr.validate_proposal(dag, node, dict(base, own_definitions=bad), NS), bad
     assert pr.OWN_DEFINITIONS["allowed"] is True
+
+
+def test_a_single_theorem_brief_carries_the_lean_it_builds_on():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    src = pr.lean_sources(root)
+    assert "lean/MBQC/Defs/Pattern.lean" in src and "structure Pattern" in src["lean/MBQC/Defs/Pattern.lean"]
+    assert sum(map(len, src.values())) <= pr.LEAN_SOURCE_CAP
+    assert not any(p.startswith("lean/MBQC/Papers/") for p in src)

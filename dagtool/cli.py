@@ -364,7 +364,7 @@ def cmd_open_theorems(dag, args):
     if args.count:
         print(len(todo))
     elif args.json:
-        print(json.dumps([pr.describe(dag, n) for n in todo], indent=1, ensure_ascii=False, default=str))
+        print(json.dumps([pr.describe(dag, n, sources=bool(args.node)) for n in todo], indent=1, ensure_ascii=False, default=str))
     else:
         print("\n".join(n.id for n in todo) or "nothing open")
     return 0
@@ -481,7 +481,7 @@ def cmd_tighten_targets(dag, args):
     from . import proposals as pr
     todo = pr.tighten_targets(dag, set(args.node) if args.node else None)
     if args.json:
-        print(json.dumps([pr.describe_tighten(dag, n) for n in todo], indent=1, ensure_ascii=False, default=str))
+        print(json.dumps([pr.describe_tighten(dag, n, sources=bool(args.node)) for n in todo], indent=1, ensure_ascii=False, default=str))
     else:
         print("\n".join(f"{n.id}  -> {pr.next_variant_id(dag, n)}" for n in todo) or "nothing formalized yet")
     return 0
