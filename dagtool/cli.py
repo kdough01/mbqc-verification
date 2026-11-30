@@ -24,6 +24,8 @@ dagtool — validate, run and inspect the theorem DAG.
     dagtool proof-targets [--json] [--node ID]   formalized theorems, their Lean proofs, and what another needs
     dagtool feedback --proposal DIR      every check on a proposal, then restore everything (nothing changes)
     dagtool feedback --node ID --results-root DIR   a node's reproduction checks on candidate results
+    dagtool verdict-report ID [--feedback FILE] [--circuit QASM --compiler NAME]
+                                         the verdict report for one theorem (JSON; writes nothing)
     dagtool apply-proposals DIR          apply proposals that pass (the proposals gate runs this)
     dagtool proposal-paths < FILES       fail if a changed path is not proposals/<node>/<allowed file>
     dagtool lean-check FILE              scan and compile one Lean file under lean/MBQC/Papers/
@@ -443,6 +445,25 @@ def cmd_feedback(dag, args):
     return 0 if ok else 1
 
 
+def cmd_verdict_report(dag, args):
+    from .verdict_report import build
+    fb = None
+    if args.feedback:
+        fb = json.loads(Path(args.feedback).read_text(encoding="utf-8"))
+    try:
+        rep = build(dag, args.id, feedback=fb, circuit=Path(args.circuit) if args.circuit else None,
+                    compiler=args.compiler, fidelity=not args.no_fidelity)
+    except (KeyError, ValueError) as e:
+        print(str(e).strip("'\""), file=sys.stderr)
+        return 2
+    text = json.dumps(rep, indent=1, ensure_ascii=False, default=str)
+    if args.out:
+        Path(args.out).write_text(text + "\n", encoding="utf-8")
+    else:
+        print(text)
+    return 0
+
+
 def cmd_apply_proposals(dag, args):
     from . import proposals as pr
     rows = pr.apply(dag.root, Path(args.dir), run_checks=not args.no_checks)
@@ -527,6 +548,13 @@ def main(argv=None) -> int:
     p.add_argument("--node", help="with --results-root: the node whose reproduction checks to run")
     p.add_argument("--results-root", help="directory holding candidate results files")
     p.add_argument("--no-checks", action="store_true", help="validate and compile only")
+    p = sub.add_parser("verdict-report", help="the verdict report for one theorem (JSON); changes nothing")
+    p.add_argument("id")
+    p.add_argument("--feedback", help="a proposal's feedback JSON (dagtool feedback --proposal) instead of the DAG")
+    p.add_argument("--circuit", help="an OpenQASM file whose compiled resources to report")
+    p.add_argument("--compiler", help="compiler for --circuit (default graphix, the naive baseline)")
+    p.add_argument("--no-fidelity", action="store_true", help="skip simulating the pattern against the circuit")
+    p.add_argument("--out")
     p = sub.add_parser("apply-proposals", help="apply the proposals in DIR that pass")
     p.add_argument("dir")
     p.add_argument("--report")

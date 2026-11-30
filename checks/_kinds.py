@@ -51,6 +51,9 @@ CHECK_KINDS: dict[str, KindMeta] = {
                              "Simulation against the exact answer on a stated domain"),
     "scaling":      KindMeta("truth", "empirical",
                              "Formula reproduces every count on a grid incl. held-out points"),
+    "smt":          KindMeta("truth", "bounded",
+                             "δ-complete decision of the negation over a box: unsat proves it on the box, "
+                             "a confirmed δ-sat witness refutes it"),
     "refuter":      KindMeta("truth", "empirical",
                              "Counterexample search; finds one (refuted) or records what was searched"),
     "literature":   KindMeta("truth", "assumed",

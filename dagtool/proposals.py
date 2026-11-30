@@ -489,8 +489,11 @@ def apply_one(root: Path, node_id: str, src: Path, run_checks: bool = True, dry_
         return {**row, "outcome": "formalized", "reason": reason, "accepted": True, "checks": []}
     from .runner import plan, run
     records = run(dag, plan(dag, node_ids={node_id}), echo=lambda *a, **k: None)
+    from .verdict_report import compact
     checks = [{"name": r["name"], "test": r["test"], "kind": r["kind"], "outcome": r["result"]["outcome"], "grants": r["result"]["grants"],
-               "summary": r["result"]["summary"], "origin": _origin(raw, r["name"])} for r in records]
+               "summary": r["result"]["summary"], "origin": _origin(raw, r["name"]),
+               **({"payload": compact(r["result"]["evidence"])} if compact(r["result"]["evidence"]) else {})}
+              for r in records]
     bad = [c for c in checks if c["outcome"] in ("fail", "error")]
     if bad:
         return reject("checks did not pass: " + "; ".join(f"{c['name']}: {c['summary']}" for c in bad), checks=checks)
