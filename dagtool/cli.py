@@ -512,6 +512,29 @@ def cmd_lean_check(dag, args):
     return 0 if ok else 1
 
 
+def cmd_unsplit(dag, args):
+    import tempfile
+    from . import proposals as pr
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "proposal.json").write_text(json.dumps({"node": args.node, "outcome": "unsplit", "reason": args.reason}))
+        out = pr.apply_one(dag.root, args.node, Path(d), echo=print)
+    print(json.dumps(out, indent=1))
+    return 0 if out.get("accepted") else 1
+
+
+def cmd_families(dag, args):
+    from . import proposals as pr
+    from .status import compute
+    st = compute(dag)
+    rows = [{"node": n.id, "title": n.title, "truth": st[n.id].display_truth,
+             "parts": [{"node": p, "title": dag.nodes[p].title, "kind": (dag.nodes[p].raw.get("paper") or {}).get("part_kind"),
+                        "truth": st[p].display_truth, "faithfulness": st[p].eff_faith}
+                       for p in pr.family_parts(dag, n.id) if p in dag.nodes]}
+            for n in dag.nodes.values() if "family" in n.tags]
+    print(json.dumps(rows, indent=1, ensure_ascii=False))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="dagtool", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=".", help="repository root (default: current directory)")
@@ -624,6 +647,10 @@ def main(argv=None) -> int:
     p = sub.add_parser("tool", help="run one pinned tool and print its output")
     p.add_argument("name")
     p.add_argument("--args", default="{}")
+    p = sub.add_parser("unsplit", help="reject a theorem split: remove its parts and reopen the theorem")
+    p.add_argument("node")
+    p.add_argument("--reason", required=True)
+    p = sub.add_parser("families", help="theorem families and their parts (JSON)")
     args = ap.parse_args(argv)
 
     root = Path(args.root).resolve()

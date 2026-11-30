@@ -138,7 +138,8 @@
               "uses",
               "assumes",
               "instantiates",
-              "variant_of"
+              "variant_of",
+              "part_of"
             ],
             "default": "uses"
           },
@@ -239,6 +240,13 @@
         },
         "module_id": {
           "type": "string"
+        },
+        "part_of": {
+          "type": "string",
+          "description": "For a part of a split theorem: the theorem family it belongs to."
+        },
+        "part_kind": {
+          "enum": ["resource", "semantic", "error_bound", "lemma"]
         },
         "paper_title": {
           "type": "string"

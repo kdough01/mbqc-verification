@@ -18,8 +18,10 @@ import yaml
 from mbqc_verify.conventions import CONVERTERS, Conventions
 
 KINDS = ("definition", "core", "assumption", "transfer", "lemma", "theorem")
-EDGE_KINDS = ("uses", "assumes", "instantiates", "variant_of")
-PROPAGATING_EDGES = ("uses", "assumes", "instantiates")   # variant_of carries no trust
+EDGE_KINDS = ("uses", "assumes", "instantiates", "variant_of", "part_of")
+# variant_of carries no trust. part_of links a theorem family to its parts (family depends_on part): the family is as
+# true as its weakest part (dagtool/status.py).
+PROPAGATING_EDGES = ("uses", "assumes", "instantiates", "part_of")
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
