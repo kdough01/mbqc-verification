@@ -1,0 +1,28 @@
+[
+ {
+  "n": 1,
+  "fingerprint": "72414343616305ea",
+  "files": [
+   "split.json"
+  ],
+  "rationale": "Split Lemma 2 into three parts: the exact decomposition with bound M_k (semantic), the values M_2=81 and M_4=14535 (resource), and the per-rotation generator cost (resource).",
+  "passed": true,
+  "accepted": true,
+  "summary": "split: Lemma 2 makes three claims: (a) every k-qubit unitary is exactly, up to a known global phase, a product of at most M_k Pauli rotations of weight at most k; (b) the numerical consequences M_2 = 81 and M_4 = 14535; (c) a per-rotation cost in generators J, CZ and arbitrary-angle rotations. (c) is about the cost of one rotation and (b) is arithmetic on Eq. (7), so they need different semantics from (a). The closing sentence 'Our calculation code counts the theorem's envelope, not floating-point cancellations' describes the authors' code and the paper's remark that angle certification is a separate",
+  "checks": [],
+  "report": null,
+  "feedback": {
+   "node": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat",
+   "dry_run": true,
+   "outcome": "split",
+   "reason": "Lemma 2 makes three claims: (a) every k-qubit unitary is exactly, up to a known global phase, a product of at most M_k Pauli rotations of weight at most k; (b) the numerical consequences M_2 = 81 and M_4 = 14535; (c) a per-rotation cost in generators J, CZ and arbitrary-angle rotations. (c) is about the cost of one rotation and (b) is arithmetic on Eq. (7), so they need different semantics from (a). The closing sentence 'Our calculation code counts the theorem's envelope, not floating-point cancellations' describes the authors' code and the paper's remark that angle certification is a separate",
+   "accepted": true,
+   "parts": [
+    "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition",
+    "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values",
+    "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__rotation_cost"
+   ]
+  },
+  "time": "2026-12-01T10:00:35Z"
+ }
+]

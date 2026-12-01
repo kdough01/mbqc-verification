@@ -1,0 +1,26 @@
+id: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__rotation_cost
+kind: theorem
+title: Generator cost of each Pauli rotation
+statement: Let k >= 1 and let R_P(a) = exp(-i a P / 2) be a Pauli rotation with P a Pauli word of weight
+  at most k, as occurring in the decomposition of a k-qubit unitary. In the paper's generator set (J(a)
+  = H R_z(a) with R_z(a) = exp(-i a Z / 2), and controlled-Z, CZ), each such rotation costs at most 10k
+  - 2 generators J, at most 2(k - 1) generators CZ, and one arbitrary-angle rotation.
+description: Part of paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat (resource),
+  split from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__rotation_cost
+  paper_id: p_3d26b0fcab93
+  module_id: m_fdf829808ce2
+  paper_title: A compositional measurement-based implementation of basic THRIFT with a sharper TFIM error
+    bound and conditional physical resources
+  pages:
+  - 5
+  - 6
+  part_of: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat
+  part_kind: resource
+tags:
+- paper
+- open
+- part
+- part:resource

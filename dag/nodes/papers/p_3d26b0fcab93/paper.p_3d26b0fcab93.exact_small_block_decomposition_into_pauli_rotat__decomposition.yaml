@@ -1,0 +1,26 @@
+id: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition
+kind: theorem
+title: Exact decomposition of a k-qubit unitary into at most M_k Pauli rotations
+statement: Let k >= 1 be a number of qubits, D = 2^k, and M_k = (2^k (2^k - 1) / 2) * [2(k-1)(2^k - 1)
+  + 2^(k+1) - 1] + 2^k - 1 (Eq. (7)). For a Pauli word P, R_P(a) = exp(-i a P / 2). Then every k-qubit
+  unitary U admits an exact decomposition, up to a known global phase, as a product of at most M_k Pauli
+  rotations R_P(a), each with P a Pauli word of weight at most k.
+description: Part of paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat (semantic),
+  split from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition
+  paper_id: p_3d26b0fcab93
+  module_id: m_fdf829808ce2
+  paper_title: A compositional measurement-based implementation of basic THRIFT with a sharper TFIM error
+    bound and conditional physical resources
+  pages:
+  - 5
+  - 6
+  part_of: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat
+  part_kind: semantic
+tags:
+- paper
+- open
+- part
+- part:semantic

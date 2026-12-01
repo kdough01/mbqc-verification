@@ -21,4 +21,23 @@ paper:
   - 6
 tags:
 - paper
-- open
+- family
+depends_on:
+- node: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition
+  kind: part_of
+- node: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values
+  kind: part_of
+- node: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__rotation_cost
+  kind: part_of
+notes: '[2026-12-01] split into 3 parts by the theorem splitter (Lemma 2 makes three claims: (a) every
+  k-qubit unitary is exactly, up to a known global phase, a product of at most M_k Pauli rotations of
+  weight at most k; (b) the numerical consequences M_2 = 81 and M_4 = 14535; (c) a per-rotation cost in
+  generators J, CZ and arbitrary-angle rotations. (c) is about the cost of one rotation and (b) is arithmetic
+  on Eq. (7), so they need different semantics from (a). The closing sentence ''Our calculation code counts
+  the theorem''s envelope, not floating-point cancellations'' describes the authors'' code and the paper''s
+  remark that angle certification is a separate). Coverage: decomposition: Any k-qubit unitary admits
+  an exact decomposition, up to a known global phase, into at most M_k (Eq. (7)) Pauli rotation; m_values:
+  Consequently M_2 = 81 and M_4 = 14535 are valid upper bounds.; rotation_cost: Each such rotation costs
+  at most 10k-2 generators J, 2(k-1) generators CZ, and one arbitrary-angle rotation.
+
+  '

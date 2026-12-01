@@ -1,0 +1,30 @@
+id: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values
+kind: theorem
+title: M_2 = 81 and M_4 = 14535 are valid upper bounds
+statement: With M_k = (2^k (2^k - 1) / 2) * [2(k-1)(2^k - 1) + 2^(k+1) - 1] + 2^k - 1 (Eq. (7)), M_2 =
+  81 and M_4 = 14535. Consequently, every 2-qubit unitary is, up to a known global phase, an exact product
+  of at most 81 Pauli rotations R_P(a) = exp(-i a P / 2) of weight at most 2, and every 4-qubit unitary
+  is, up to a known global phase, an exact product of at most 14535 such rotations of weight at most 4;
+  that is, 81 and 14535 are valid upper bounds.
+description: Part of paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat (resource),
+  split from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values
+  paper_id: p_3d26b0fcab93
+  module_id: m_fdf829808ce2
+  paper_title: A compositional measurement-based implementation of basic THRIFT with a sharper TFIM error
+    bound and conditional physical resources
+  pages:
+  - 5
+  - 6
+  part_of: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat
+  part_kind: resource
+tags:
+- paper
+- open
+- part
+- part:resource
+depends_on:
+- node: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition
+  kind: uses
