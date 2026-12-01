@@ -1,0 +1,33 @@
+{
+  "node": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat",
+  "outcome": "split",
+  "reason": "Lemma 2 makes three claims: (a) every k-qubit unitary is exactly, up to a known global phase, a product of at most M_k Pauli rotations of weight at most k; (b) the numerical consequences M_2 = 81 and M_4 = 14535; (c) a per-rotation cost in generators J, CZ and arbitrary-angle rotations. (c) is about the cost of one rotation and (b) is arithmetic on Eq. (7), so they need different semantics from (a). The closing sentence 'Our calculation code counts the theorem's envelope, not floating-point cancellations' describes the authors' code and the paper's remark that angle certification is a separate compiler obligation. It is a remark, not a mathematical claim, and is not carried by a part.",
+  "parts": [
+    {
+      "suffix": "decomposition",
+      "title": "Exact decomposition of a k-qubit unitary into at most M_k Pauli rotations",
+      "statement": "Let k >= 1 be a number of qubits, D = 2^k, and M_k = (2^k (2^k - 1) / 2) * [2(k-1)(2^k - 1) + 2^(k+1) - 1] + 2^k - 1 (Eq. (7)). For a Pauli word P, R_P(a) = exp(-i a P / 2). Then every k-qubit unitary U admits an exact decomposition, up to a known global phase, as a product of at most M_k Pauli rotations R_P(a), each with P a Pauli word of weight at most k.",
+      "kind": "semantic",
+      "depends_on": []
+    },
+    {
+      "suffix": "m_values",
+      "title": "M_2 = 81 and M_4 = 14535 are valid upper bounds",
+      "statement": "With M_k = (2^k (2^k - 1) / 2) * [2(k-1)(2^k - 1) + 2^(k+1) - 1] + 2^k - 1 (Eq. (7)), M_2 = 81 and M_4 = 14535. Consequently, every 2-qubit unitary is, up to a known global phase, an exact product of at most 81 Pauli rotations R_P(a) = exp(-i a P / 2) of weight at most 2, and every 4-qubit unitary is, up to a known global phase, an exact product of at most 14535 such rotations of weight at most 4; that is, 81 and 14535 are valid upper bounds.",
+      "kind": "resource",
+      "depends_on": ["decomposition"]
+    },
+    {
+      "suffix": "rotation_cost",
+      "title": "Generator cost of each Pauli rotation",
+      "statement": "Let k >= 1 and let R_P(a) = exp(-i a P / 2) be a Pauli rotation with P a Pauli word of weight at most k, as occurring in the decomposition of a k-qubit unitary. In the paper's generator set (J(a) = H R_z(a) with R_z(a) = exp(-i a Z / 2), and controlled-Z, CZ), each such rotation costs at most 10k - 2 generators J, at most 2(k - 1) generators CZ, and one arbitrary-angle rotation.",
+      "kind": "resource",
+      "depends_on": []
+    }
+  ],
+  "coverage": [
+    {"claim": "Any k-qubit unitary admits an exact decomposition, up to a known global phase, into at most M_k (Eq. (7)) Pauli rotations R_P(a) = e^{-iaP/2} of weight at most k.", "part": "decomposition"},
+    {"claim": "Consequently M_2 = 81 and M_4 = 14535 are valid upper bounds.", "part": "m_values"},
+    {"claim": "Each such rotation costs at most 10k-2 generators J, 2(k-1) generators CZ, and one arbitrary-angle rotation.", "part": "rotation_cost"}
+  ]
+}
