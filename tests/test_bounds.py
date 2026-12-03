@@ -164,3 +164,12 @@ def bound(K, w, n):
     assert [c["node"] for c in pr.chain(dag, dag.nodes[f"{TID}_better2"])] == [TID, f"{TID}_better1", f"{TID}_better2"]
     old = improve(repo, TID, name="in4")
     assert old["outcome"] == "rejected"                              # the original is no longer the tip
+
+
+def test_the_site_data_shows_the_bound_and_its_chain(repo):  # noqa: F811
+    from dagtool.render import build_data
+    assert record(repo).get("accepted") and improve(repo, TID).get("accepted")
+    nodes = {n["id"]: n for n in build_data(load_dag(repo), circuits=False)["nodes"]}
+    assert nodes[TID]["bound"]["expression"] == "K + w" and nodes[TID]["bound"]["improved_by"] == [f"{TID}_better1"]
+    b = nodes[f"{TID}_better1"]["bound"]
+    assert b["improves"] == TID and b["gain"] > 0 and [c["node"] for c in b["chain"]] == [TID, f"{TID}_better1"]

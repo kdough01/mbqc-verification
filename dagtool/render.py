@@ -185,6 +185,17 @@ def tests_of(node, status) -> dict:
             **counts, "claim_type": claim, "list": rows}
 
 
+
+def bound_view(dag: Dag, n) -> dict | None:
+    """A bound record as the site shows it: the bound, and the chain of improvements it belongs to."""
+    rec = n.raw.get("bound")
+    if not isinstance(rec, dict):
+        return None
+    from .proposals import better_variants, chain
+    return {**{k: rec[k] for k in ("quantity", "unit", "direction", "expression", "domain", "source", "construction",
+                                   "root", "improves", "gain") if k in rec},
+            "chain": chain(dag, n), "improved_by": better_variants(dag, n.id)}
+
 def build_data(dag: Dag, circuits: bool = True) -> dict:
     st = compute(dag)
     pos = layout(dag)
@@ -203,7 +214,8 @@ def build_data(dag: Dag, circuits: bool = True) -> dict:
             "lean_decl": n.lean_decl, "code": n.code, "conventions": n.conventions.as_dict(),
             "assumptions": n.assumptions, "source": n.source, "tags": n.tags,
             "path": n.path.relative_to(dag.root).as_posix(), "x": x, "y": y, "col": c,
-            "paper": n.raw.get("paper"), "checks": [{"test": ck.test, "kind": ck.kind, "name": ck.name} for ck in n.checks],
+            "paper": n.raw.get("paper"), "bound": bound_view(dag, n),
+            "checks": [{"test": ck.test, "kind": ck.kind, "name": ck.name} for ck in n.checks],
             "proofs": lean_proofs(n, s),
             "verdict": verdict(dag, i, st),
             "status": {
