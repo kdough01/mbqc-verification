@@ -19,6 +19,7 @@ dagtool — validate, run and inspect the theorem DAG.
     dagtool summary [--before F] [--ran F] [--browser-url U]   Markdown report for CI
     dagtool check                        CI gate: exit 1 on stale evidence, failures or bad edges
     dagtool pull-papers [--server URL]   add open theorems from the review site as dag/nodes/papers/
+    dagtool withdraw-papers [--server URL] [--dry-run]   remove the theorems of papers rejected on the site
     dagtool export [--out PATH]          computed DAG as JSON (nodes, edges, status, verdicts)
     dagtool open-theorems [--json] [--count]   open paper theorems and what a proposal for each must contain
     dagtool proof-targets [--json] [--node ID]   formalized theorems, their Lean proofs, and what another needs
@@ -346,6 +347,33 @@ def cmd_pull_papers(dag, args):
     return 0
 
 
+def cmd_withdraw_papers(dag, args):
+    import urllib.error
+
+    from .papers import fetch_rejected, withdraw
+    try:
+        rejected = fetch_rejected(args.server)
+    except urllib.error.HTTPError as e:
+        if e.code == 404:          # a site without a paper gate: nothing is ever rejected
+            print("the site has no paper gate; nothing to withdraw")
+            return 0
+        print(f"could not read rejected papers from {args.server}: {e}", file=sys.stderr)
+        return 1
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        print(f"could not read rejected papers from {args.server}: {e}", file=sys.stderr)
+        return 1
+    out = withdraw(dag, rejected, dry_run=args.dry_run)
+    if args.json:
+        print(json.dumps(out, indent=1))
+        return 0
+    for r in out["removed"]:
+        print(("would remove " if args.dry_run else "removed ") + r["node"])
+    for k in out["kept"]:
+        print(f"kept {len(k['nodes'])} node(s) of rejected paper {k['paper_id']}: {k['reason']}")
+    print(f"{len(out['removed'])} node(s) of rejected papers removed")
+    return 0
+
+
 def cmd_export(dag, args):
     from .papers import export
     text = json.dumps(export(dag, circuits=not args.no_circuits), ensure_ascii=False, default=str)
@@ -611,6 +639,10 @@ def main(argv=None) -> int:
     p = sub.add_parser("pull-papers", help="add open theorems from the review site")
     p.add_argument("--server", default=DEFAULT_SERVER)
     p.add_argument("--dry-run", action="store_true")
+    p = sub.add_parser("withdraw-papers", help="remove the theorems of papers a person rejected on the site")
+    p.add_argument("--server", default=DEFAULT_SERVER)
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--json", action="store_true")
     p = sub.add_parser("export", help="computed DAG as JSON")
     p.add_argument("--out")
     p.add_argument("--no-circuits", action="store_true")

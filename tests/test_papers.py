@@ -151,3 +151,42 @@ def test_export_carries_verdict_paper_and_checks(repo):
     assert by_id["t.other"]["checks"] == [{"test": "numerical/hamsim_accuracy", "kind": "numerical", "name": "numerical"}]
     assert data["meta"]["format"] == "mbqc-dag-v1" and "branch" in data["meta"]
 
+
+
+def test_withdraw_removes_a_rejected_papers_theorems_parts_and_files(repo):
+    papers.pull(load_dag(repo), SERVER, theorems=[theorem(), theorem("paper.p_abc.lemma_2", title="Lemma 2"),
+                                                  theorem("paper.p_xyz.kept", paper_id="p_xyz")])
+    part = "paper.p_abc.theorem_1_error_bound__cost"
+    node(repo, part, deps=[("paper.p_abc.theorem_1_error_bound", "part_of")],
+         paper={"theorem_id": part, "paper_id": "p_abc"})
+    (repo / "dag" / "predicates").mkdir(parents=True)
+    (repo / "dag" / "predicates" / f"{part}.py").write_text("def bound(k):\n    return k\n")
+    (repo / "dag" / "evidence" / part).mkdir(parents=True)
+    lean = repo / "lean" / "MBQC" / "Papers" / "P_abc" / "Lemma_2.lean"
+    lean.parent.mkdir(parents=True)
+    lean.write_text("theorem x : True := trivial\n")
+    (lean.with_suffix("") / "Proof_2.lean").parent.mkdir()
+    (lean.with_suffix("") / "Proof_2.lean").write_text("--\n")
+    (repo / "lean" / "MBQC.lean").write_text("import MBQC.Core\nimport MBQC.Papers.P_abc.Lemma_2\n"
+                                             "import MBQC.Papers.P_abc.Lemma_2.Proof_2\n")
+    path = repo / "dag/nodes/papers/p_abc/paper.p_abc.lemma_2.yaml"
+    path.write_text(path.read_text() + "lean_decl: MBQC.Papers.P_abc.Lemma_2.lemma_two\n")
+
+    out = papers.withdraw(load_dag(repo), [{"paper_id": "p_abc"}], dry_run=True)
+    assert len(out["removed"]) == 3 and path.exists()                     # a dry run removes nothing
+    out = papers.withdraw(load_dag(repo), [{"paper_id": "p_abc"}, {"paper_id": "p_none"}])
+    assert sorted(r["node"] for r in out["removed"]) == sorted(["paper.p_abc.theorem_1_error_bound", "paper.p_abc.lemma_2", part])
+    dag = load_dag(repo)
+    assert set(dag.nodes) == {"paper.p_xyz.kept"}
+    assert not (repo / "dag" / "predicates" / f"{part}.py").exists() and not (repo / "dag" / "evidence" / part).exists()
+    assert not lean.exists() and not lean.with_suffix("").exists() and not (repo / "dag/nodes/papers/p_abc").exists()
+    assert (repo / "lean" / "MBQC.lean").read_text() == "import MBQC.Core\n"
+    assert papers.pull(load_dag(repo), SERVER, theorems=[theorem(withdrawn=True)]) == []
+
+
+def test_withdraw_keeps_a_paper_other_nodes_rely_on(repo):
+    papers.pull(load_dag(repo), SERVER, theorems=[theorem()])
+    node(repo, "core.user", kind="core", deps=[("paper.p_abc.theorem_1_error_bound", "uses")])
+    out = papers.withdraw(load_dag(repo), [{"paper_id": "p_abc"}])
+    assert out["removed"] == [] and "core.user" in out["kept"][0]["reason"]
+    assert "paper.p_abc.theorem_1_error_bound" in load_dag(repo).nodes

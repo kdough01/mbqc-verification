@@ -1,6 +1,7 @@
 # Theorems from papers uploaded to the Thrust 2 review site become open nodes of the DAG.
 #
-#   pull    every 15 minutes: add new paper theorems as open nodes (dagtool pull-papers)
+#   pull    every 15 minutes: add new paper theorems as open nodes (dagtool pull-papers), and remove the theorems
+#           of papers a person rejected on the site (dagtool withdraw-papers)
 #   verify  the usual verify run, which publishes dag.json for the site
 #
 # Nothing here writes proofs. Proposals for open theorems are made elsewhere (for example from Quantum Genesis
@@ -53,8 +54,9 @@ jobs:
             if [ "$i" = 3 ]; then exit 1; fi
             sleep 30
           done
+          dagtool withdraw-papers --server "$MODULUS_URL"
           dagtool validate
-          git add -A dag/nodes/papers
+          git add -A dag lean
           if git diff --cached --quiet; then
             echo "added=0" >> "$GITHUB_OUTPUT"
             exit 0
@@ -62,7 +64,7 @@ jobs:
           n=$(git diff --cached --name-only | wc -l)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Add $n paper theorem(s) from the review site [skip ci]"
+          git commit -m "Sync $n paper theorem file(s) with the review site [skip ci]"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
           echo "added=$n" >> "$GITHUB_OUTPUT"
