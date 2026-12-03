@@ -128,7 +128,22 @@ def withdraw(dag: Dag, rejected: list[dict], dry_run: bool = False) -> dict:
         ids = {n.id for n in dag.nodes.values() if paper_of(n) == pid}
         if not ids:
             continue
-        users = sorted({e.dst for e in dag.edges if e.src in ids and e.dst not in ids})
+        # References the literature agent attached to these theorems: drop the edges, and a reference left with none
+        refs = {e.dst for e in dag.edges if e.src in ids and e.kind == "variant_of" and e.dst in dag.nodes
+                and "reference" in dag.nodes[e.dst].tags and e.dst not in ids}
+        for r_id in sorted(refs):
+            r = dag.nodes[r_id]
+            keep = [d for d in r.raw.get("depends_on") or [] if d.get("node") not in ids]
+            if not dry_run:
+                if keep:
+                    raw = yaml.safe_load(r.path.read_text(encoding="utf-8"))
+                    raw["depends_on"] = keep
+                    r.path.write_text(yaml.safe_dump(raw, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
+                else:
+                    r.path.unlink(missing_ok=True)
+            if not keep:
+                out["removed"].append({"paper_id": pid, "node": r_id})
+        users = sorted({e.dst for e in dag.edges if e.src in ids and e.dst not in ids and e.dst not in refs})
         if users:
             out["kept"].append({"paper_id": pid, "nodes": sorted(ids), "reason": "other nodes rely on them: " + ", ".join(users)})
             continue
