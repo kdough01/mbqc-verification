@@ -8,6 +8,8 @@ proposals.py — the verifier's side of a proposal: describe open theorems, give
     dagtool apply-proposals DIR [--report F]               apply the proposals that pass (used by the proposals gate)
     dagtool proposal-paths < CHANGED_FILES                 which changed paths a proposal may touch
     dagtool lean-check FILE                                scan and compile one Lean file under lean/MBQC/Papers/
+    dagtool bound-targets [--json] [--node ID]             theorems that can get a bound record (no Lean needed)
+    dagtool improve-targets [--json] [--node ID]           bound records that hold and can be improved
 
 The verifier contains no model and calls none. Proposals are written elsewhere (by people or by tools in other
 repositories, such as the Quantum Genesis dashboard) and reach the verifier as data:
@@ -27,6 +29,15 @@ A proposal with outcome `proof` adds another Lean proof to a theorem that is alr
 own file and namespace (lean/MBQC/Papers/<paper>/<theorem>/Proof_<k>.lean, <namespace>.Proof_<k>), cannot import
 the other proofs, must state the theorem exactly as the main declaration does and must not repeat its proof term
 (the lean_proof check). It must say in `approach` what idea the proof uses. The node then records every proof.
+
+A bound proposal (outcome `bound`) records a theorem's quantitative claim without Lean: proposal.json gives `bound`
+{quantity, direction, expression, domain, ...} and checks.py defines the quantity the construction achieves and the
+bound, as functions of the domain variables. The verifier forms the comparison itself (bound/holds), so the claim is
+checked on exactly that finite domain. An `improve` proposal on the latest bound record of a chain
+(`dagtool improve-targets`) creates `<root>_better<k>` with a variant_of edge: the same quantity, direction and
+domain, a bound that holds (bound/holds) and is never worse and somewhere better than the one it improves
+(bound/improves, which records the gain). bound/holds checks what the supplied construction achieves; that the
+construction is the one the theorem describes is for review, as with any statement.
 
 What a proposal can and cannot do:
   * It may write one Lean file at the node's own path and propose dependency edges to existing nodes.

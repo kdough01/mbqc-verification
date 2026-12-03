@@ -9,6 +9,8 @@
 #           passes an allow-list scan before it runs), runs the fixed checks and the suite, and keeps only what
 #           passes. A proposal with
 #           outcome `proof` adds another Lean proof to a formalized theorem (the lean_proof check).
+#           Outcomes `bound` and `improve` record a quantitative bound, or a better one, checked without Lean
+#           (bound/holds, bound/improves).
 #   apply   commits what passed to the base branch and comments the verdict on the pull request. Accepted
 #           proposals close the pull request; if nothing passed, it stays open for a revised proposal.
 #   verify  the usual verify run, which publishes dag.json for the review site.
