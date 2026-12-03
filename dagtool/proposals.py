@@ -236,6 +236,7 @@ def describe(dag: Dag, node: Node, sources: bool = False) -> dict:
         "own_definitions": OWN_DEFINITIONS,
         "lean_libraries": LEAN_LIBRARIES,
         "split": describe_split(dag, node),
+        "bound": describe_bound(dag, node),
         **({"lean_sources": lean_sources(dag.root)} if sources else {}),
     }
 
@@ -720,6 +721,269 @@ def describe_split(dag: Dag, node: Node) -> dict:
     }
 
 
+# ---------------------------------------------------------------- bound records
+
+BOUND_OUTCOMES = ("bound", "improve")
+BOUND_MAX_POINTS = 100_000
+NAME_RE = r"[A-Za-z_][A-Za-z0-9_]*"
+
+
+def has_bound(node: Node) -> bool:
+    return isinstance(node.raw.get("bound"), dict)
+
+
+def bound_targets(dag: Dag, only: set[str] | None = None) -> list[Node]:
+    """Paper theorems and parts that can get a bound record: no Lean, no checks, not a family, open or closed as a
+    non-result (a quantitative claim can be checked even when its theorem could not be formalized)."""
+    return sorted((n for n in dag.nodes.values()
+                   if (not only or n.id in only) and isinstance(n.raw.get("paper"), dict) and not n.lean_decl
+                   and not n.checks and not has_bound(n)
+                   and not set(n.tags) & {"family", "formalized", "counterexample-suspected"}),
+                  key=lambda n: n.id)
+
+
+def better_variants(dag: Dag, node_id: str) -> list[str]:
+    return [e.dst for e in dag.edges if e.src == node_id and e.kind == "variant_of"
+            and e.dst in dag.nodes and has_bound(dag.nodes[e.dst])]
+
+
+def improve_targets(dag: Dag, only: set[str] | None = None) -> list[Node]:
+    """Bound records that hold (bound/holds passed) and are the latest of their chain: nothing improves them yet."""
+    from .status import compute
+    st = compute(dag)
+    return sorted((n for n in dag.nodes.values()
+                   if (not only or n.id in only) and has_bound(n) and not better_variants(dag, n.id)
+                   and st[n.id].eff_truth in ("bounded", "proved", "proved_modulo")),
+                  key=lambda n: n.id)
+
+
+def chain(dag: Dag, node: Node) -> list[dict]:
+    """The improvements leading to `node`, oldest first: each with its bound expression and recorded gain."""
+    out, cur = [], node
+    while cur is not None and has_bound(cur):
+        out.append({"node": cur.id, "expression": cur.raw["bound"].get("expression"), "gain": cur.raw["bound"].get("gain")})
+        prev = next((e.src for e in dag.edges if e.dst == cur.id and e.kind == "variant_of"), None)
+        cur = dag.nodes.get(prev) if prev else None
+    return out[::-1]
+
+
+def validate_bound(rec, checks_py: str | None, root: Path) -> list[str]:
+    """A bound record's form; the numbers are judged by its checks."""
+    from .suites import functions, load_policy, scan_python
+    from checks.finite.exhaustive import axis
+    errs = []
+    if not isinstance(rec, dict):
+        return ["bound must be an object: {quantity, direction, expression, domain, ...}"]
+    if not 3 <= len(str(rec.get("quantity") or "").strip()) <= 200:
+        errs.append("bound.quantity: what is bounded, in words (3 to 200 characters)")
+    if rec.get("direction") not in ("upper", "lower"):
+        errs.append("bound.direction must be upper or lower")
+    if not 1 <= len(str(rec.get("expression") or "").strip()) <= 500:
+        errs.append("bound.expression: the bound as a formula, as the paper writes it (or as improved)")
+    for k in ("source", "construction", "unit"):
+        if len(str(rec.get(k) or "")) > 2000:
+            errs.append(f"bound.{k} is too long")
+    dom = rec.get("domain")
+    if not isinstance(dom, dict) or not dom:
+        errs.append("bound.domain: {VAR: {range: [LOW, HIGH]} | {values: [...]}}, the finite domain it is checked on")
+    else:
+        try:
+            size = 1
+            for k, v in dom.items():
+                size *= len(axis(k, v))
+            if size > BOUND_MAX_POINTS:
+                errs.append(f"bound.domain has {size} points, more than {BOUND_MAX_POINTS}")
+            if size < 2:
+                errs.append("bound.domain needs at least 2 points")
+        except (ValueError, TypeError) as e:
+            errs.append(f"bound.domain: {e}")
+    names = {k: str(rec.get(k) or default) for k, default in (("quantity_fn", "quantity"), ("bound_fn", "bound"))}
+    for k, v in names.items():
+        if not re.fullmatch(NAME_RE, v):
+            errs.append(f"bound.{k} must be a Python function name")
+    if checks_py is None:
+        errs.append("checks.py is required: the functions computing the quantity and the bound")
+    else:
+        problems = scan_python(checks_py, load_policy(root)["predicate_imports"])
+        if problems:
+            errs.append("checks.py refused: " + "; ".join(problems))
+        else:
+            missing = [v for v in names.values() if v not in functions(checks_py)]
+            if missing:
+                errs.append("checks.py must define " + ", ".join(missing))
+    return errs
+
+
+def apply_bound(root: Path, dag: Dag, node: Node, src: Path, prop: dict, run_checks: bool = True,
+                dry_run: bool = False, echo=print) -> dict:
+    """bound: record the theorem's own bound on its node, checked by bound/holds. improve: a variant node with a
+    better bound (and possibly a better construction), checked by bound/holds and bound/improves against the bound it
+    improves. Rejected proposals change nothing."""
+    outcome = prop["outcome"]
+    row = {"node": node.id, "dry_run": dry_run, "kind": outcome}
+    rec = prop.get("bound")
+    checks_py = (src / "checks.py").read_text(encoding="utf-8") if (src / "checks.py").exists() else None
+    if prop.get("node") not in (None, node.id):
+        return {**row, "outcome": "rejected", "reason": f"proposal.json names node {prop.get('node')!r}, not {node.id}"}
+    errs = validate_bound(rec, checks_py, root)
+    if outcome == "bound" and node.id not in {n.id for n in bound_targets(dag)}:
+        errs.insert(0, "not a theorem that can get a bound record (dagtool bound-targets)")
+    if outcome == "improve":
+        if node.id not in {n.id for n in improve_targets(dag)}:
+            errs.insert(0, "not the latest bound record of its chain, or its bound does not hold yet (dagtool improve-targets)")
+        elif isinstance(rec, dict):
+            old = node.raw["bound"]
+            if rec.get("direction") != old.get("direction"):
+                errs.append("an improvement keeps the direction of the bound it improves")
+            if " ".join(str(rec.get("quantity", "")).split()).lower() != " ".join(str(old.get("quantity", "")).split()).lower():
+                errs.append(f"an improvement bounds the same quantity: {old.get('quantity')!r}")
+            if rec.get("domain") != old.get("domain"):
+                errs.append("an improvement is checked on the same domain as the bound it improves")
+        if not 20 <= len(str(prop.get("statement") or "").strip()) <= 4000:
+            errs.append("statement: the improved claim in words (20 to 4000 characters)")
+    if errs:
+        return {**row, "outcome": "rejected", "reason": "; ".join(errs)}
+    rec = {k: rec[k] for k in ("quantity", "unit", "direction", "expression", "domain", "source", "construction",
+                               "quantity_fn", "bound_fn") if k in rec}
+    rec.setdefault("quantity_fn", "quantity")
+    rec.setdefault("bound_fn", "bound")
+    reason = str(prop.get("reason") or "")[:600]
+
+    if outcome == "bound":
+        target_id, raw, path = node.id, _load_raw(node), node.path
+    else:
+        root_id = node.raw["bound"].get("root") or node.id
+        k = 1 + sum(1 for i in dag.nodes if i.startswith(root_id + "_better"))
+        target_id = f"{root_id}_better{k}"
+        path = node.path.parent / f"{target_id}.yaml"
+        raw = {"id": target_id, "kind": node.kind if node.kind in ("theorem", "lemma") else "theorem",
+               "title": str(prop.get("title") or f"{node.title}: improved bound {k}")[:200],
+               "statement": str(prop["statement"]).strip()[:4000],
+               "description": f"An improved bound for {node.id}, proposed by an agent; checked by bound/holds and "
+                              "bound/improves; the statement awaits human review.",
+               "depends_on": [{"node": node.id, "kind": "variant_of"}], "tags": ["bound-record", "improved-bound"]}
+        if isinstance(node.raw.get("paper"), dict):
+            raw["paper"] = {**node.raw["paper"], "theorem_id": target_id}
+            raw["tags"].insert(0, "paper")
+        rec["root"] = root_id
+        rec["improves"] = node.id
+    pred = root / "dag" / "predicates" / f"{target_id}.py"
+    evidence = root / "dag" / "evidence" / target_id
+    saved = {f: (f.read_bytes() if f.exists() else None) for f in (path, pred)}
+    evidence_before = {f: f.read_bytes() for f in evidence.rglob("*") if f.is_file()} if evidence.exists() else None
+    attempts = src / "attempts.json"
+
+    def restore():
+        for f, data in saved.items():
+            if data is None:
+                f.unlink(missing_ok=True)
+            elif f.read_bytes() != data:
+                f.write_bytes(data)
+        shutil.rmtree(evidence, ignore_errors=True)
+        for f, data in (evidence_before or {}).items():
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(data)
+
+    def reject(why: str, **extra) -> dict:
+        restore()
+        return {**row, "outcome": "rejected", "reason": why, **extra}
+
+    pred.parent.mkdir(parents=True, exist_ok=True)
+    pred.write_text(checks_py, encoding="utf-8")
+    rel = pred.relative_to(root).as_posix()
+    params = {"functions": rel, "quantity": rec["quantity_fn"], "bound": rec["bound_fn"],
+              "direction": rec["direction"], "domain": rec["domain"]}
+    checks = [{"test": "bound/holds", "name": "bound_holds", "params": params, "origin": "verifier"}]
+    code = {rel}
+    if outcome == "improve":
+        old_file = f"dag/predicates/{node.id}.py"
+        checks.append({"test": "bound/improves", "name": "bound_improves", "origin": "verifier",
+                       "params": {"functions": rel, "bound": rec["bound_fn"],
+                                  "original": f"{old_file}:{node.raw['bound'].get('bound_fn', 'bound')}",
+                                  "direction": rec["direction"], "domain": rec["domain"]}})
+        code.add(old_file)
+    raw["bound"] = rec
+    raw["checks"] = list(raw.get("checks") or []) + checks
+    raw["code"] = sorted(set(raw.get("code") or []) | code)
+    if outcome == "bound":
+        raw["tags"] = [t for t in raw.get("tags", []) if t not in ("open",) + NONRESULT_TAGS] + ["bound-record"]
+        _note(raw, f"bound record: {rec['quantity']} {'<=' if rec['direction'] == 'upper' else '>='} "
+                   f"{rec['expression']}; {reason}")
+
+    def save():
+        path.write_text(yaml.safe_dump(raw, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
+
+    save()
+    try:
+        dag = load_dag(root)
+    except Exception as e:  # noqa: BLE001 - schema or edge problems
+        return reject(f"the proposal makes the DAG invalid: {e}")
+    done = "bound_recorded" if outcome == "bound" else "improved"
+    result = {**row, "outcome": done, "reason": reason, "accepted": True, "target": target_id, "checks": []}
+    if run_checks:
+        from .runner import plan, run
+        from .status import compute
+        from .verdict_report import compact
+        records = run(dag, plan(dag, node_ids={target_id}), echo=lambda *a, **k: None)
+        result["checks"] = [{"name": r["name"], "test": r["test"], "kind": r["kind"], "outcome": r["result"]["outcome"],
+                             "grants": r["result"]["grants"], "summary": r["result"]["summary"], "origin": "verifier",
+                             **({"payload": compact(r["result"]["evidence"])} if compact(r["result"]["evidence"]) else {})}
+                            for r in records]
+        bad = [c for c in result["checks"] if c["outcome"] in ("fail", "error")]
+        if bad:
+            return reject("checks did not pass: " + "; ".join(f"{c['name']}: {c['summary']}" for c in bad),
+                          checks=result["checks"])
+        gate = [f for f in compute(load_dag(root))[target_id].flags
+                if f.code in ("check_failed", "missing_evidence")]
+        if gate:
+            return reject("the result would fail the CI gate: " + "; ".join(f"{f.code}: {f.message}" for f in gate),
+                          checks=result["checks"])
+        ev = {r["test"]: r["result"]["evidence"] for r in records}
+        if ev.get("bound/holds", {}).get("relative_gap") is not None:
+            result["relative_gap"] = ev["bound/holds"]["relative_gap"]
+        if ev.get("bound/improves", {}).get("gain") is not None:
+            # The gain is not an input of any check (hashing.input_hash), so recording it leaves the evidence fresh.
+            result["gain"] = raw["bound"]["gain"] = ev["bound/improves"]["gain"]
+            save()
+    if dry_run:
+        restore()
+    else:
+        if attempts.exists():
+            dest = root / "dag" / "proposals" / target_id
+            dest.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(attempts, dest / time.strftime("attempts-%Y%m%dT%H%M%SZ.json", time.gmtime()))
+        echo(f"{node.id}: {done} -> {target_id}" + (f" (gain {result['gain']:.1%})" if result.get("gain") else ""))
+    return result
+
+
+def describe_bound(dag: Dag, node: Node) -> dict:
+    """What a bound record or an improvement looks like (part of the brief)."""
+    improving = has_bound(node)
+    rec_format = {"quantity": "what is bounded, in words (e.g. measured non-data ports of the streamed pattern)",
+                  "unit": "optional", "direction": "upper | lower", "expression": "the bound as a formula",
+                  "domain": {"VAR": {"range": ["LOW", "HIGH"]}}, "source": "where it comes from (paper equation, or how it was improved)",
+                  "construction": "the construction whose quantity checks.py computes",
+                  "quantity_fn": "quantity", "bound_fn": "bound"}
+    out = {"proposal.json": {"node": node.id, "outcome": "improve" if improving else "bound", "reason": "one line",
+                             "bound": rec_format,
+                             **({"statement": "the improved claim in words", "title": "optional"} if improving else {})},
+           "checks.py": "def quantity(**point) -> number: what the construction achieves (build it and count, or "
+                        "compute it); def bound(**point) -> number: the bound. Only the policy's imports "
+                        "(math, fractions, itertools, functools, mbqc_verify); no I/O.",
+           "checks": ["bound/holds: the verifier compares quantity with bound at every domain point (it writes the "
+                      "comparison, not you)"] + (["bound/improves: your bound is never worse than the current one on its "
+                                                   "domain and strictly better somewhere; gain = 1 - sum(new)/sum(old) for an "
+                                                   "upper bound"] if improving else []),
+           "rules": [f"the domain has at most {BOUND_MAX_POINTS} points"]
+                    + (["the same quantity, direction and domain as the current bound"] if improving else
+                       ["the bound the theorem states, faithfully: the paper's quantity, direction and formula"])}
+    if improving:
+        pred = dag.root / "dag" / "predicates" / f"{node.id}.py"
+        out.update(current=node.raw["bound"], current_functions=pred.read_text(encoding="utf-8") if pred.exists() else None,
+                   chain=chain(dag, node))
+    return out
+
+
 def apply_one(root: Path, node_id: str, src: Path, run_checks: bool = True, dry_run: bool = False,
               echo=print, extra_fixed: list[dict] | None = None) -> dict:
     """Check one proposal and, unless dry_run, add it to the DAG. Rejected proposals change nothing."""
@@ -736,6 +1000,8 @@ def apply_one(root: Path, node_id: str, src: Path, run_checks: bool = True, dry_
         return apply_proof(root, dag, node, src, peek, run_checks=run_checks, dry_run=dry_run, echo=echo)
     if node is not None and isinstance(peek, dict) and peek.get("outcome") in SPLIT_OUTCOMES:
         return apply_split(root, dag, node, src, peek, dry_run=dry_run, echo=echo)
+    if node is not None and isinstance(peek, dict) and peek.get("outcome") in BOUND_OUTCOMES:
+        return apply_bound(root, dag, node, src, peek, run_checks=run_checks, dry_run=dry_run, echo=echo)
     if node is None or node_id not in {n.id for n in open_theorems(dag)}:
         return {**row, "outcome": "skipped", "reason": "not an open paper theorem"}
     ns, lean_file = lean_names(node)
