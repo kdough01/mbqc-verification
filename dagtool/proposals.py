@@ -930,7 +930,9 @@ def apply_bound(root: Path, dag: Dag, node: Node, src: Path, prop: dict, run_che
     except Exception as e:  # noqa: BLE001 - schema or edge problems
         return reject(f"the proposal makes the DAG invalid: {e}")
     done = "bound_recorded" if outcome == "bound" else "improved"
-    result = {**row, "outcome": done, "reason": reason, "accepted": True, "target": target_id, "checks": []}
+    result = {**row, "outcome": done, "reason": reason, "accepted": True, "target": target_id, "checks": [],
+              "bound": raw["bound"], **({"variant_of": node.id, "title": raw["title"], "statement": raw["statement"]}
+                                        if outcome == "improve" else {})}
     if run_checks:
         from .runner import plan, run
         from .status import compute

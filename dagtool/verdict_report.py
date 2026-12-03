@@ -115,7 +115,7 @@ def from_feedback(dag: Dag, node_id: str, fb: dict) -> dict:
     rows = [_check_row(c.get("name"), c.get("test") or c.get("kind"), c.get("kind"), c.get("outcome"), c.get("grants"),
                        c.get("summary", ""), origin=c.get("origin"), payload=c.get("payload"))
             for c in fb.get("checks") or []]
-    accepted = bool(fb.get("accepted")) and fb.get("outcome") in ("formalized", "proof_added")
+    accepted = bool(fb.get("accepted")) and fb.get("outcome") in ("formalized", "proof_added", "bound_recorded", "improved")
     why = f"{fb.get('outcome')}: {fb.get('reason') or ''}".strip(": ")
     verdict, reason, deciding = _decide(rows, accepted=accepted, why_not=why)
     from .status import compute
@@ -179,6 +179,10 @@ def build(dag: Dag, node_id: str, feedback: dict | None = None, circuit: Path | 
     rep["violation_margin"] = payload.get("violation_margin")
     rep["minimized_counterexample"] = payload.get("minimized_counterexample") or payload.get("counterexample")
     rep.update({"resources": None, "baseline_resources": None, "reduction": None, "fidelity": None})
+    bound = (feedback or {}).get("bound") if feedback is not None else (node.raw.get("bound") if node else None)
+    if isinstance(bound, dict):      # a bound record, or an improvement with its gain over the bound it improves
+        rep["bound"] = {k: bound[k] for k in ("quantity", "direction", "expression", "domain", "improves", "gain", "root")
+                        if k in bound}
     if circuit is not None:
         rep.update(resources(Path(circuit), compiler or BASELINE, fidelity=fidelity))
     assert rep["verdict"] in VERDICTS

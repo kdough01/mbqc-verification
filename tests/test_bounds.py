@@ -173,3 +173,16 @@ def test_the_site_data_shows_the_bound_and_its_chain(repo):  # noqa: F811
     assert nodes[TID]["bound"]["expression"] == "K + w" and nodes[TID]["bound"]["improved_by"] == [f"{TID}_better1"]
     b = nodes[f"{TID}_better1"]["bound"]
     assert b["improves"] == TID and b["gain"] > 0 and [c["node"] for c in b["chain"]] == [TID, f"{TID}_better1"]
+
+
+def test_the_bank_report_of_an_improvement(repo):  # noqa: F811
+    from dagtool.verdict_report import build
+    assert record(repo).get("accepted")
+    prop = {"outcome": "improve", "bound": {**REC, "expression": "K + w - n"},
+            "statement": "The streamed pattern measures at most K + w - n non-data ports, which is tight."}
+    fb = pr.feedback(repo, submit(repo, TID, prop, BETTER, name="fb"))
+    assert fb["outcome"] == "improved" and f"{TID}_better1" not in load_dag(repo).nodes          # a dry run
+    rep = build(load_dag(repo), fb["target"], feedback=fb)
+    assert rep["variant_of"] == TID and rep["verdict"] == "proved" and rep["reason"].startswith("bounded by")
+    assert rep["bound"]["improves"] == TID and rep["bound"]["gain"] == fb["gain"]
+    assert build(load_dag(repo), TID)["bound"]["expression"] == "K + w"
