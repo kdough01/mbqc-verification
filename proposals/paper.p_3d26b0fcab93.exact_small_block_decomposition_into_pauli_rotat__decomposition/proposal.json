@@ -1,0 +1,11 @@
+{
+  "node": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition",
+  "outcome": "unproved",
+  "reason": "The full constructive proof (QR/Givens elimination into at most D(D-1)/2 two-level unitaries plus a diagonal, Gray-path swaps, controlled-X and controlled-U(2) expansions into Pauli rotations) was not attempted in Lean without a compiler; no weakened or trivialised statement is offered.",
+  "lean_decl": "MBQC.Papers.Paper_p_3d26b0fcab93.T_exact_small_block_decomposition_into_pauli_rotat__decomposition.small_block_decomposition",
+  "witness": null,
+  "depends_on": [],
+  "statement_tex": "\\forall k\\ge 1,\\ \\forall U\\in U(2^k),\\ \\exists \\varphi\\in\\mathbb R,\\ \\exists (P_1,a_1),\\dots,(P_m,a_m),\\ m\\le M_k,\\ U=e^{i\\varphi}\\prod_j e^{-i a_j P_j/2},\\ P_j \\text{ a Pauli word of weight}\\le k",
+  "notes": "Faithful statement. Qubit register Q = Fin k -> Bool; matrices Matrix Q Q C (or Fin k -> Bool index). M_k := (2^k*(2^k-1)/2)*(2*(k-1)*(2^k-1)+2^(k+1)-1)+2^k-1 as a Nat (2^k(2^k-1)/2 is an exact integer; M_2=81, M_4=14535 check out). A Pauli word is a function Fin k -> {I,X,Y,Z}; its matrix P is the Kronecker product of the single-qubit Paulis, so P^2=1 and weight (number of non-I factors) is automatically <= k. R_P(a) = Complex.exp(-i*a*P/2) = cos(a/2) 1 - i sin(a/2) P (use NormedSpace.exp on matrices, or the closed form). Statement: for all k>=1 and U in Matrix.unitaryGroup, there exist phi:R, a list L of (word, angle) with L.length <= M_k and U = exp(i*phi) * (L.map R).prod. The global phase is 'known' in the sense that it is determined by the construction; existentially quantifying it is the faithful reading of 'up to a global phase'. Implicit hypothesis made explicit: k>=1. Proof route if retried: induction on Givens columns, each two-level unitary conjugated by a Gray-path of <=2(k-1) generalized CNOT swaps (each expanding into 2^k-1 commuting Pauli rotations) plus a controlled U(2) as controlled phase plus three controlled Euler rotations; remaining diagonal gives 2^k-1 rotations Z-type. A finite exhaustive/refuter suite would need numerical matrices, which the policy's predicate imports (math, fractions, itertools) cannot express independently, so a suite would be limited to checking the arithmetic of M_k (M_1=3? M_2=81, M_4=14535).",
+  "own_definitions": []
+}
