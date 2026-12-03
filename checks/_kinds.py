@@ -51,6 +51,9 @@ CHECK_KINDS: dict[str, KindMeta] = {
                              "Simulation against the exact answer on a stated domain"),
     "scaling":      KindMeta("truth", "empirical",
                              "Formula reproduces every count on a grid incl. held-out points"),
+    "bound":        KindMeta("truth", "bounded",
+                             "A stated bound holds for what the construction achieves at every point of a finite "
+                             "domain (bound/holds), or improves on another bound there (bound/improves)"),
     "smt":          KindMeta("truth", "bounded",
                              "δ-complete decision of the negation over a box: unsat proves it on the box, "
                              "a confirmed δ-sat witness refutes it"),
@@ -66,7 +69,7 @@ CHECK_KINDS: dict[str, KindMeta] = {
 }
 
 # Types that call the pinned external tools of tools/requirements.txt (hashed into their evidence).
-TOOL_KINDS = ("tool", "refuter", "reproduction", "finite")
+TOOL_KINDS = ("tool", "refuter", "reproduction", "finite", "bound")
 
 # Kinds whose verdict depends on the Lean sources (hashed into their evidence).
 LEAN_KINDS = ("lean", "lean_proof", "vocabulary", "nonvacuity", "differential", "equivalence")

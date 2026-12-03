@@ -269,6 +269,26 @@
     "notes": {
       "type": "string"
     },
+    "bound": {
+      "type": "object",
+      "description": "A quantitative claim: a quantity, the bound on it, and the finite domain where the verifier compares them (bound/holds). An improvement (a variant_of node) names the bound it improves and its gain (bound/improves).",
+      "additionalProperties": false,
+      "required": ["quantity", "direction", "expression", "domain"],
+      "properties": {
+        "quantity": {"type": "string", "minLength": 3, "maxLength": 200},
+        "unit": {"type": "string", "maxLength": 2000},
+        "direction": {"enum": ["upper", "lower"]},
+        "expression": {"type": "string", "minLength": 1, "maxLength": 500},
+        "domain": {"type": "object", "minProperties": 1},
+        "source": {"type": "string", "maxLength": 2000},
+        "construction": {"type": "string", "maxLength": 2000},
+        "quantity_fn": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+        "bound_fn": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+        "root": {"type": "string"},
+        "improves": {"type": "string"},
+        "gain": {"type": "number"}
+      }
+    },
     "own_definitions": {
       "type": "array",
       "description": "Definitions a formalization made itself because the vetted vocabulary lacked them: each Lean name with what it means in the paper. Until a person vets them (a review of the statement, or moving them into definition nodes) the statement's faithfulness is not tested.",
