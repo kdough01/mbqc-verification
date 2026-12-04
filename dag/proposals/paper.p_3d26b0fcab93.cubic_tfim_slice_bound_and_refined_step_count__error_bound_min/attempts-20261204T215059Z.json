@@ -1,0 +1,137 @@
+[
+ {
+  "n": 1,
+  "fingerprint": "98f5771faf504c23",
+  "files": [
+   "bound.json",
+   "checks.py"
+  ],
+  "rationale": "Recorded Eq. (16) as a bound: quantity builds e^{-iTH} and S(T/r)^r as dense 8x8 matrices for the 3-vertex path and triangle (Taylor-series matrix exponentials, Eq. (2) product order) and measures the operator norm of the difference via power iteration; bound is min{a^2 O T^2/r, 2 a^2 W T^3/(3 r^2)}. 432 domain points. Not executed (tools disabled).",
+  "passed": false,
+  "accepted": false,
+  "summary": "rejected: checks.py refused: uses the private name _",
+  "checks": [],
+  "report": {
+   "verdict": "inconclusive",
+   "reason": "rejected: checks.py refused: uses the private name _",
+   "tool": null,
+   "delta": null,
+   "witness": null,
+   "violation_margin": null,
+   "minimized_counterexample": null,
+   "faithfulness": "unreviewed"
+  },
+  "feedback": {
+   "node": "paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__error_bound_min",
+   "dry_run": true,
+   "kind": "bound",
+   "outcome": "rejected",
+   "reason": "checks.py refused: uses the private name _"
+  },
+  "time": "2026-12-04T21:44:54Z",
+  "diagnosis_after": "proof",
+  "explanation_after": "The verifier rejected attempt 1 before running any check: \"checks.py refused: uses the private name _\". The `for _ in range(...)` loops in expm, matpow and opnorm triggered this. I renamed those loop variables and removed an unused variable. I also added a 1e-9 floating-point allowance to bound(). Without it, the h=0 points, where the true error is 0, would fail on rounding noise. Nothing else changed: the construction, the domain and the paper's formula are the same. Nothing was executed, because tools are disabled."
+ },
+ {
+  "n": 2,
+  "fingerprint": "1c4f34e78a7d6910",
+  "files": [
+   "bound.json",
+   "checks.py"
+  ],
+  "rationale": "Fix the refusal by using only non-underscore names. The 1e-9 allowance only absorbs matrix-exponential and power-iteration roundoff and is far below any real gap. The bound is still min{alpha^2 O_G T^2/r, 2 alpha^2 W_G T^3/(3 r^2)}.",
+  "diagnosis": "proof",
+  "explanation": "The verifier rejected attempt 1 before running any check: \"checks.py refused: uses the private name _\". The `for _ in range(...)` loops in expm, matpow and opnorm triggered this. I renamed those loop variables and removed an unused variable. I also added a 1e-9 floating-point allowance to bound(). Without it, the h=0 points, where the true error is 0, would fail on rounding noise. Nothing else changed: the construction, the domain and the paper's formula are the same. Nothing was executed, because tools are disabled.",
+  "suite_diff": null,
+  "passed": true,
+  "accepted": true,
+  "summary": "bound_recorded: Eq. (16) is a finite-time operator-norm error bound; the check builds both unitaries on small graphs and compares the norm of their difference with the min of the two envelopes. | bound_holds pass",
+  "checks": [
+   {
+    "name": "bound_holds",
+    "test": "bound/holds",
+    "kind": "bound",
+    "outcome": "pass",
+    "grants": "bounded",
+    "summary": "quantity \u2264 bound at all 432 points of g in [0, 1], f in [0, 5], a in [-2, 1, 2], t in [1, 2, 4, 6], r in [1, 3]; tightest at {'g': 1, 'f': 0, 'a': -2, 't': 6, 'r': 1}: 3.77431e-15 vs 1e-09",
+    "origin": "verifier"
+   }
+  ],
+  "report": {
+   "verdict": "proved",
+   "reason": "bounded by bound_holds",
+   "tool": "bound/holds",
+   "delta": null,
+   "witness": null,
+   "violation_margin": null,
+   "minimized_counterexample": null,
+   "faithfulness": "unreviewed"
+  },
+  "feedback": {
+   "node": "paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__error_bound_min",
+   "dry_run": true,
+   "kind": "bound",
+   "outcome": "bound_recorded",
+   "reason": "Eq. (16) is a finite-time operator-norm error bound; the check builds both unitaries on small graphs and compares the norm of their difference with the min of the two envelopes.",
+   "accepted": true,
+   "target": "paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__error_bound_min",
+   "checks": [
+    {
+     "name": "bound_holds",
+     "test": "bound/holds",
+     "kind": "bound",
+     "outcome": "pass",
+     "grants": "bounded",
+     "summary": "quantity \u2264 bound at all 432 points of g in [0, 1], f in [0, 5], a in [-2, 1, 2], t in [1, 2, 4, 6], r in [1, 3]; tightest at {'g': 1, 'f': 0, 'a': -2, 't': 6, 'r': 1}: 3.77431e-15 vs 1e-09",
+     "origin": "verifier"
+    }
+   ],
+   "bound": {
+    "quantity": "operator norm ||exp(-iTH) - S(T/r)^r|| for the TFIM-type Hamiltonian H = sum h_i Z_i + alpha sum_gamma sum_{E_gamma} X_i X_j, S from Eq. (2)",
+    "direction": "upper",
+    "expression": "min{ alpha^2 * O_G * T^2 / r, 2 * alpha^2 * W_G * T^3 / (3 * r^2) } (+1e-9 floating-point allowance in the code), O_G = sum_i C(deg i,2), W_G = sum_i |h_i| C(deg i,2)",
+    "domain": {
+     "g": {
+      "values": [
+       0,
+       1
+      ]
+     },
+     "f": {
+      "range": [
+       0,
+       5
+      ]
+     },
+     "a": {
+      "values": [
+       -2,
+       1,
+       2
+      ]
+     },
+     "t": {
+      "values": [
+       1,
+       2,
+       4,
+       6
+      ]
+     },
+     "r": {
+      "range": [
+       1,
+       3
+      ]
+     }
+    },
+    "source": "Paper Eq. (16), Proposition 1. g: 0 = path on 3 vertices (edges 01,12 coloured 1,2), 1 = triangle (edges 01,12,02 coloured 1,2,3); f indexes a table of six field vectors h_i = k_i/2; alpha = a/2; T = t/2.",
+    "construction": "Dense 8x8 matrices on 3 qubits: H0 diagonal, H1^gamma = sum of X_iX_j over the colour class. Build exp(-iTH) and E_gamma = exp(-i d (H0+alpha H1^gamma)), assemble S(d) = E_1 e^{+i d H0} E_2 ... e^{+i d H0} E_Gamma with d=T/r, raise to the r-th power, take the operator norm of the difference (power iteration on D^dagger D).",
+    "quantity_fn": "quantity",
+    "bound_fn": "bound"
+   },
+   "relative_gap": 9.99996225692606e-10
+  },
+  "time": "2026-12-04T21:47:16Z"
+ }
+]

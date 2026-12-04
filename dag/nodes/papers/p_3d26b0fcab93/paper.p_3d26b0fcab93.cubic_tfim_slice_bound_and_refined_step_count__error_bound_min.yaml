@@ -27,9 +27,68 @@ paper:
   part_kind: error_bound
 tags:
 - paper
-- open
 - part
 - part:error_bound
+- bound-record
 depends_on:
 - node: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__commutator_norm
   kind: uses
+bound:
+  quantity: operator norm ||exp(-iTH) - S(T/r)^r|| for the TFIM-type Hamiltonian H = sum h_i Z_i + alpha
+    sum_gamma sum_{E_gamma} X_i X_j, S from Eq. (2)
+  direction: upper
+  expression: min{ alpha^2 * O_G * T^2 / r, 2 * alpha^2 * W_G * T^3 / (3 * r^2) } (+1e-9 floating-point
+    allowance in the code), O_G = sum_i C(deg i,2), W_G = sum_i |h_i| C(deg i,2)
+  domain: &id001
+    g:
+      values:
+      - 0
+      - 1
+    f:
+      range:
+      - 0
+      - 5
+    a:
+      values:
+      - -2
+      - 1
+      - 2
+    t:
+      values:
+      - 1
+      - 2
+      - 4
+      - 6
+    r:
+      range:
+      - 1
+      - 3
+  source: 'Paper Eq. (16), Proposition 1. g: 0 = path on 3 vertices (edges 01,12 coloured 1,2), 1 = triangle
+    (edges 01,12,02 coloured 1,2,3); f indexes a table of six field vectors h_i = k_i/2; alpha = a/2;
+    T = t/2.'
+  construction: 'Dense 8x8 matrices on 3 qubits: H0 diagonal, H1^gamma = sum of X_iX_j over the colour
+    class. Build exp(-iTH) and E_gamma = exp(-i d (H0+alpha H1^gamma)), assemble S(d) = E_1 e^{+i d H0}
+    E_2 ... e^{+i d H0} E_Gamma with d=T/r, raise to the r-th power, take the operator norm of the difference
+    (power iteration on D^dagger D).'
+  quantity_fn: quantity
+  bound_fn: bound
+checks:
+- test: bound/holds
+  name: bound_holds
+  params:
+    functions: dag/predicates/paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__error_bound_min.py
+    quantity: quantity
+    bound: bound
+    direction: upper
+    domain: *id001
+  origin: verifier
+code:
+- dag/predicates/paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__error_bound_min.py
+notes: '[2026-12-04] bound record: operator norm ||exp(-iTH) - S(T/r)^r|| for the TFIM-type Hamiltonian
+  H = sum h_i Z_i + alpha sum_gamma sum_{E_gamma} X_i X_j, S from Eq. (2) <= min{ alpha^2 * O_G * T^2
+  / r, 2 * alpha^2 * W_G * T^3 / (3 * r^2) } (+1e-9 floating-point allowance in the code), O_G = sum_i
+  C(deg i,2), W_G = sum_i |h_i| C(deg i,2); Eq. (16) is a finite-time operator-norm error bound; the check
+  builds both unitaries on small graphs and compares the norm of their difference with the min of the
+  two envelopes.
+
+  '
