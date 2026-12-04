@@ -1,0 +1,147 @@
+[
+ {
+  "n": 1,
+  "fingerprint": "fab1da7669ead51c",
+  "files": [
+   "bound.json",
+   "checks.py"
+  ],
+  "rationale": "Rewrote checks.py so quantity(k) builds the construction: for every basis-state pair (a,b) it makes the Gray-path controlled-X swaps (2(h-1), h = Hamming distance), expands each controlled-X and the controlled U(2) (phase plus three Euler rotations) into explicit nonidentity Pauli words, checks the weight is at most k, and adds the diagonal's Z-words. The per-gate counts 2^k-1 and 2^(k+1)-1 now come from that expansion, not from typed formulas. Pairs are charged their actual Hamming distance, not the worst case. bound() and bound.json are unchanged, domain k in [1,6]. Nothing was run.",
+  "passed": false,
+  "accepted": false,
+  "summary": "rejected: checks.py refused: uses decorators",
+  "checks": [],
+  "report": {
+   "verdict": "inconclusive",
+   "reason": "rejected: checks.py refused: uses decorators",
+   "tool": null,
+   "delta": null,
+   "witness": null,
+   "violation_margin": null,
+   "minimized_counterexample": null,
+   "faithfulness": "unreviewed"
+  },
+  "feedback": {
+   "node": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values",
+   "dry_run": true,
+   "kind": "bound",
+   "outcome": "rejected",
+   "reason": "checks.py refused: uses decorators"
+  },
+  "time": "2026-12-03T22:16:45Z",
+  "diagnosis_after": "proof",
+  "explanation_after": "Attempt 1 was rejected with \"checks.py refused: uses decorators\". The cause is the @functools.lru_cache on cx_words and cu2_words, not the bound. A faithful construction has not been tested against the paper's bound yet, so this is not claim_wrong. The revision removes the decorators and the functools import and uses module-level dict caches. It also replaces the awkward weight extraction with plain word tuples. By hand, the construction gives 2^k-1 words per controlled-X, 2^(k+1)-1 per controlled U(2) and 2^k-1 for the diagonal. A pair at Hamming distance h uses 2(h-1) swaps with h <= k, so the total is at most M_k. At k=1 it gives 3+1 = 4, which equals the bound."
+ },
+ {
+  "n": 2,
+  "fingerprint": "cd457f6df43b2a24",
+  "files": [
+   "bound.json",
+   "checks.py"
+  ],
+  "rationale": "quantity(k) still builds the rotation list. For every basis pair it follows the Gray path, expands the controlled-X swaps and the controlled U(2) into explicit nonidentity Pauli words, and adds the diagonal Z-words. It returns a sentinel if any word has weight above k. bound() and bound.json are unchanged, so the bound and domain k in [1,6] stay as the paper states them. No decorators, classes or lambdas are used, and the only import is itertools.",
+  "diagnosis": "proof",
+  "explanation": "Attempt 1 was rejected with \"checks.py refused: uses decorators\". The cause is the @functools.lru_cache on cx_words and cu2_words, not the bound. A faithful construction has not been tested against the paper's bound yet, so this is not claim_wrong. The revision removes the decorators and the functools import and uses module-level dict caches. It also replaces the awkward weight extraction with plain word tuples. By hand, the construction gives 2^k-1 words per controlled-X, 2^(k+1)-1 per controlled U(2) and 2^k-1 for the diagonal. A pair at Hamming distance h uses 2(h-1) swaps with h <= k, so the total is at most M_k. At k=1 it gives 3+1 = 4, which equals the bound.",
+  "suite_diff": null,
+  "passed": false,
+  "accepted": false,
+  "summary": "rejected: checks.py refused: uses the private name _CU2_CACHE; uses the private name _CX_CACHE",
+  "checks": [],
+  "report": {
+   "verdict": "inconclusive",
+   "reason": "rejected: checks.py refused: uses the private name _CU2_CACHE; uses the private name _CX_CACHE",
+   "tool": null,
+   "delta": null,
+   "witness": null,
+   "violation_margin": null,
+   "minimized_counterexample": null,
+   "faithfulness": "unreviewed"
+  },
+  "feedback": {
+   "node": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values",
+   "dry_run": true,
+   "kind": "bound",
+   "outcome": "rejected",
+   "reason": "checks.py refused: uses the private name _CU2_CACHE; uses the private name _CX_CACHE"
+  },
+  "time": "2026-12-03T22:17:47Z",
+  "diagnosis_after": "proof",
+  "explanation_after": "Attempt 2 was refused with \"checks.py refused: uses the private name _CU2_CACHE; uses the private name _CX_CACHE\". The verifier's static check rejects names that start with an underscore. This is a problem with how checks.py is written. It says nothing about the paper's bound, because the bound was never compared with the quantity. So claim_wrong does not apply. The revision renames the two caches to CX_CACHE and CU2_CACHE and changes nothing else. The construction and bound are the same. By hand, a controlled-X gives 2^k-1 words, a controlled U(2) gives 2^(k+1)-1 words and the diagonal gives 2^k-1 words. A pair at Hamming distance h uses 2(h-1) swaps with h <= k, so the total is at most M_k. At k=1 the quantity is 4 and the bound is 4."
+ },
+ {
+  "n": 3,
+  "fingerprint": "b6053e7c84f04464",
+  "files": [
+   "bound.json",
+   "checks.py"
+  ],
+  "rationale": "Only the two refused identifiers changed. quantity(k) still builds the explicit rotation list: Gray-path controlled-X swaps, the controlled U(2) as a phase plus three Euler rotations, and the diagonal Z-words. It checks that every Pauli word has weight at most k. bound() and bound.json are unchanged, so the bound and the domain k in [1,6] stay as the paper states them. Nothing was run.",
+  "diagnosis": "proof",
+  "explanation": "Attempt 2 was refused with \"checks.py refused: uses the private name _CU2_CACHE; uses the private name _CX_CACHE\". The verifier's static check rejects names that start with an underscore. This is a problem with how checks.py is written. It says nothing about the paper's bound, because the bound was never compared with the quantity. So claim_wrong does not apply. The revision renames the two caches to CX_CACHE and CU2_CACHE and changes nothing else. The construction and bound are the same. By hand, a controlled-X gives 2^k-1 words, a controlled U(2) gives 2^(k+1)-1 words and the diagonal gives 2^k-1 words. A pair at Hamming distance h uses 2(h-1) swaps with h <= k, so the total is at most M_k. At k=1 the quantity is 4 and the bound is 4.",
+  "suite_diff": null,
+  "passed": true,
+  "accepted": true,
+  "summary": "bound_recorded: Lemma 2 (Eq. 7): the QR/Givens, Gray-swap construction uses at most M_k Pauli rotations, giving M_2=81 and M_4=14535. | bound_holds pass",
+  "checks": [
+   {
+    "name": "bound_holds",
+    "test": "bound/holds",
+    "kind": "bound",
+    "outcome": "pass",
+    "grants": "bounded",
+    "summary": "quantity \u2264 bound at all 6 points of k in [1, 6]; tightest at {'k': 1}: 4 vs 4",
+    "origin": "verifier"
+   }
+  ],
+  "report": {
+   "verdict": "proved",
+   "reason": "bounded by bound_holds",
+   "tool": "bound/holds",
+   "delta": null,
+   "witness": null,
+   "violation_margin": null,
+   "minimized_counterexample": null,
+   "faithfulness": "unreviewed"
+  },
+  "feedback": {
+   "node": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values",
+   "dry_run": true,
+   "kind": "bound",
+   "outcome": "bound_recorded",
+   "reason": "Lemma 2 (Eq. 7): the QR/Givens, Gray-swap construction uses at most M_k Pauli rotations, giving M_2=81 and M_4=14535.",
+   "accepted": true,
+   "target": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values",
+   "checks": [
+    {
+     "name": "bound_holds",
+     "test": "bound/holds",
+     "kind": "bound",
+     "outcome": "pass",
+     "grants": "bounded",
+     "summary": "quantity \u2264 bound at all 6 points of k in [1, 6]; tightest at {'k': 1}: 4 vs 4",
+     "origin": "verifier"
+    }
+   ],
+   "bound": {
+    "quantity": "number of Pauli rotations R_P(a) of weight at most k in the exact decomposition of a k-qubit unitary",
+    "unit": "Pauli rotations",
+    "direction": "upper",
+    "expression": "M_k = (2^k (2^k - 1) / 2) * [2(k-1)(2^k - 1) + 2^(k+1) - 1] + 2^k - 1",
+    "domain": {
+     "k": {
+      "range": [
+       1,
+       6
+      ]
+     }
+    },
+    "source": "Lemma 2, Eq. (7) of the paper (pages 5-6)",
+    "construction": "QR elimination gives D(D-1)/2 two-level unitaries (D=2^k) plus a diagonal; each two-level unitary uses 2(h-1) generalized controlled-X swaps (h = Hamming distance of its two basis states, h <= k; 2^k-1 commuting Pauli rotations each) and one controlled U(2) (2^(k+1)-1 rotations: controlled phase plus three controlled Euler rotations); the diagonal needs 2^k-1 rotations. checks.py expands each into explicit Pauli words and counts them.",
+    "quantity_fn": "quantity",
+    "bound_fn": "bound"
+   },
+   "relative_gap": 0.0
+  },
+  "time": "2026-12-03T22:19:27Z"
+ }
+]
