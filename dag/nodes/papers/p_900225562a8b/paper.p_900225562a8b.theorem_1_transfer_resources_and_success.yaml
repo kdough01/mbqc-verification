@@ -25,8 +25,7 @@ paper:
   - 4
 tags:
 - paper
-- open
-- not-formalizable
+- bound-record
 notes: '[2026-11-30] proposal recorded as not-formalizable: missing: pattern semantics (the map a measurement
   pattern implements on inputs including a reference system, up to global phase); operator norm on finite-dimensional
   operators; trace distance between (sub-normalized, conditional) states; unitary time evolution exp(-itH)
@@ -42,4 +41,65 @@ notes: '[2026-11-30] proposal recorded as not-formalizable: missing: pattern sem
   I did not formalize only the resource fragment, because that would be a different, weaker claim than
   the theorem. Nothing here was compiled or run.
 
+  [2026-12-04] bound record: final entangling edges of the J/CZ graph compiled from the token stream of
+  a circuit with h H, x X, r Rz, y Ry, c CNOT and b Toffoli gates on width w = 4n+7 <= edges <= K + C,
+  K = h + 2x + 2r + 8y + 2c + 28b, C = c + 6b; Theorem 1 resource part: the compiled J/CZ graph has at
+  most K+C entangling edges, with K = h+2x+2r+8y+2c+28b J tokens and C = c+6b interwire CZ tokens.
+
   '
+bound:
+  quantity: final entangling edges of the J/CZ graph compiled from the token stream of a circuit with
+    h H, x X, r Rz, y Ry, c CNOT and b Toffoli gates on width w = 4n+7
+  unit: edges
+  direction: upper
+  expression: edges <= K + C, K = h + 2x + 2r + 8y + 2c + 28b, C = c + 6b
+  domain: &id001
+    n:
+      range:
+      - 2
+      - 5
+    h:
+      range:
+      - 0
+      - 3
+    x:
+      range:
+      - 0
+      - 3
+    r:
+      range:
+      - 0
+      - 3
+    y:
+      range:
+      - 0
+      - 3
+    c:
+      range:
+      - 0
+      - 3
+    b:
+      range:
+      - 0
+      - 3
+  source: 'Theorem 1 resource part and Eq. (12) token weights: at most K+C entangling edges; entanglers
+    are no-cancellation upper counts.'
+  construction: 'Start with w vertices, one current vertex per qubit. J on q adds a vertex joined to q''s
+    current vertex and makes it current. CZ on a,b toggles the edge between current vertices. Gate token
+    streams: H = 1 J; X, Rz = 2 J; Ry = 8 J; CNOT = J t, CZ c t, J t; Toffoli = 28 J and 6 interwire CZ
+    (4 J before each CZ, 4 at the end). Gates are placed on consecutive qubits cyclically. Count final
+    edges.'
+  quantity_fn: quantity
+  bound_fn: bound
+checks:
+- test: bound/holds
+  name: bound_holds
+  params:
+    functions: dag/predicates/paper.p_900225562a8b.theorem_1_transfer_resources_and_success.py
+    quantity: quantity
+    bound: bound
+    direction: upper
+    domain: *id001
+  origin: verifier
+code:
+- dag/predicates/paper.p_900225562a8b.theorem_1_transfer_resources_and_success.py

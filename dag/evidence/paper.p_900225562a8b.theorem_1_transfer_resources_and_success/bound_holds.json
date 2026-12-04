@@ -1,0 +1,116 @@
+{
+ "input_hash": "13e61a8c9da96987",
+ "inputs": {
+  "check_code": {
+   "checks/_shared/predicates.py": "b9773480fe3a5b7fac3da1e91915355ce2b70ce29a74955d51b88ef7c01e5b45",
+   "checks/bound/_common.py": "011db4357fe44291eeefeeb493eea5b53d0010ce5d53fbcf55063517770aae4c",
+   "checks/bound/holds.py": "91b9d8c0a8f02157fcba2f276f8c0a283c5cdaa3d87e0f49dc5dd91b05046c05",
+   "checks/finite/exhaustive.py": "6c97f4fc67878d6a53983e96d14ced2db481f698113103991085e02ae5254165",
+   "tools/requirements.txt": "e64646ef2ec1c77b9fb68c62f11e7f4476fd72d8b3533e1d05c0afb9144dfad6"
+  },
+  "check_params": "8480a9909ac4d209",
+  "code": {
+   "dag/predicates/paper.p_900225562a8b.theorem_1_transfer_resources_and_success.py": "5ad98532fbec0da2e583471ba25264c1322020e87e83e8fb8584811b36586cb5"
+  },
+  "definitions": {},
+  "parents": {},
+  "requirements": "a79e25868d2d4a93733dd6d224b84c7b8199b0584a086cee8522c5d2380bed46",
+  "statement": "d91ffbf9aaa6a38d"
+ },
+ "kind": "bound",
+ "name": "bound_holds",
+ "node": "paper.p_900225562a8b.theorem_1_transfer_resources_and_success",
+ "params": {
+  "bound": "bound",
+  "direction": "upper",
+  "domain": {
+   "b": {
+    "range": [
+     0,
+     3
+    ]
+   },
+   "c": {
+    "range": [
+     0,
+     3
+    ]
+   },
+   "h": {
+    "range": [
+     0,
+     3
+    ]
+   },
+   "n": {
+    "range": [
+     2,
+     5
+    ]
+   },
+   "r": {
+    "range": [
+     0,
+     3
+    ]
+   },
+   "x": {
+    "range": [
+     0,
+     3
+    ]
+   },
+   "y": {
+    "range": [
+     0,
+     3
+    ]
+   }
+  },
+  "functions": "dag/predicates/paper.p_900225562a8b.theorem_1_transfer_resources_and_success.py",
+  "quantity": "quantity"
+ },
+ "provenance": {
+  "commit": "1b9bcc13548c7316d6def31c1297d837292e5eee",
+  "dirty": true,
+  "finished": "2026-12-04T02:45:00+00:00",
+  "quick": false,
+  "seconds": 0.41,
+  "versions": {
+   "graphix": "0.4.1",
+   "numpy": "2.5.4",
+   "python": "3.13.18",
+   "qiskit": "2.5.0",
+   "scipy": "1.18.1",
+   "sympy": "1.14.0"
+  }
+ },
+ "result": {
+  "domain": "n in [2, 5], h in [0, 3], x in [0, 3], r in [0, 3], y in [0, 3], c in [0, 3], b in [0, 3]",
+  "evidence": {
+   "direction": "upper",
+   "domain": "n in [2, 5], h in [0, 3], x in [0, 3], r in [0, 3], y in [0, 3], c in [0, 3], b in [0, 3]",
+   "points": 16384,
+   "relative_gap": 0.0,
+   "tightest": {
+    "bound": 0,
+    "point": {
+     "b": 0,
+     "c": 0,
+     "h": 0,
+     "n": 2,
+     "r": 0,
+     "x": 0,
+     "y": 0
+    },
+    "quantity": 0
+   }
+  },
+  "frontier": [],
+  "grants": "bounded",
+  "outcome": "pass",
+  "seed": null,
+  "summary": "quantity \u2264 bound at all 16384 points of n in [2, 5], h in [0, 3], x in [0, 3], r in [0, 3], y in [0, 3], c in [0, 3], b in [0, 3]; tightest at {'n': 2, 'h': 0, 'x': 0, 'r': 0, 'y': 0, 'c': 0, 'b': 0}: 0 vs 0"
+ },
+ "test": "bound/holds"
+}

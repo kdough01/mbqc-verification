@@ -1,0 +1,111 @@
+[
+ {
+  "n": 1,
+  "fingerprint": "3b5fddd08efb488b",
+  "files": [
+   "bound.json",
+   "checks.py"
+  ],
+  "rationale": "Recorded the Resource part of Theorem 1 as an upper bound: entangling edges of the compiled J/CZ graph <= K + C (Eq. 12 weights, w = 4n+7). quantity() builds the token stream per gate, compiles it with the toggle-edge J/CZ rules and counts the final edges. Domain n=2..5, each gate count 0..3 (16384 points). The Error part and Corollary are not recorded. Nothing was run.",
+  "passed": true,
+  "accepted": true,
+  "summary": "bound_recorded: Theorem 1 resource part: the compiled J/CZ graph has at most K+C entangling edges, with K = h+2x+2r+8y+2c+28b J tokens and C = c+6b interwire CZ tokens. | bound_holds pass",
+  "checks": [
+   {
+    "name": "bound_holds",
+    "test": "bound/holds",
+    "kind": "bound",
+    "outcome": "pass",
+    "grants": "bounded",
+    "summary": "quantity \u2264 bound at all 16384 points of n in [2, 5], h in [0, 3], x in [0, 3], r in [0, 3], y in [0, 3], c in [0, 3], b in [0, 3]; tightest at {'n': 2, 'h': 0, 'x': 0, 'r': 0, 'y': 0, 'c': 0, 'b': 0}: 0 vs 0",
+    "origin": "verifier"
+   }
+  ],
+  "report": {
+   "verdict": "proved",
+   "reason": "bounded by bound_holds",
+   "tool": "bound/holds",
+   "delta": null,
+   "witness": null,
+   "violation_margin": null,
+   "minimized_counterexample": null,
+   "faithfulness": "unreviewed"
+  },
+  "feedback": {
+   "node": "paper.p_900225562a8b.theorem_1_transfer_resources_and_success",
+   "dry_run": true,
+   "kind": "bound",
+   "outcome": "bound_recorded",
+   "reason": "Theorem 1 resource part: the compiled J/CZ graph has at most K+C entangling edges, with K = h+2x+2r+8y+2c+28b J tokens and C = c+6b interwire CZ tokens.",
+   "accepted": true,
+   "target": "paper.p_900225562a8b.theorem_1_transfer_resources_and_success",
+   "checks": [
+    {
+     "name": "bound_holds",
+     "test": "bound/holds",
+     "kind": "bound",
+     "outcome": "pass",
+     "grants": "bounded",
+     "summary": "quantity \u2264 bound at all 16384 points of n in [2, 5], h in [0, 3], x in [0, 3], r in [0, 3], y in [0, 3], c in [0, 3], b in [0, 3]; tightest at {'n': 2, 'h': 0, 'x': 0, 'r': 0, 'y': 0, 'c': 0, 'b': 0}: 0 vs 0",
+     "origin": "verifier"
+    }
+   ],
+   "bound": {
+    "quantity": "final entangling edges of the J/CZ graph compiled from the token stream of a circuit with h H, x X, r Rz, y Ry, c CNOT and b Toffoli gates on width w = 4n+7",
+    "unit": "edges",
+    "direction": "upper",
+    "expression": "edges <= K + C, K = h + 2x + 2r + 8y + 2c + 28b, C = c + 6b",
+    "domain": {
+     "n": {
+      "range": [
+       2,
+       5
+      ]
+     },
+     "h": {
+      "range": [
+       0,
+       3
+      ]
+     },
+     "x": {
+      "range": [
+       0,
+       3
+      ]
+     },
+     "r": {
+      "range": [
+       0,
+       3
+      ]
+     },
+     "y": {
+      "range": [
+       0,
+       3
+      ]
+     },
+     "c": {
+      "range": [
+       0,
+       3
+      ]
+     },
+     "b": {
+      "range": [
+       0,
+       3
+      ]
+     }
+    },
+    "source": "Theorem 1 resource part and Eq. (12) token weights: at most K+C entangling edges; entanglers are no-cancellation upper counts.",
+    "construction": "Start with w vertices, one current vertex per qubit. J on q adds a vertex joined to q's current vertex and makes it current. CZ on a,b toggles the edge between current vertices. Gate token streams: H = 1 J; X, Rz = 2 J; Ry = 8 J; CNOT = J t, CZ c t, J t; Toffoli = 28 J and 6 interwire CZ (4 J before each CZ, 4 at the end). Gates are placed on consecutive qubits cyclically. Count final edges.",
+    "quantity_fn": "quantity",
+    "bound_fn": "bound"
+   },
+   "relative_gap": 0.0
+  },
+  "time": "2026-12-03T22:22:19Z"
+ }
+]
