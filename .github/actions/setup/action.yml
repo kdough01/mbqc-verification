@@ -65,11 +65,21 @@ runs:
         path: lean/.lake/packages
         key: lake-packages-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
 
+    # The cache tool first downloads its helper (leantar) from GitHub releases; a transient error page there
+    # ("This does not look like a tar archive") used to fail the whole run, so retry with a clean helper.
     - name: Fetch Mathlib's prebuilt build
       if: inputs.lean == 'true'
       shell: bash
       working-directory: lean
-      run: lake exe cache get
+      run: |
+        for attempt in 1 2 3 4; do
+          if lake exe cache get; then exit 0; fi
+          echo "::warning::lake exe cache get failed (attempt $attempt of 4); retrying"
+          rm -f ~/.cache/mathlib/leantar*
+          sleep $((attempt * 20))
+        done
+        echo "::error::could not fetch Mathlib's prebuilt build after 4 attempts"
+        exit 1
 
     - name: Cache the Lean build
       if: inputs.lean == 'true'
