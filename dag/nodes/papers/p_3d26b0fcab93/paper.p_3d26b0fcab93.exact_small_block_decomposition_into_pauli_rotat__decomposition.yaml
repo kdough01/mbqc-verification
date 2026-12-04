@@ -21,10 +21,9 @@ paper:
   part_kind: semantic
 tags:
 - paper
-- open
 - part
 - part:semantic
-- unproved
+- bound-record
 notes: '[2026-12-04] proposal recorded as unproved: The full constructive proof (QR/Givens elimination
   into at most D(D-1)/2 two-level unitaries plus a diagonal, Gray-path swaps, controlled-X and controlled-U(2)
   expansions into Pauli rotations) was not attempted in Lean without a compiler; no weakened or trivialised
@@ -44,4 +43,39 @@ notes: '[2026-12-04] proposal recorded as unproved: The full constructive proof 
   imports (math, fractions, itertools) cannot express independently, so a suite would be limited to checking
   the arithmetic of M_k (M_1=3? M_2=81, M_4=14535).
 
+  [2026-12-04] bound record: number of Pauli rotations R_P(a) (weight at most k) in the QR / Gray-path
+  decomposition of a k-qubit unitary <= M_k = (2^k (2^k - 1) / 2) * (2 (k-1) (2^k - 1) + 2^(k+1) - 1)
+  + 2^k - 1; Lemma 2 / Eq. (7) states an explicit upper bound M_k on the number of Pauli rotations of
+  an exact k-qubit decomposition; the construction is explicit and countable.
+
   '
+bound:
+  quantity: number of Pauli rotations R_P(a) (weight at most k) in the QR / Gray-path decomposition of
+    a k-qubit unitary
+  unit: Pauli rotations
+  direction: upper
+  expression: M_k = (2^k (2^k - 1) / 2) * (2 (k-1) (2^k - 1) + 2^(k+1) - 1) + 2^k - 1
+  domain: &id001
+    k:
+      range:
+      - 1
+      - 8
+  source: Lemma 2, Eq. (7), pages 5-6 of the paper
+  construction: 'D(D-1)/2 two-level Givens factors, each = 2(k-1) generalized controlled-X swaps (each
+    expanding Pi(I-X) into 2^k-1 non-identity Pauli words) plus one controlled U(2) (controlled phase:
+    2^(k-1)-1 words; three controlled Euler rotations: 2^(k-1) words each); plus 2^k-1 Z-word rotations
+    for the diagonal remainder.'
+  quantity_fn: quantity
+  bound_fn: bound
+checks:
+- test: bound/holds
+  name: bound_holds
+  params:
+    functions: dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition.py
+    quantity: quantity
+    bound: bound
+    direction: upper
+    domain: *id001
+  origin: verifier
+code:
+- dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition.py
