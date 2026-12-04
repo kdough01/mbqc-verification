@@ -1,0 +1,36 @@
+[
+ {
+  "n": 1,
+  "fingerprint": "14505fc30bc994d8",
+  "files": [
+   "formalization.json",
+   "theorem.lean"
+  ],
+  "rationale": "Outcome unproved: the node bundles several heterogeneous claims (hop construction, runtime model, Trotter error scaling); no single faithful Lean theorem is possible with the current vocabulary. Empty namespace returned; recommend splitting.",
+  "passed": false,
+  "accepted": true,
+  "summary": "unproved: The node is a bundle of distinct claims (pattern semantics of a hop, a runtime-advantage model, a Trotter-error bound with cited scaling); no single faithful theorem covers them, and formalizing one part would state something other than the node.",
+  "checks": [],
+  "report": {
+   "verdict": "inconclusive",
+   "reason": "unproved: The node is a bundle of distinct claims (pattern semantics of a hop, a runtime-advantage model, a Trotter-error bound with cited scaling); no single faithful theorem covers them, and formalizing one part would state something other than the node.",
+   "tool": null,
+   "delta": null,
+   "witness": null,
+   "violation_margin": null,
+   "minimized_counterexample": null,
+   "faithfulness": "unreviewed"
+  },
+  "feedback": {
+   "node": "paper.p_12531798e4e7.claims_deferred_proofs_and_scaling_estimates",
+   "dry_run": true,
+   "outcome": "unproved",
+   "reason": "The node is a bundle of distinct claims (pattern semantics of a hop, a runtime-advantage model, a Trotter-error bound with cited scaling); no single faithful theorem covers them, and formalizing one part would state something other than the node.",
+   "accepted": true
+  },
+  "time": "2026-12-04T21:56:03Z",
+  "diagnosis_after": "proof",
+  "explanation_after": "Attempt 1 returned an honest 'unproved' outcome with an empty namespace and no checks, so there is no failing check or counterexample. This is not claim_wrong, test_misspecified or coverage_thin. The node bundles a hop-pattern semantic claim, a runtime-crossover model, a cited Trotter-error scaling (ref. 43, not proved in the paper) and empirical observations. Formalizing any one part would not be faithful to the node. The semantic part also needs a proved JPatternImplements and an Implements-under-Pattern.seq lemma, which the vocabulary lacks. The proper route is a split proposal.",
+  "stopped": "No revision is justified: any single theorem would misstate the bundled node, and a repeated empty proposal would be refused."
+ }
+]

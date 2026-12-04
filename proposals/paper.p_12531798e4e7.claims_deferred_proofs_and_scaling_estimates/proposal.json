@@ -1,0 +1,11 @@
+{
+  "node": "paper.p_12531798e4e7.claims_deferred_proofs_and_scaling_estimates",
+  "outcome": "unproved",
+  "reason": "The node is a bundle of distinct claims (pattern semantics of a hop, a runtime-advantage model, a Trotter-error bound with cited scaling); no single faithful theorem covers them, and formalizing one part would state something other than the node.",
+  "lean_decl": null,
+  "witness": null,
+  "depends_on": [],
+  "statement_tex": null,
+  "notes": "Intended parts. (1) Semantic: the Fig. 1(c) pattern, with the extra measurements, Implements the hop propagator exp(-i theta (XX+YY)/2) on qubits 1,2 up to global phase (needs a proved JPatternImplements and an Implements-under-Pattern.seq lemma, neither in the vocabulary). (2) Runtime: with T_M = M*N_m*dt_m and T_C = M*N_g*dt_g, T_M = T_C iff dt_g/dt_m = N_m/N_g and T_M < T_C iff dt_g/dt_m > N_m/N_g (N_g,N_m,M,dt>0); a simple real-arithmetic lemma, but only one claim of the node. (3) Error: delta_T bounds the first-order Trotter error in spectral norm (needs Hamiltonian/Trotter vocabulary); the M ~ O[(N t)^2/delta_T] scaling is cited from ref. 43, not proved in the paper. Observed-only claims (minimum M, chi_n, g_mu chi_n) are empirical. Recommend the split proposal. No suite given since nothing was formalized.",
+  "own_definitions": []
+}
