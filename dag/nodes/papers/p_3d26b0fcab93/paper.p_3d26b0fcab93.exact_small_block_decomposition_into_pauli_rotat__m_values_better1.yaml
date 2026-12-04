@@ -1,0 +1,77 @@
+id: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better1
+kind: theorem
+title: Sharper small-block Pauli rotation count
+statement: Every k-qubit unitary is, up to global phase, an exact product of at most M'_k = 2(2^k-1)(k*4^(k-1)
+  - D(D-1)/2) + D(D-1)/2 * 2^k + 2^k - 1 Pauli rotations of weight at most k (D=2^k); this is at most
+  the paper's M_k for all k and strictly smaller for k>=2 (M'_1=3, M'_2=39).
+description: An improved bound for paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values,
+  proposed by an agent; checked by bound/holds and bound/improves; the statement awaits human review.
+depends_on:
+- node: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values
+  kind: variant_of
+tags:
+- paper
+- bound-record
+- improved-bound
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better1
+  paper_id: p_3d26b0fcab93
+  module_id: m_fdf829808ce2
+  paper_title: A compositional measurement-based implementation of basic THRIFT with a sharper TFIM error
+    bound and conditional physical resources
+  pages:
+  - 5
+  - 6
+  part_of: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat
+  part_kind: resource
+bound:
+  quantity: number of Pauli rotations R_P(a) of weight at most k in the exact decomposition of a k-qubit
+    unitary
+  unit: Pauli rotations
+  direction: upper
+  expression: M'_k = 2(2^k-1)(k*4^(k-1) - 2^k(2^k-1)/2) + (2^k(2^k-1)/2)*2^k + 2^k - 1
+  domain: &id001
+    k:
+      range:
+      - 1
+      - 6
+  source: 'Changed from Eq. (7) in two places. (1) Each QR two-level factor only needs to zero one entry,
+    so a controlled Rz (aligns the relative phase of the pair) followed by a controlled Ry (zeroes the
+    entry) suffices: 2*2^(k-1) = 2^k rotations instead of 2^(k+1)-1. The residual phase on the pivot is
+    absorbed by the final diagonal unitary, which is unitary and diagonal and costs 2^k-1 Z-word rotations
+    up to global phase. (2) With column elimination every pair a<b is used exactly once as (pivot, target),
+    so the sum of Hamming distances is k*4^(k-1) and the total swap count is 2(2^k-1)(k*4^(k-1) - D(D-1)/2)
+    instead of the worst case h=k for every factor. The result is exact for this construction and never
+    above M_k.'
+  construction: Column-by-column QR elimination with pivot row j zeroing rows i>j. Each factor is the
+    SU(2) element (controlled Rz then Ry) acting on span{a,b} after Gray-path swaps (2(h-1) generalized
+    controlled-X, 2^k-1 commuting Pauli rotations each). The remainder is diagonal. checks.py expands
+    each into explicit Pauli words and counts them.
+  quantity_fn: quantity
+  bound_fn: bound
+  root: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values
+  improves: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values
+  gain: 0.575372
+checks:
+- test: bound/holds
+  name: bound_holds
+  params:
+    functions: dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better1.py
+    quantity: quantity
+    bound: bound
+    direction: upper
+    domain: *id001
+  origin: verifier
+- test: bound/improves
+  name: bound_improves
+  origin: verifier
+  params:
+    functions: dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better1.py
+    bound: bound
+    original: dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values.py:bound
+    direction: upper
+    domain: *id001
+code:
+- dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values.py
+- dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better1.py
