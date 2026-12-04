@@ -1,0 +1,35 @@
+[
+ {
+  "n": 1,
+  "fingerprint": "e835feaf5dc72fdf",
+  "files": [
+   "formalization.json"
+  ],
+  "rationale": "Outcome \"unproved\": the faithful statement is recorded in formalization.json notes. I did not attempt the Givens/Gray-path/controlled-rotation proof without a compiler, and I did not weaken the statement.",
+  "passed": false,
+  "accepted": true,
+  "summary": "unproved: The full constructive proof (QR/Givens elimination into at most D(D-1)/2 two-level unitaries plus a diagonal, Gray-path swaps, controlled-X and controlled-U(2) expansions into Pauli rotations) was not attempted in Lean without a compiler; no weakened or trivialised statement is offered.",
+  "checks": [],
+  "report": {
+   "verdict": "inconclusive",
+   "reason": "unproved: The full constructive proof (QR/Givens elimination into at most D(D-1)/2 two-level unitaries plus a diagonal, Gray-path swaps, controlled-X and controlled-U(2) expansions into Pauli rotations) was not attempted in Lean without a compiler; no weakened or trivialised statement is offered.",
+   "tool": null,
+   "delta": null,
+   "witness": null,
+   "violation_margin": null,
+   "minimized_counterexample": null,
+   "faithfulness": "unreviewed"
+  },
+  "feedback": {
+   "node": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition",
+   "dry_run": true,
+   "outcome": "unproved",
+   "reason": "The full constructive proof (QR/Givens elimination into at most D(D-1)/2 two-level unitaries plus a diagonal, Gray-path swaps, controlled-X and controlled-U(2) expansions into Pauli rotations) was not attempted in Lean without a compiler; no weakened or trivialised statement is offered.",
+   "accepted": true
+  },
+  "time": "2026-12-03T22:11:44Z",
+  "diagnosis_after": "proof",
+  "explanation_after": "Attempt 1 returned \"unproved\" with no checks, so the verdict was inconclusive and nothing was refuted. The claim is not shown false. A Lean proof needs a full formalization of Givens/QR elimination, Gray-path swaps and controlled-rotation expansion with the exact bound M_k. I cannot compile or run anything here to produce one. Lean policy forbids sorry and axioms, and a weakened statement would be unfaithful. Extra finite or refuter checks could only test the arithmetic of M_k (M_2=81, M_4=14535) and would add no evidence about the claim.",
+  "stopped": "No revision is justified. Repeating the unproved outcome would be refused, and any weakened or trivialised statement would misrepresent the paper."
+ }
+]
