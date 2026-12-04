@@ -22,9 +22,46 @@ paper:
   part_kind: resource
 tags:
 - paper
-- open
 - part
 - part:resource
+- bound-record
 depends_on:
 - node: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition
   kind: uses
+bound:
+  quantity: number of Pauli rotations R_P(a) of weight at most k in the exact decomposition of a k-qubit
+    unitary
+  unit: Pauli rotations
+  direction: upper
+  expression: M_k = (2^k (2^k - 1) / 2) * [2(k-1)(2^k - 1) + 2^(k+1) - 1] + 2^k - 1
+  domain: &id001
+    k:
+      range:
+      - 1
+      - 6
+  source: Lemma 2, Eq. (7) of the paper (pages 5-6)
+  construction: 'QR elimination gives D(D-1)/2 two-level unitaries (D=2^k) plus a diagonal; each two-level
+    unitary uses 2(h-1) generalized controlled-X swaps (h = Hamming distance of its two basis states,
+    h <= k; 2^k-1 commuting Pauli rotations each) and one controlled U(2) (2^(k+1)-1 rotations: controlled
+    phase plus three controlled Euler rotations); the diagonal needs 2^k-1 rotations. checks.py expands
+    each into explicit Pauli words and counts them.'
+  quantity_fn: quantity
+  bound_fn: bound
+checks:
+- test: bound/holds
+  name: bound_holds
+  params:
+    functions: dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values.py
+    quantity: quantity
+    bound: bound
+    direction: upper
+    domain: *id001
+  origin: verifier
+code:
+- dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values.py
+notes: '[2026-12-04] bound record: number of Pauli rotations R_P(a) of weight at most k in the exact decomposition
+  of a k-qubit unitary <= M_k = (2^k (2^k - 1) / 2) * [2(k-1)(2^k - 1) + 2^(k+1) - 1] + 2^k - 1; Lemma
+  2 (Eq. 7): the QR/Givens, Gray-swap construction uses at most M_k Pauli rotations, giving M_2=81 and
+  M_4=14535.
+
+  '
