@@ -1,0 +1,76 @@
+{
+ "input_hash": "3377341fd7bde444",
+ "inputs": {
+  "check_code": {
+   "checks/_shared/predicates.py": "b9773480fe3a5b7fac3da1e91915355ce2b70ce29a74955d51b88ef7c01e5b45",
+   "checks/bound/_common.py": "011db4357fe44291eeefeeb493eea5b53d0010ce5d53fbcf55063517770aae4c",
+   "checks/bound/improves.py": "01772ca2ab24bf71887f3b55acfe37516462e33b6d7dca4d72f2f3c7b5359a6f",
+   "checks/finite/exhaustive.py": "6c97f4fc67878d6a53983e96d14ced2db481f698113103991085e02ae5254165",
+   "tools/requirements.txt": "e64646ef2ec1c77b9fb68c62f11e7f4476fd72d8b3533e1d05c0afb9144dfad6"
+  },
+  "check_params": "38e30857bd88a9d9",
+  "code": {
+   "dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition.py": "da8eb779b5241012cbad9904323e03cb115b53ba0c0d3c4b82b98f4f2827d327",
+   "dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better1.py": "617248f4f4d59e5536ac5580f5add8529fef0e46974a1c7a8324879bd1fa0f78"
+  },
+  "definitions": {},
+  "parents": {},
+  "requirements": "a79e25868d2d4a93733dd6d224b84c7b8199b0584a086cee8522c5d2380bed46",
+  "statement": "7addc2051897868d"
+ },
+ "kind": "bound",
+ "name": "bound_improves",
+ "node": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better1",
+ "params": {
+  "bound": "bound",
+  "direction": "upper",
+  "domain": {
+   "k": {
+    "range": [
+     1,
+     8
+    ]
+   }
+  },
+  "functions": "dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better1.py",
+  "original": "dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition.py:bound"
+ },
+ "provenance": {
+  "commit": "42ac77ed09126ffd50ff1bfcca7573eaaa0ddfc5",
+  "dirty": false,
+  "finished": "2026-12-04T14:32:56+00:00",
+  "quick": false,
+  "seconds": 0.03,
+  "versions": {
+   "graphix": "0.4.1",
+   "numpy": "2.5.4",
+   "python": "3.13.18",
+   "qiskit": "2.5.0",
+   "scipy": "1.18.1",
+   "sympy": "1.14.0"
+  }
+ },
+ "result": {
+  "domain": "k in [1, 8]",
+  "evidence": {
+   "best": {
+    "new": 3,
+    "original": 4,
+    "point": {
+     "k": 1
+    },
+    "relative": 0.25
+   },
+   "better_points": 8,
+   "domain": "k in [1, 8]",
+   "gain": 0.063604,
+   "points": 8
+  },
+  "frontier": [],
+  "grants": "bounded",
+  "outcome": "pass",
+  "seed": null,
+  "summary": "better at 8 of 8 points, never worse; overall gain 6.4%; largest at {'k': 1}: 3 vs 4"
+ },
+ "test": "bound/improves"
+}
