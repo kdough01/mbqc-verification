@@ -1,16 +1,18 @@
 {
   "node": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values",
-  "outcome": "bound",
-  "reason": "Lemma 2 (Eq. 7): the QR/Givens, Gray-swap construction uses at most M_k Pauli rotations, giving M_2=81 and M_4=14535.",
+  "outcome": "improve",
+  "reason": "Controlled SU(2) (Rz,Ry) per Givens factor with phases moved to the diagonal, plus exact Hamming-distance sum over pivot pairs.",
   "bound": {
     "quantity": "number of Pauli rotations R_P(a) of weight at most k in the exact decomposition of a k-qubit unitary",
     "unit": "Pauli rotations",
     "direction": "upper",
-    "expression": "M_k = (2^k (2^k - 1) / 2) * [2(k-1)(2^k - 1) + 2^(k+1) - 1] + 2^k - 1",
+    "expression": "M'_k = 2(2^k-1)(k*4^(k-1) - 2^k(2^k-1)/2) + (2^k(2^k-1)/2)*2^k + 2^k - 1",
     "domain": {"k": {"range": [1, 6]}},
-    "source": "Lemma 2, Eq. (7) of the paper (pages 5-6)",
-    "construction": "QR elimination gives D(D-1)/2 two-level unitaries (D=2^k) plus a diagonal; each two-level unitary uses 2(h-1) generalized controlled-X swaps (h = Hamming distance of its two basis states, h <= k; 2^k-1 commuting Pauli rotations each) and one controlled U(2) (2^(k+1)-1 rotations: controlled phase plus three controlled Euler rotations); the diagonal needs 2^k-1 rotations. checks.py expands each into explicit Pauli words and counts them.",
+    "source": "Changed from Eq. (7) in two places. (1) Each QR two-level factor only needs to zero one entry, so a controlled Rz (aligns the relative phase of the pair) followed by a controlled Ry (zeroes the entry) suffices: 2*2^(k-1) = 2^k rotations instead of 2^(k+1)-1. The residual phase on the pivot is absorbed by the final diagonal unitary, which is unitary and diagonal and costs 2^k-1 Z-word rotations up to global phase. (2) With column elimination every pair a<b is used exactly once as (pivot, target), so the sum of Hamming distances is k*4^(k-1) and the total swap count is 2(2^k-1)(k*4^(k-1) - D(D-1)/2) instead of the worst case h=k for every factor. The result is exact for this construction and never above M_k.",
+    "construction": "Column-by-column QR elimination with pivot row j zeroing rows i>j. Each factor is the SU(2) element (controlled Rz then Ry) acting on span{a,b} after Gray-path swaps (2(h-1) generalized controlled-X, 2^k-1 commuting Pauli rotations each). The remainder is diagonal. checks.py expands each into explicit Pauli words and counts them.",
     "quantity_fn": "quantity",
     "bound_fn": "bound"
-  }
+  },
+  "statement": "Every k-qubit unitary is, up to global phase, an exact product of at most M'_k = 2(2^k-1)(k*4^(k-1) - D(D-1)/2) + D(D-1)/2 * 2^k + 2^k - 1 Pauli rotations of weight at most k (D=2^k); this is at most the paper's M_k for all k and strictly smaller for k>=2 (M'_1=3, M'_2=39).",
+  "title": "Sharper small-block Pauli rotation count"
 }

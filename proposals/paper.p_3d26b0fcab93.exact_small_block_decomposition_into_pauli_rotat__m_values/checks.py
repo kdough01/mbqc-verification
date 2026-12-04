@@ -29,7 +29,7 @@ def weight(w):
 
 
 def cx_words(k, target):
-    # controlled-X on `target`, controls on all other qubits:
+    # controlled-X on target with controls on all other qubits:
     # exp[-i(pi/2) Pi (I-X)], Pi = prod (I +/- Z)/2 expands into Z_S and X_t Z_S words
     key = (k, target)
     if key in CX_CACHE:
@@ -46,18 +46,16 @@ def cx_words(k, target):
     return res
 
 
-def cu2_words(k, target):
-    # controlled U(2): controlled phase + controlled Euler Rz, Ry, Rz
+def csu2_words(k, target):
+    # controlled SU(2): controlled Rz then controlled Ry on the pair's target qubit.
+    # Rz aligns the relative phase of (x,y); Ry then zeroes the second entry.
+    # The leftover phase on the pivot goes to the final diagonal unitary.
     key = (k, target)
     if key in CU2_CACHE:
         return CU2_CACHE[key]
     controls = [q for q in range(k) if q != target]
     words = []
-    for s in subsets(controls):
-        w = letters(k, s, target, "I")
-        if weight(w) > 0:
-            words.append(w)
-    for tl in ("Z", "Y", "Z"):
+    for tl in ("Z", "Y"):
         for s in subsets(controls):
             words.append(letters(k, s, target, tl))
     res = tuple(words)
@@ -66,15 +64,15 @@ def cu2_words(k, target):
 
 
 def two_level_rotations(k, a, b):
-    # Gray path: move b next to a by flipping differing bits one at a time,
-    # apply the controlled U(2) on the last differing bit, then undo the swaps.
+    # Gray path: flip differing bits one at a time to bring b next to a,
+    # apply the controlled SU(2) on the last differing bit, then undo the swaps.
     diff = [q for q in range(k) if ((a ^ b) >> q) & 1]
     swap_targets = diff[:-1]
     final_target = diff[-1]
     words = []
     for t in swap_targets:
         words.extend(cx_words(k, t))
-    words.extend(cu2_words(k, final_target))
+    words.extend(csu2_words(k, final_target))
     for t in reversed(swap_targets):
         words.extend(cx_words(k, t))
     return words
@@ -84,6 +82,7 @@ def quantity(k):
     d = 2 ** k
     total = 0
     maxw = 0
+    # column elimination: pivot a zeroes b for every pair a<b exactly once
     for a, b in itertools.combinations(range(d), 2):
         words = two_level_rotations(k, a, b)
         total += len(words)
@@ -91,7 +90,7 @@ def quantity(k):
             wt = weight(w)
             if wt > maxw:
                 maxw = wt
-    # diagonal remainder: exp of every nonidentity Z-word
+    # diagonal remainder (absorbs all leftover phases): exp of every nonidentity Z-word
     for s in subsets(list(range(k))):
         w = letters(k, s, -1, "I")
         if weight(w) > 0:
@@ -105,4 +104,5 @@ def quantity(k):
 
 def bound(k):
     d = 2 ** k
-    return (d * (d - 1) // 2) * (2 * (k - 1) * (d - 1) + 2 ** (k + 1) - 1) + d - 1
+    p = d * (d - 1) // 2
+    return 2 * (d - 1) * (k * 4 ** (k - 1) - p) + p * d + d - 1
