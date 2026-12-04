@@ -1,0 +1,34 @@
+id: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__contract_preserved
+kind: theorem
+title: Inserting r_new into Theorem 1 preserves its contract
+statement: 'Work under Condition C: a finite simple TFIM graph G with one-site Z fields h_i and a proper
+  matching partition E_1,...,E_Gamma, with H, H_0, H_1^gamma, S as in Eq. (16), together with Theorem
+  1''s component hypotheses (taken as hypotheses, unchanged). Hypothesis (Theorem 1''s contract, taken
+  as given): for the paper''s Theorem 1, for the stated implementation-error budgets, and for every positive
+  integer step count r with ||e^{-iTH} - S(T/r)^r|| <= epsilon_alg, the measurement-based implementation
+  of S(T/r)^r has the arbitrary-input, coherent-output contract of Theorem 1 with total error within the
+  algorithmic budget epsilon_alg plus those implementation-error budgets. Claim: the same contract holds
+  with the same implementation-error budgets when r is replaced by r_new = min{r_old, r_cubic} (defined
+  as in step_count_sufficient), because ||e^{-iTH} - S(T/r_new)^{r_new}|| <= epsilon_alg by step_count_sufficient.'
+description: Part of paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count (semantic), split
+  from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__contract_preserved
+  paper_id: p_3d26b0fcab93
+  module_id: m_92a302330d54
+  paper_title: A compositional measurement-based implementation of basic THRIFT with a sharper TFIM error
+    bound and conditional physical resources
+  pages:
+  - 7
+  - 8
+  part_of: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count
+  part_kind: semantic
+tags:
+- paper
+- open
+- part
+- part:semantic
+depends_on:
+- node: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__step_count_sufficient
+  kind: uses

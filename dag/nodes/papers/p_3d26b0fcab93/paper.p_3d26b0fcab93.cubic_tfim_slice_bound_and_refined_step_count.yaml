@@ -20,4 +20,30 @@ paper:
   - 8
 tags:
 - paper
-- open
+- family
+depends_on:
+- node: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__commutator_norm
+  kind: part_of
+- node: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__error_bound_min
+  kind: part_of
+- node: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__step_count_sufficient
+  kind: part_of
+- node: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__strict_improvement
+  kind: part_of
+- node: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__contract_preserved
+  kind: part_of
+notes: '[2026-12-04] split into 5 parts by the theorem splitter (Proposition 1 bundles five claims: an
+  exact commutator norm (with its two bounds), the min-of-two error bound of Eq. (16), the sufficiency
+  of r_new for the algorithmic budget, the condition for r_cubic to beat r_old, and the preservation of
+  Theorem 1''s contract. They need different tools, and the last depends on Theorem 1, whose text is not
+  supplied, so it is stated conditionally on Theorem 1''s contract as a hypothesis. Qualitative remarks
+  of the paper (ceilings and the one-step floor can remove the gain; large fields can make the cubic estimate
+  looser; this is a comparison of sufficient bound). Coverage: commutator_norm: The shared-site commutator
+  has norm exactly 2|sin(2 h_j (v - s))|, bounded by both 2 and 4|h_j|(v - s); error_bound_min: For every
+  T >= 0 and integer r >= 1, the unchanged Eq. (2) formula satisfies ||e^{-iTH} - S(T/r)^r|| <= min{alpha^2
+  O_G ; step_count_sufficient: r_new = min{r_old, r_cubic} meets the same algorithmic error budget; strict_improvement:
+  Strict reduction exactly when r_cubic < r_old; for uniform fields the unrounded cubic count is smaller
+  precisely when K ; contract_preserved: Inserting r_new into Theorem 1 preserves the arbitrary-input,
+  coherent-output contract with the same implementation-erro
+
+  '

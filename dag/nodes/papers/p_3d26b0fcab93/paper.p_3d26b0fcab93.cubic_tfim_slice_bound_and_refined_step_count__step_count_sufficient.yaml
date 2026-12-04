@@ -1,0 +1,29 @@
+id: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__step_count_sufficient
+kind: theorem
+title: r_new meets the algorithmic error budget
+statement: In the setting of Eq. (16) (G, coloring, h_i, alpha, H_0, H_1^gamma, H, O_G, W_G, S as above),
+  for epsilon_alg > 0 and T >= 0 define r_old = max{1, ceil(alpha^2 O_G T^2 / epsilon_alg)}, r_cubic =
+  max{1, ceil(sqrt(2 alpha^2 W_G T^3 / (3 epsilon_alg)))} and r_new = min{r_old, r_cubic}. Then ||e^{-iTH}
+  - S(T/r_new)^{r_new}|| <= epsilon_alg, so r_new meets the same algorithmic error budget as r_old.
+description: Part of paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count (error_bound),
+  split from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__step_count_sufficient
+  paper_id: p_3d26b0fcab93
+  module_id: m_92a302330d54
+  paper_title: A compositional measurement-based implementation of basic THRIFT with a sharper TFIM error
+    bound and conditional physical resources
+  pages:
+  - 7
+  - 8
+  part_of: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count
+  part_kind: error_bound
+tags:
+- paper
+- open
+- part
+- part:error_bound
+depends_on:
+- node: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__error_bound_min
+  kind: uses

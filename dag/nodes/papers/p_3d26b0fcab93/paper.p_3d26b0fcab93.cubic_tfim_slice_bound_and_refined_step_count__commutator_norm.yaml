@@ -1,0 +1,29 @@
+id: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__commutator_norm
+kind: theorem
+title: Norm of the shared-site commutator
+statement: 'Let G=(V,E) be a finite simple graph, h_i real fields and H_0 = sum_{i in V} h_i Z_i. For
+  a site i and a real u write X_i(u) = cos(2 h_i u) X_i - sin(2 h_i u) Y_i (the interaction-picture X_i
+  under H_0, using the field h_i of site i itself). Let {i,j} and {j,k} be two edges sharing site j, with
+  i, j, k pairwise distinct sites (so i and k differ from j), and let v >= s be real times. Then the commutator
+  X_i(s) [X_j(s), X_j(v)] X_k(v) has operator norm exactly 2|sin(2 h_j (v - s))|: the outer factors X_i(s)
+  and X_k(v) are unitary and act on sites other than j. Consequently this norm is at most 2 and at most
+  4|h_j|(v - s).'
+description: Part of paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count (lemma), split
+  from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__commutator_norm
+  paper_id: p_3d26b0fcab93
+  module_id: m_92a302330d54
+  paper_title: A compositional measurement-based implementation of basic THRIFT with a sharper TFIM error
+    bound and conditional physical resources
+  pages:
+  - 7
+  - 8
+  part_of: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count
+  part_kind: lemma
+tags:
+- paper
+- open
+- part
+- part:lemma

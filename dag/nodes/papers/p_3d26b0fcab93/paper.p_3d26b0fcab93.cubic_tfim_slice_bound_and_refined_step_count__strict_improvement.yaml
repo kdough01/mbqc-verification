@@ -1,0 +1,31 @@
+id: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__strict_improvement
+kind: theorem
+title: When r_cubic is strictly smaller than r_old
+statement: With r_old, r_cubic and r_new = min{r_old, r_cubic} as defined in step_count_sufficient, r_new
+  < r_old exactly when r_cubic < r_old (a comparison of sufficient bounds, not of minimal step counts).
+  Moreover, for uniform fields |h_i| = h > 0 (so W_G = h O_G), epsilon_alg > 0, T > 0, alpha != 0, O_G
+  > 0 and K = alpha^2 O_G T^2 / epsilon_alg > 0, the unrounded cubic count sqrt(2 alpha^2 W_G T^3 / (3
+  epsilon_alg)) = sqrt(2hT K / 3) is smaller than the unrounded old count K precisely when K > 2hT/3 (and
+  is not smaller when K <= 2hT/3, i.e. large fields can make the cubic estimate looser).
+description: Part of paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count (lemma), split
+  from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__strict_improvement
+  paper_id: p_3d26b0fcab93
+  module_id: m_92a302330d54
+  paper_title: A compositional measurement-based implementation of basic THRIFT with a sharper TFIM error
+    bound and conditional physical resources
+  pages:
+  - 7
+  - 8
+  part_of: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count
+  part_kind: lemma
+tags:
+- paper
+- open
+- part
+- part:lemma
+depends_on:
+- node: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__step_count_sufficient
+  kind: uses

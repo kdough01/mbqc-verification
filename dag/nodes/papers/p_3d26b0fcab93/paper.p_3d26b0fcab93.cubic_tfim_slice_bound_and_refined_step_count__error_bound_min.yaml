@@ -1,0 +1,35 @@
+id: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__error_bound_min
+kind: theorem
+title: 'Eq. (16): error is at most the smaller of the two envelopes'
+statement: 'Let G=(V,E) be a finite simple graph with a fixed proper edge coloring into matchings E_1,...,E_Gamma.
+  For any real h_i and alpha, set H_0 = sum_{i in V} h_i Z_i, H_1^gamma = sum_{{i,j} in E_gamma} X_i X_j,
+  H = H_0 + alpha sum_{gamma=1}^{Gamma} H_1^gamma, O_G = sum_i C(deg(i),2) and W_G = sum_i |h_i| C(deg(i),2).
+  Let S(delta) be the basic formula of Eq. (2), unchanged: S(delta) = e^{-i delta H_0} prod_{gamma=1}^{Gamma}
+  (e^{+i delta H_0} e^{-i delta (H_0 + alpha H_1^gamma)}) = E_1(delta) e^{+i delta H_0} E_2(delta) ...
+  e^{+i delta H_0} E_Gamma(delta) with E_gamma = e^{-i delta (H_0 + alpha H_1^gamma)}, the rightmost factor
+  acting first. Then for every T >= 0 and integer r >= 1, ||e^{-iTH} - S(T/r)^r|| <= min{ alpha^2 O_G
+  T^2 / r, 2 alpha^2 W_G T^3 / (3 r^2) }, with the operator norm. (Properness of the coloring and simplicity
+  of the graph ensure each incident edge pair is counted once, so the commutator sum is at most 2 O_G
+  and 4 W_G (v - s).)'
+description: Part of paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count (error_bound),
+  split from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__error_bound_min
+  paper_id: p_3d26b0fcab93
+  module_id: m_92a302330d54
+  paper_title: A compositional measurement-based implementation of basic THRIFT with a sharper TFIM error
+    bound and conditional physical resources
+  pages:
+  - 7
+  - 8
+  part_of: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count
+  part_kind: error_bound
+tags:
+- paper
+- open
+- part
+- part:error_bound
+depends_on:
+- node: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__commutator_norm
+  kind: uses
