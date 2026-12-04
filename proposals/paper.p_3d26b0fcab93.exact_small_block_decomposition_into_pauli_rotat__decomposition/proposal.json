@@ -1,0 +1,17 @@
+{
+  "node": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition",
+  "outcome": "improve",
+  "reason": "Each Givens factor needs only a controlled SU(2) (Rz, Ry), not controlled phase plus three Euler rotations; phases go to the diagonal remainder.",
+  "bound": {
+    "quantity": "number of Pauli rotations R_P(a) (weight at most k) in the QR / Gray-path decomposition of a k-qubit unitary",
+    "unit": "Pauli rotations",
+    "direction": "upper",
+    "expression": "M'_k = (2^k (2^k - 1) / 2) * (2 (k-1) (2^k - 1) + 2^k) + 2^k - 1",
+    "domain": {"k": {"range": [1, 8]}},
+    "source": "Sharper analysis of Lemma 2 / Eq. (7). Changed: the two-level factor that zeroes one QR entry is taken as a controlled SU(2) = controlled Rz(alpha) then controlled Ry(theta) (2*2^(k-1) = 2^k words), instead of controlled phase (2^(k-1)-1) + three controlled Euler rotations (3*2^(k-1)). Rz(alpha) aligns the relative phase of the pair (a,b), Ry(theta) zeroes b, leaving (r e^{i gamma}, 0); the leftover phases lie in the final diagonal unitary, which is still diagonal and costs at most 2^k-1 Z-word rotations up to global phase. Gray-path swaps are exact permutations (exp[-i(pi/2)Pi(I-X)] equals controlled X exactly), so conjugation is unchanged. Per factor saving: 2^k - 1.",
+    "construction": "QR elimination by D(D-1)/2 two-level SU(2) Givens factors, each conjugated by 2(k-1) generalized controlled-X swaps along a Gray path (2^k-1 words each) around a controlled Rz and controlled Ry (2^(k-1) words each); the remaining diagonal unitary uses 2^k-1 Z-words.",
+    "quantity_fn": "quantity",
+    "bound_fn": "bound"
+  },
+  "statement": "Every k-qubit unitary admits an exact decomposition, up to global phase, into at most (2^k(2^k-1)/2)(2(k-1)(2^k-1)+2^k)+2^k-1 Pauli rotations of weight at most k, which is strictly fewer than M_k for every k>=1 (k=1: 3 vs 4; k=2: 57 vs 81)."
+}
