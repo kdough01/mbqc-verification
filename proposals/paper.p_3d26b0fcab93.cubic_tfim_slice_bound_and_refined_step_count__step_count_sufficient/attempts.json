@@ -1,0 +1,99 @@
+[
+ {
+  "n": 1,
+  "fingerprint": "ead6c122cbae6a6a",
+  "files": [
+   "bound.json",
+   "checks.py"
+  ],
+  "rationale": "Recorded the bound of Proposition 1 (r_new meets epsilon_alg). quantity() builds the exact unitary and the THRIFT slice product S(T/r_new)^r_new on 3-qubit TFIM graphs (path, triangle) in pure Python and returns the operator norm of their difference. r_new is computed from O_G and W_G taken from the graph degrees. bound() returns epsilon_alg plus a 1e-9 float allowance. Domain has 216 points. Nothing was run.",
+  "passed": true,
+  "accepted": true,
+  "summary": "bound_recorded: Proposition 1: with r_new = min{r_old, r_cubic} the THRIFT product-formula error is at most epsilon_alg; checked by building both unitaries on small TFIM graphs. | bound_holds pass",
+  "checks": [
+   {
+    "name": "bound_holds",
+    "test": "bound/holds",
+    "kind": "bound",
+    "outcome": "pass",
+    "grants": "bounded",
+    "summary": "quantity \u2264 bound at all 216 points of g in [0, 1], f in [0, 3], a in [1, 3], t in [1, 3], e in [1, 3]; tightest at {'g': 1, 'f': 0, 'a': 2, 't': 3, 'e': 1}: 0.0490142 vs 0.05",
+    "origin": "verifier"
+   }
+  ],
+  "report": {
+   "verdict": "proved",
+   "reason": "bounded by bound_holds",
+   "tool": "bound/holds",
+   "delta": null,
+   "witness": null,
+   "violation_margin": null,
+   "minimized_counterexample": null,
+   "faithfulness": "unreviewed"
+  },
+  "feedback": {
+   "node": "paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__step_count_sufficient",
+   "dry_run": true,
+   "kind": "bound",
+   "outcome": "bound_recorded",
+   "reason": "Proposition 1: with r_new = min{r_old, r_cubic} the THRIFT product-formula error is at most epsilon_alg; checked by building both unitaries on small TFIM graphs.",
+   "accepted": true,
+   "target": "paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__step_count_sufficient",
+   "checks": [
+    {
+     "name": "bound_holds",
+     "test": "bound/holds",
+     "kind": "bound",
+     "outcome": "pass",
+     "grants": "bounded",
+     "summary": "quantity \u2264 bound at all 216 points of g in [0, 1], f in [0, 3], a in [1, 3], t in [1, 3], e in [1, 3]; tightest at {'g': 1, 'f': 0, 'a': 2, 't': 3, 'e': 1}: 0.0490142 vs 0.05",
+     "origin": "verifier"
+    }
+   ],
+   "bound": {
+    "quantity": "operator norm of e^{-iTH} - S(T/r_new)^{r_new} for the TFIM Hamiltonian H = sum h_i Z_i + alpha sum_gamma sum_{edges in E_gamma} X_i X_j on a 3-vertex graph",
+    "unit": "operator-norm error",
+    "direction": "upper",
+    "expression": "epsilon_alg (checked as epsilon_alg + 1e-9, a floating-point allowance for the numerical matrix exponentials and norm)",
+    "domain": {
+     "g": {
+      "range": [
+       0,
+       1
+      ]
+     },
+     "f": {
+      "range": [
+       0,
+       3
+      ]
+     },
+     "a": {
+      "range": [
+       1,
+       3
+      ]
+     },
+     "t": {
+      "range": [
+       1,
+       3
+      ]
+     },
+     "e": {
+      "range": [
+       1,
+       3
+      ]
+     }
+    },
+    "source": "Proposition 1 (TFIM sufficient step count), Eqs. (16)-(18), pages 7-8. Domain encoding: g=0 path on 3 vertices (2 colours), g=1 triangle (3 colours); f selects one of four field vectors h (all ones, all zeros, (2,-1,0.5), (0.3,-0.7,1.3)); alpha=a/2; T=t; epsilon_alg=e/20.",
+    "construction": "Build H0=sum h_i Z_i and each H1^gamma as dense 8x8 matrices, E_gamma=exp(-i delta (H0+alpha H1^gamma)) by scaled Taylor series, S(delta)=E_1 e^{+i delta H0} E_2 ... E_Gamma as in Eq. (2) with delta=T/r_new, r_new=min{r_old,r_cubic} from Eqs. (17)-(18) with O_G, W_G computed from vertex degrees; raise S to the r_new by repeated squaring, compare with exp(-iTH), take the operator norm of the difference by power iteration on D^dagger D.",
+    "quantity_fn": "quantity",
+    "bound_fn": "bound"
+   },
+   "relative_gap": 0.0009858377526740722
+  },
+  "time": "2026-12-04T21:51:16Z"
+ }
+]
