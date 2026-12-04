@@ -1,5 +1,5 @@
 {
- "input_hash": "c9b5a938f9b3e540",
+ "input_hash": "406b3ec73b7c454c",
  "inputs": {
   "check_code": {
    "checks/_shared/predicates.py": "b9773480fe3a5b7fac3da1e91915355ce2b70ce29a74955d51b88ef7c01e5b45",
@@ -14,7 +14,7 @@
   },
   "definitions": {},
   "parents": {
-   "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition": "fdb765cdd0e6d3f5:4f53cda1"
+   "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition": "fdb765cdd0e6d3f5:cc825a23"
   },
   "requirements": "a79e25868d2d4a93733dd6d224b84c7b8199b0584a086cee8522c5d2380bed46",
   "statement": "0c31d595aaaf150a"
@@ -37,11 +37,11 @@
   "quantity": "quantity"
  },
  "provenance": {
-  "commit": "1b9bcc13548c7316d6def31c1297d837292e5eee",
-  "dirty": true,
-  "finished": "2026-12-04T02:44:58+00:00",
+  "commit": "77ff22a3ee792c173a5d614bb4fe583d5002fccc",
+  "dirty": false,
+  "finished": "2026-12-04T10:21:10+00:00",
   "quick": false,
-  "seconds": 0.41,
+  "seconds": 0.49,
   "versions": {
    "graphix": "0.4.1",
    "numpy": "2.5.4",
