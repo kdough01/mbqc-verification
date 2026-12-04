@@ -1,0 +1,36 @@
+[
+ {
+  "n": 1,
+  "fingerprint": "d837769c4a9af725",
+  "files": [
+   "formalization.json",
+   "theorem.lean"
+  ],
+  "rationale": "Outcome \"unproved\". The paper text was unavailable (404), so the QSP circuit, patterns (4), controlled OH/OF and the successful-branch operator are undefined. The vetted vocabulary also lacks a proved J-pattern lemma and a semantic composition lemma. I returned an empty-namespace theorem.lean and formalization.json with the intended statement in notes.",
+  "passed": false,
+  "accepted": true,
+  "summary": "unproved: Paper text unavailable (404), so the QSP circuit, patterns (4), controlled OH/OF and the successful-branch operator are undefined; the vetted vocabulary also has no proved J-pattern lemma or semantic composition lemma.",
+  "checks": [],
+  "report": {
+   "verdict": "inconclusive",
+   "reason": "unproved: Paper text unavailable (404), so the QSP circuit, patterns (4), controlled OH/OF and the successful-branch operator are undefined; the vetted vocabulary also has no proved J-pattern lemma or semantic composition lemma.",
+   "tool": null,
+   "delta": null,
+   "witness": null,
+   "violation_margin": null,
+   "minimized_counterexample": null,
+   "faithfulness": "unreviewed"
+  },
+  "feedback": {
+   "node": "paper.p_0f8ecbf58905.proposition_1_the_measurement_pattern_transfer",
+   "dry_run": true,
+   "outcome": "unproved",
+   "reason": "Paper text unavailable (404), so the QSP circuit, patterns (4), controlled OH/OF and the successful-branch operator are undefined; the vetted vocabulary also has no proved J-pattern lemma or semantic composition lemma.",
+   "accepted": true
+  },
+  "time": "2026-12-04T21:53:36Z",
+  "diagnosis_after": "proof",
+  "explanation_after": "Attempt 1 ran no checks (feedback.checks is empty) and reported \"inconclusive\" with outcome \"unproved\". No check result supports claim_wrong, test_misspecified or coverage_thin, so \"proof\" is the closest diagnosis, and the real blocker is missing input. The paper text is unavailable (404). The QSP circuit, patterns (4), controlled OH/OF and the successful-branch operator are undefined. The vocabulary also has no proved J-pattern lemma (JPatternImplements is only a proposition) and no lemma that Implements is preserved under Pattern.seq. A faithful statement cannot be written without guessing definitions.",
+  "stopped": "No revision is justified. Any theorem written now would rest on invented definitions and could be vacuous or unfaithful. The attempt 1 record (unproved, with the reason stated) is already accurate, so I'm stopping with no files and not producing a statement just to get an accepted outcome."
+ }
+]
