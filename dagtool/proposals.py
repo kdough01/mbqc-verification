@@ -39,6 +39,11 @@ domain, a bound that holds (bound/holds) and is never worse and somewhere better
 (bound/improves, which records the gain). bound/holds checks what the supplied construction achieves; that the
 construction is the one the theorem describes is for review, as with any statement.
 
+A reference proposal (outcome `reference`) records a published result the literature agent found for a theorem:
+proposal.json gives `reference` {arxiv_id, title, year, relation, quote, statement}. The gate checks the quote against
+the paper's arXiv abstract and adds (or extends) the assumption node ref.arxiv_<id>, linked to the theorem by a
+variant_of edge, which carries no trust: a baseline to compare with, not a verified result.
+
 What a proposal can and cannot do:
   * It may write one Lean file at the node's own path and propose dependency edges to existing nodes.
   * It proposes a test suite, but the verifier decides it: the fixed Lean checks (lean, vocabulary, nonvacuity) are
@@ -732,6 +737,115 @@ def describe_split(dag: Dag, node: Node) -> dict:
     }
 
 
+# ---------------------------------------------------------------- references (published results)
+
+REFERENCE_RELATIONS = ("same_result", "better_bound", "weaker_bound", "building_block", "contradicts")
+ARXIV_ID_RE = r"\d{4}\.\d{4,5}|[a-z\-]+(\.[A-Z]{2})?/\d{7}"
+
+
+def fetch_abstract(arxiv_id: str) -> str:
+    """The paper's abstract from arXiv's export API (the proposals gate runs with network)."""
+    import urllib.parse
+    import urllib.request
+    import xml.etree.ElementTree as ET
+    url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode({"id_list": arxiv_id})
+    req = urllib.request.Request(url, headers={"User-Agent": "dagtool (mbqc-verification)"})
+    with urllib.request.urlopen(req, timeout=30) as r:   # noqa: S310 (fixed https endpoint)
+        root = ET.fromstring(r.read())
+    e = root.find("{http://www.w3.org/2005/Atom}entry")
+    return " ".join((e.findtext("{http://www.w3.org/2005/Atom}summary") or "").split()) if e is not None else ""
+
+
+def norm_text(text: str) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFKC", text or "").replace("-\n", "").replace("{", "").replace("}", "")
+    return " ".join(re.sub(r"\$+", "", t).lower().split())
+
+
+def reference_id(arxiv_id: str) -> str:
+    return "ref.arxiv_" + re.sub(r"[^a-z0-9]+", "_", arxiv_id.lower()).strip("_")
+
+
+def apply_reference(root: Path, dag: Dag, node: Node, prop: dict, dry_run: bool = False, echo=print,
+                    abstract=None) -> dict:
+    """A published result the literature agent found for a theorem enters the DAG as a reference node: an assumption
+    citing the paper, with a sentence quoted from its abstract (checked against arXiv here), linked to the theorem by a
+    variant_of edge, which carries no trust. Several theorems citing the same paper share one reference node."""
+    abstract = abstract or fetch_abstract
+    row = {"node": node.id, "dry_run": dry_run, "kind": "reference"}
+    ref = prop.get("reference")
+    errs = []
+    if prop.get("node") not in (None, node.id):
+        errs.append(f"proposal.json names node {prop.get('node')!r}, not {node.id}")
+    if not isinstance(ref, dict):
+        return {**row, "outcome": "rejected", "reason": "reference must be an object: {arxiv_id, title, year, relation, quote, statement}"}
+    aid = re.sub(r"v\d+$", "", str(ref.get("arxiv_id") or "").strip())
+    if not re.fullmatch(ARXIV_ID_RE, aid):
+        errs.append("reference.arxiv_id must be an arXiv id")
+    if ref.get("relation") not in REFERENCE_RELATIONS:
+        errs.append("reference.relation must be one of " + ", ".join(REFERENCE_RELATIONS))
+    if not 20 <= len(str(ref.get("statement") or "").strip()) <= 2000:
+        errs.append("reference.statement: the published result in words (20 to 2000 characters)")
+    if not 20 <= len(str(ref.get("quote") or "").strip()) <= 600:
+        errs.append("reference.quote: a sentence from its abstract (20 to 600 characters)")
+    if not 3 <= len(str(ref.get("title") or "").strip()) <= 400:
+        errs.append("reference.title is required")
+    if not errs:
+        try:
+            text = abstract(aid)
+        except Exception as e:  # noqa: BLE001 - network
+            return {**row, "outcome": "rejected", "reason": f"could not reach arXiv to check the quote: {e}"}
+        if not text:
+            errs.append(f"arXiv has no abstract for {aid}")
+        elif norm_text(ref["quote"]) not in norm_text(text):
+            errs.append("the quote is not in the paper's arXiv abstract")
+    if errs:
+        return {**row, "outcome": "rejected", "reason": "; ".join(errs)}
+    rid = reference_id(aid)
+    path = root / "dag" / "nodes" / "references" / f"{rid}.yaml"
+    before = path.read_text(encoding="utf-8") if path.exists() else None
+    if rid in dag.nodes:
+        raw = _load_raw(dag.nodes[rid])
+        path = dag.nodes[rid].path
+        before = path.read_text(encoding="utf-8")
+        if any(d.get("node") == node.id for d in raw.get("depends_on") or []):
+            return {**row, "outcome": "rejected", "reason": f"{rid} already cites this theorem"}
+        raw["depends_on"] = list(raw.get("depends_on") or []) + [{"node": node.id, "kind": "variant_of"}]
+        if ref["relation"] not in raw.get("tags", []):
+            raw["tags"] = list(raw.get("tags", [])) + [ref["relation"]]
+    else:
+        year = int(ref.get("year") or 0)
+        raw = {"id": rid, "kind": "assumption",
+               "title": f"Published: {str(ref['title']).strip()[:160]}" + (f" ({year})" if year else ""),
+               "statement": f"{str(ref['statement']).strip()}\n\nFrom the abstract: “{str(ref['quote']).strip()}”",
+               "description": "A published result the literature agent found and quoted; the quote was checked against "
+                              "arXiv. A reference, not a verified result: it is linked to the theorems it bears on by "
+                              "variant_of edges, which carry no trust.",
+               "source": {"citation": f"{str(ref['title']).strip()}" + (f" ({year})" if year else "") + f", arXiv:{aid}",
+                          "url": f"https://arxiv.org/abs/{aid}", "exact_form": str(ref["quote"]).strip()},
+               "depends_on": [{"node": node.id, "kind": "variant_of"}],
+               "tags": ["reference", "literature", ref["relation"]]}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(yaml.safe_dump(raw, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
+    try:
+        load_dag(root)
+    except Exception as e:  # noqa: BLE001
+        if before is None:
+            path.unlink(missing_ok=True)
+        else:
+            path.write_text(before, encoding="utf-8")
+        return {**row, "outcome": "rejected", "reason": f"the reference makes the DAG invalid: {e}"}
+    if dry_run:
+        if before is None:
+            path.unlink(missing_ok=True)
+        else:
+            path.write_text(before, encoding="utf-8")
+    else:
+        echo(f"{node.id}: reference {rid} ({ref['relation']})")
+    return {**row, "outcome": "reference_added", "accepted": True, "target": rid, "reason": str(prop.get("reason") or "")[:600],
+            "checks": []}
+
+
 # ---------------------------------------------------------------- bound records
 
 BOUND_OUTCOMES = ("bound", "improve")
@@ -1013,6 +1127,8 @@ def apply_one(root: Path, node_id: str, src: Path, run_checks: bool = True, dry_
         return apply_proof(root, dag, node, src, peek, run_checks=run_checks, dry_run=dry_run, echo=echo)
     if node is not None and isinstance(peek, dict) and peek.get("outcome") in SPLIT_OUTCOMES:
         return apply_split(root, dag, node, src, peek, dry_run=dry_run, echo=echo)
+    if node is not None and isinstance(peek, dict) and peek.get("outcome") == "reference":
+        return apply_reference(root, dag, node, peek, dry_run=dry_run, echo=echo)
     if node is not None and isinstance(peek, dict) and peek.get("outcome") in BOUND_OUTCOMES:
         return apply_bound(root, dag, node, src, peek, run_checks=run_checks, dry_run=dry_run, echo=echo)
     if node is None or node_id not in {n.id for n in open_theorems(dag)}:

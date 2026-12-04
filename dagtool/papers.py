@@ -2,6 +2,7 @@
 papers.py — the link to the Thrust 2 review site (Modulus, genesis-thrust2-review.northcentralus.cloudapp.azure.com).
 
     dagtool pull-papers --server URL   add every open paper theorem as dag/nodes/papers/<paper>/<id>.yaml
+    dagtool withdraw-papers --server URL   remove the theorems of papers a person rejected on the site
     dagtool export [--out FILE]        the computed DAG as JSON: what the site's Theorem DAG tab shows
 
 When a paper is uploaded to the site it is split into modules; every theorem module becomes a theorem
@@ -17,6 +18,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import urllib.request
 from pathlib import Path
@@ -103,6 +105,75 @@ def pull(dag: Dag, server: str, theorems: list[dict] | None = None, dry_run: boo
         written.append(path)
         known.add(tid)
     return written
+
+
+def fetch_rejected(server: str) -> list[dict]:
+    """Papers a person rejected on the site (its paper gate): [{paper_id, title, note, decided_at}]."""
+    return json.loads(_request(server.rstrip("/") + "/api/gate/rejected"))
+
+
+def paper_of(node) -> str | None:
+    p = node.raw.get("paper")
+    return p.get("paper_id") if isinstance(p, dict) else None
+
+
+def withdraw(dag: Dag, rejected: list[dict], dry_run: bool = False) -> dict:
+    """Remove every node that came from a rejected paper (its theorems, their parts and variants), with what the
+    verifier holds for them: predicate files, evidence, proposal records and Lean files. A paper whose nodes other
+    nodes rely on is left alone and reported, since removing it would break those nodes."""
+    root = dag.root
+    out = {"removed": [], "kept": []}
+    for r in rejected:
+        pid = str(r.get("paper_id") or "")
+        ids = {n.id for n in dag.nodes.values() if paper_of(n) == pid}
+        if not ids:
+            continue
+        # References the literature agent attached to these theorems: drop the edges, and a reference left with none
+        refs = {e.dst for e in dag.edges if e.src in ids and e.kind == "variant_of" and e.dst in dag.nodes
+                and "reference" in dag.nodes[e.dst].tags and e.dst not in ids}
+        for r_id in sorted(refs):
+            r = dag.nodes[r_id]
+            keep = [d for d in r.raw.get("depends_on") or [] if d.get("node") not in ids]
+            if not dry_run:
+                if keep:
+                    raw = yaml.safe_load(r.path.read_text(encoding="utf-8"))
+                    raw["depends_on"] = keep
+                    r.path.write_text(yaml.safe_dump(raw, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
+                else:
+                    r.path.unlink(missing_ok=True)
+            if not keep:
+                out["removed"].append({"paper_id": pid, "node": r_id})
+        users = sorted({e.dst for e in dag.edges if e.src in ids and e.dst not in ids and e.dst not in refs})
+        if users:
+            out["kept"].append({"paper_id": pid, "nodes": sorted(ids), "reason": "other nodes rely on them: " + ", ".join(users)})
+            continue
+        for i in sorted(ids):
+            n = dag.nodes[i]
+            files = [n.path, root / "dag" / "predicates" / f"{i}.py"]
+            dirs = [root / "dag" / "evidence" / i, root / "dag" / "proposals" / i]
+            mod = None
+            if n.lean_decl and n.lean_decl.startswith("MBQC.Papers."):
+                mod = n.lean_decl.rsplit(".", 1)[0]
+                lean = root / "lean" / Path(*mod.split(".")).with_suffix(".lean")
+                files.append(lean)
+                dirs.append(lean.with_suffix(""))           # its extra proofs (Proof_<k>.lean)
+            if not dry_run:
+                for f in files:
+                    f.unlink(missing_ok=True)
+                for d in dirs:
+                    shutil.rmtree(d, ignore_errors=True)
+                if mod is not None:                          # the module and its extra proofs leave MBQC.lean
+                    top = root / "lean" / "MBQC.lean"
+                    lines = top.read_text(encoding="utf-8").splitlines()
+                    keep = [l for l in lines if l.strip() != f"import {mod}" and not l.strip().startswith(f"import {mod}.")]
+                    if keep != lines:
+                        top.write_text("\n".join(keep) + "\n", encoding="utf-8")
+            out["removed"].append({"paper_id": pid, "node": i})
+        if not dry_run:
+            folder = root / "dag" / "nodes" / "papers" / _slug(pid)
+            if folder.is_dir() and not any(folder.iterdir()):
+                folder.rmdir()
+    return out
 
 
 def _git(root: Path, *args: str) -> str:
