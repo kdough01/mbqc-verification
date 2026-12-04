@@ -21,9 +21,66 @@ paper:
   part_kind: error_bound
 tags:
 - paper
-- open
 - part
 - part:error_bound
+- bound-record
 depends_on:
 - node: paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__error_bound_min
   kind: uses
+bound:
+  quantity: operator norm of e^{-iTH} - S(T/r_new)^{r_new} for the TFIM Hamiltonian H = sum h_i Z_i +
+    alpha sum_gamma sum_{edges in E_gamma} X_i X_j on a 3-vertex graph
+  unit: operator-norm error
+  direction: upper
+  expression: epsilon_alg (checked as epsilon_alg + 1e-9, a floating-point allowance for the numerical
+    matrix exponentials and norm)
+  domain: &id001
+    g:
+      range:
+      - 0
+      - 1
+    f:
+      range:
+      - 0
+      - 3
+    a:
+      range:
+      - 1
+      - 3
+    t:
+      range:
+      - 1
+      - 3
+    e:
+      range:
+      - 1
+      - 3
+  source: 'Proposition 1 (TFIM sufficient step count), Eqs. (16)-(18), pages 7-8. Domain encoding: g=0
+    path on 3 vertices (2 colours), g=1 triangle (3 colours); f selects one of four field vectors h (all
+    ones, all zeros, (2,-1,0.5), (0.3,-0.7,1.3)); alpha=a/2; T=t; epsilon_alg=e/20.'
+  construction: Build H0=sum h_i Z_i and each H1^gamma as dense 8x8 matrices, E_gamma=exp(-i delta (H0+alpha
+    H1^gamma)) by scaled Taylor series, S(delta)=E_1 e^{+i delta H0} E_2 ... E_Gamma as in Eq. (2) with
+    delta=T/r_new, r_new=min{r_old,r_cubic} from Eqs. (17)-(18) with O_G, W_G computed from vertex degrees;
+    raise S to the r_new by repeated squaring, compare with exp(-iTH), take the operator norm of the difference
+    by power iteration on D^dagger D.
+  quantity_fn: quantity
+  bound_fn: bound
+checks:
+- test: bound/holds
+  name: bound_holds
+  params:
+    functions: dag/predicates/paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__step_count_sufficient.py
+    quantity: quantity
+    bound: bound
+    direction: upper
+    domain: *id001
+  origin: verifier
+code:
+- dag/predicates/paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__step_count_sufficient.py
+notes: '[2026-12-04] bound record: operator norm of e^{-iTH} - S(T/r_new)^{r_new} for the TFIM Hamiltonian
+  H = sum h_i Z_i + alpha sum_gamma sum_{edges in E_gamma} X_i X_j on a 3-vertex graph <= epsilon_alg
+  (checked as epsilon_alg + 1e-9, a floating-point allowance for the numerical matrix exponentials and
+  norm); Proposition 1: with r_new = min{r_old, r_cubic} the THRIFT product-formula error is at most epsilon_alg;
+  checked by building both unitaries on small TFIM graphs.
+
+  '
