@@ -26,3 +26,19 @@ paper:
 tags:
 - paper
 - open
+- unproved
+notes: '[2026-12-04] proposal recorded as unproved: Paper text unavailable (404), so the QSP circuit,
+  patterns (4), controlled OH/OF and the successful-branch operator are undefined; the vetted vocabulary
+  also has no proved J-pattern lemma or semantic composition lemma. Notes: Intended statement: let C =
+  g_1...g_k be the complete QSP circuit over elementary gates (J(alpha) and CZ, with controlled OH, OF
+  and inverses realized as finite coherent circuits including scratch initialization and cleanup). Let
+  P be the pattern obtained by replacing each gate by its corrected pattern (4) (J-pattern N_j E_ij M_i^{-alpha}
+  X_j^{s_i}, and E for CZ) and composing with Pattern.seq. Then for every outcome record o of the measured
+  qubits, branch theta P o = c_o * U_C with |c_o| = 2^(-m/2), i.e. Implements theta P U_C, so P implements
+  the same successful-branch operator as C (successful branch = ancilla/scratch postselection of C). Physical
+  failure is a separate probability, not part of this statement. Needed pieces not in vocabulary: a proved
+  JPatternImplements, and a lemma that Implements is preserved under Pattern.seq with matching outputs/inputs
+  and fresh qubit names. I assumed nothing further because the paper''s definitions could not be read;
+  nothing was proved.
+
+  '
