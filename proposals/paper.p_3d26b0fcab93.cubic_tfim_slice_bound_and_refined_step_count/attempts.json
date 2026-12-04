@@ -1,0 +1,30 @@
+[
+ {
+  "n": 1,
+  "fingerprint": "46af20b9cf89c995",
+  "files": [
+   "split.json"
+  ],
+  "rationale": "Revised split.json: five parts. Blocking finding fixed: contract_preserved now states Theorem 1's contract as an explicit hypothesis (the reviewer's first option). It says that if Theorem 1's arbitrary-input, coherent-output contract holds for every step count r whose algorithmic error is at most epsilon_alg, with the implementation-error budgets fixed, then it holds for r_new. That follows from step_count_sufficient, and under Condition C it covers every step count r with ||e^{-iTH} - S(T/r)^r|| <= epsilon_alg. Minor findings: commutator_norm now says i, k differ from j, that H_0 = sum h_i Z_i, and that X_i(u) uses the field of its own site. strict_improvement now states K > 0 and its nondegeneracy conditions, and the qualitative 'ceilings can remove the gain' sentence moved to the reason field. The 'looser for large fields' claim is covered by the K <= 2hT/3 case of strict_improvement, and the coverage says so. error_bound_min now records that properness and simplicity make each incident pair count once.",
+  "passed": true,
+  "accepted": true,
+  "summary": "split: Proposition 1 bundles five claims: an exact commutator norm (with its two bounds), the min-of-two error bound of Eq. (16), the sufficiency of r_new for the algorithmic budget, the condition for r_cubic to beat r_old, and the preservation of Theorem 1's contract. They need different tools, and the last depends on Theorem 1, whose text is not supplied, so it is stated conditionally on Theorem 1's contract as a hypothesis. Qualitative remarks of the paper (ceilings and the one-step floor can remove the gain; large fields can make the cubic estimate looser; this is a comparison of sufficient bound",
+  "checks": [],
+  "report": null,
+  "feedback": {
+   "node": "paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count",
+   "dry_run": true,
+   "outcome": "split",
+   "reason": "Proposition 1 bundles five claims: an exact commutator norm (with its two bounds), the min-of-two error bound of Eq. (16), the sufficiency of r_new for the algorithmic budget, the condition for r_cubic to beat r_old, and the preservation of Theorem 1's contract. They need different tools, and the last depends on Theorem 1, whose text is not supplied, so it is stated conditionally on Theorem 1's contract as a hypothesis. Qualitative remarks of the paper (ceilings and the one-step floor can remove the gain; large fields can make the cubic estimate looser; this is a comparison of sufficient bound",
+   "accepted": true,
+   "parts": [
+    "paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__commutator_norm",
+    "paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__error_bound_min",
+    "paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__step_count_sufficient",
+    "paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__strict_improvement",
+    "paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count__contract_preserved"
+   ]
+  },
+  "time": "2026-12-04T14:40:34Z"
+ }
+]

@@ -1,0 +1,49 @@
+{
+  "node": "paper.p_3d26b0fcab93.cubic_tfim_slice_bound_and_refined_step_count",
+  "outcome": "split",
+  "reason": "Proposition 1 bundles five claims: an exact commutator norm (with its two bounds), the min-of-two error bound of Eq. (16), the sufficiency of r_new for the algorithmic budget, the condition for r_cubic to beat r_old, and the preservation of Theorem 1's contract. They need different tools, and the last depends on Theorem 1, whose text is not supplied, so it is stated conditionally on Theorem 1's contract as a hypothesis. Qualitative remarks of the paper (ceilings and the one-step floor can remove the gain; large fields can make the cubic estimate looser; this is a comparison of sufficient bounds, not of minimal step counts) are notes, not separate claims; the looser-for-large-fields remark is the K <= 2hT/3 side of strict_improvement.",
+  "parts": [
+    {
+      "suffix": "commutator_norm",
+      "title": "Norm of the shared-site commutator",
+      "statement": "Let G=(V,E) be a finite simple graph, h_i real fields and H_0 = sum_{i in V} h_i Z_i. For a site i and a real u write X_i(u) = cos(2 h_i u) X_i - sin(2 h_i u) Y_i (the interaction-picture X_i under H_0, using the field h_i of site i itself). Let {i,j} and {j,k} be two edges sharing site j, with i, j, k pairwise distinct sites (so i and k differ from j), and let v >= s be real times. Then the commutator X_i(s) [X_j(s), X_j(v)] X_k(v) has operator norm exactly 2|sin(2 h_j (v - s))|: the outer factors X_i(s) and X_k(v) are unitary and act on sites other than j. Consequently this norm is at most 2 and at most 4|h_j|(v - s).",
+      "kind": "lemma",
+      "depends_on": []
+    },
+    {
+      "suffix": "error_bound_min",
+      "title": "Eq. (16): error is at most the smaller of the two envelopes",
+      "statement": "Let G=(V,E) be a finite simple graph with a fixed proper edge coloring into matchings E_1,...,E_Gamma. For any real h_i and alpha, set H_0 = sum_{i in V} h_i Z_i, H_1^gamma = sum_{{i,j} in E_gamma} X_i X_j, H = H_0 + alpha sum_{gamma=1}^{Gamma} H_1^gamma, O_G = sum_i C(deg(i),2) and W_G = sum_i |h_i| C(deg(i),2). Let S(delta) be the basic formula of Eq. (2), unchanged: S(delta) = e^{-i delta H_0} prod_{gamma=1}^{Gamma} (e^{+i delta H_0} e^{-i delta (H_0 + alpha H_1^gamma)}) = E_1(delta) e^{+i delta H_0} E_2(delta) ... e^{+i delta H_0} E_Gamma(delta) with E_gamma = e^{-i delta (H_0 + alpha H_1^gamma)}, the rightmost factor acting first. Then for every T >= 0 and integer r >= 1, ||e^{-iTH} - S(T/r)^r|| <= min{ alpha^2 O_G T^2 / r, 2 alpha^2 W_G T^3 / (3 r^2) }, with the operator norm. (Properness of the coloring and simplicity of the graph ensure each incident edge pair is counted once, so the commutator sum is at most 2 O_G and 4 W_G (v - s).)",
+      "kind": "error_bound",
+      "depends_on": ["commutator_norm"]
+    },
+    {
+      "suffix": "step_count_sufficient",
+      "title": "r_new meets the algorithmic error budget",
+      "statement": "In the setting of Eq. (16) (G, coloring, h_i, alpha, H_0, H_1^gamma, H, O_G, W_G, S as above), for epsilon_alg > 0 and T >= 0 define r_old = max{1, ceil(alpha^2 O_G T^2 / epsilon_alg)}, r_cubic = max{1, ceil(sqrt(2 alpha^2 W_G T^3 / (3 epsilon_alg)))} and r_new = min{r_old, r_cubic}. Then ||e^{-iTH} - S(T/r_new)^{r_new}|| <= epsilon_alg, so r_new meets the same algorithmic error budget as r_old.",
+      "kind": "error_bound",
+      "depends_on": ["error_bound_min"]
+    },
+    {
+      "suffix": "strict_improvement",
+      "title": "When r_cubic is strictly smaller than r_old",
+      "statement": "With r_old, r_cubic and r_new = min{r_old, r_cubic} as defined in step_count_sufficient, r_new < r_old exactly when r_cubic < r_old (a comparison of sufficient bounds, not of minimal step counts). Moreover, for uniform fields |h_i| = h > 0 (so W_G = h O_G), epsilon_alg > 0, T > 0, alpha != 0, O_G > 0 and K = alpha^2 O_G T^2 / epsilon_alg > 0, the unrounded cubic count sqrt(2 alpha^2 W_G T^3 / (3 epsilon_alg)) = sqrt(2hT K / 3) is smaller than the unrounded old count K precisely when K > 2hT/3 (and is not smaller when K <= 2hT/3, i.e. large fields can make the cubic estimate looser).",
+      "kind": "lemma",
+      "depends_on": ["step_count_sufficient"]
+    },
+    {
+      "suffix": "contract_preserved",
+      "title": "Inserting r_new into Theorem 1 preserves its contract",
+      "statement": "Work under Condition C: a finite simple TFIM graph G with one-site Z fields h_i and a proper matching partition E_1,...,E_Gamma, with H, H_0, H_1^gamma, S as in Eq. (16), together with Theorem 1's component hypotheses (taken as hypotheses, unchanged). Hypothesis (Theorem 1's contract, taken as given): for the paper's Theorem 1, for the stated implementation-error budgets, and for every positive integer step count r with ||e^{-iTH} - S(T/r)^r|| <= epsilon_alg, the measurement-based implementation of S(T/r)^r has the arbitrary-input, coherent-output contract of Theorem 1 with total error within the algorithmic budget epsilon_alg plus those implementation-error budgets. Claim: the same contract holds with the same implementation-error budgets when r is replaced by r_new = min{r_old, r_cubic} (defined as in step_count_sufficient), because ||e^{-iTH} - S(T/r_new)^{r_new}|| <= epsilon_alg by step_count_sufficient.",
+      "kind": "semantic",
+      "depends_on": ["step_count_sufficient"]
+    }
+  ],
+  "coverage": [
+    {"claim": "The shared-site commutator has norm exactly 2|sin(2 h_j (v - s))|, bounded by both 2 and 4|h_j|(v - s)", "part": "commutator_norm"},
+    {"claim": "For every T >= 0 and integer r >= 1, the unchanged Eq. (2) formula satisfies ||e^{-iTH} - S(T/r)^r|| <= min{alpha^2 O_G T^2/r, 2 alpha^2 W_G T^3/(3 r^2)}", "part": "error_bound_min"},
+    {"claim": "r_new = min{r_old, r_cubic} meets the same algorithmic error budget", "part": "step_count_sufficient"},
+    {"claim": "Strict reduction exactly when r_cubic < r_old; for uniform fields the unrounded cubic count is smaller precisely when K > 2hT/3 (large fields can make the cubic estimate looser)", "part": "strict_improvement"},
+    {"claim": "Inserting r_new into Theorem 1 preserves the arbitrary-input, coherent-output contract with the same implementation-error budgets (stated conditionally on Theorem 1's contract)", "part": "contract_preserved"}
+  ]
+}
