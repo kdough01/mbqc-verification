@@ -1,0 +1,80 @@
+id: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better2
+kind: theorem
+title: Swap-free small-block Pauli rotation count
+statement: Every k-qubit unitary is, up to global phase, an exact product of at most M''_k = (2^k(2^k-1)/2)*2^k
+  + 2^k - 1 Pauli rotations of weight at most k. This is never above the previous bound M'_k and strictly
+  smaller for k>=2 (M''_1=3, M''_2=27).
+description: An improved bound for paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better1,
+  proposed by an agent; checked by bound/holds and bound/improves; the statement awaits human review.
+depends_on:
+- node: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better1
+  kind: variant_of
+tags:
+- paper
+- bound-record
+- improved-bound
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better2
+  paper_id: p_3d26b0fcab93
+  module_id: m_fdf829808ce2
+  paper_title: A compositional measurement-based implementation of basic THRIFT with a sharper TFIM error
+    bound and conditional physical resources
+  pages:
+  - 5
+  - 6
+  part_of: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat
+  part_kind: resource
+bound:
+  quantity: number of Pauli rotations R_P(a) of weight at most k in the exact decomposition of a k-qubit
+    unitary
+  unit: Pauli rotations
+  direction: upper
+  expression: (2^k(2^k-1)/2)*2^k + 2^k - 1
+  domain: &id001
+    k:
+      range:
+      - 1
+      - 6
+  source: 'Changed from M''_k: the previous bound pays 2(h-1) Gray-path generalized controlled-X swaps
+    (2^k-1 rotations each) per pair at Hamming distance h. Here the basis states are relabelled in binary-reflected
+    Gray order g(i)=i^(i>>1), so consecutive states differ in exactly one bit, and QR elimination of each
+    column c proceeds bottom-up with Givens rotations on adjacent pairs (g(m-1),g(m)), m=D-1..c+1. A rotation
+    on rows m-1,m only touches those rows, which already hold zeros in columns <c, so earlier columns
+    stay zero; after D-1 columns the matrix is upper triangular, hence diagonal since it is unitary. Each
+    factor is an SU(2) element on a pair differing only in qubit t, controlled on the other k-1 qubits
+    matching the pair''s pattern: a controlled Rz (aligns relative phase) then a controlled Ry (zeroes
+    the entry); the control projector prod (I +/- Z_j)/2 expands into 2^(k-1) commuting words Z_t Z_S
+    (resp. Y_t Z_S), all of weight <=k, so 2^k rotations per factor, no swaps. Leftover pivot phases go
+    into the final diagonal unitary (2^k-1 Z-word rotations up to global phase). Inverting the factors
+    only negates angles. Count: D(D-1)/2 factors * 2^k + 2^k - 1. Same unitary as the paper''s decomposition
+    up to global phase.'
+  construction: Gray-ordered column-by-column QR with adjacent Givens rotations (controlled Rz then controlled
+    Ry), diagonal remainder; checks.py expands every factor into explicit Pauli words and counts them.
+  quantity_fn: quantity
+  bound_fn: bound
+  root: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values
+  improves: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better1
+  gain: 0.795658
+checks:
+- test: bound/holds
+  name: bound_holds
+  params:
+    functions: dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better2.py
+    quantity: quantity
+    bound: bound
+    direction: upper
+    domain: *id001
+  origin: verifier
+- test: bound/improves
+  name: bound_improves
+  origin: verifier
+  params:
+    functions: dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better2.py
+    bound: bound
+    original: dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better1.py:bound
+    direction: upper
+    domain: *id001
+code:
+- dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better1.py
+- dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__m_values_better2.py
