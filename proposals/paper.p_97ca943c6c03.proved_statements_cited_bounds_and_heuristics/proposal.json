@@ -1,0 +1,107 @@
+{
+  "node": "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics",
+  "outcome": "split",
+  "reason": "The theorem bundles claims of Theorem 3, Proposition 4, Theorem 5, Proposition 6, Theorem 7 and Proposition 8, so it is split by the paper_text. Intentionally uncovered, because they are not proved claims (the paper says so): the multi-tone leakage scaling (heuristic), the flip bound 2*sqrt(2)*p*m(k) (valid but crude), the decay law (1-2p)^{m_c(k)} (checked numerically), and the brief's remarks 'it is not a bound, and we only check its order of magnitude numerically' and 'we need only the localisation above, which is what peak assignment requires'. Proposition 8 is claimed only for one (possibly damped) tone; it makes no claim for multiple tones or noise. Proposition 6 is one part (two sentences of one proposition) to stay within 12 parts. Gaps in the supplied text, flagged rather than filled: (1) the text does not define S(dt), K or epsilon in full; the parts take S(dt) as the first-order Trotter product of the paper's groups, K as the leading error operator of that product, and epsilon as the commutator bound cited from Childs et al., all as the paper defines them. (2) The text says only 'for real H and phi' in Theorem 7; what phi is (and whether it is real) is not stated, so b_real keeps the paper's wording and does not say more. (3) The text does not say whether the n+2 live-qubit bound includes the state-preparation circuit. (4) The two-bin inversion formula is not given; it is taken as the paper's. The Theorem 3 outcome-record claim is kept as one part with a common 'for every outcome record' quantifier.",
+  "parts": [
+    {
+      "suffix": "thm3_branch",
+      "title": "Theorem 3: every outcome record gives the circuit up to frame and byproducts, with probability 2^{-|M|}",
+      "statement": "Let P be the paper's compiled Pauli-gadget measurement pattern (wire and gadget vertices, ancilla measured last), M its set of measured vertices, and C the gate circuit (program of Pauli rotations on the n system qubits plus the ancilla, input |b> tensor |+>_a) that it compiles. The recorded frame and byproducts are the compiler's Clifford frames C_q and byproducts L_v. Theorem 3: for every outcome record of the measurements in M, the output of P equals the output of C up to the recorded frame and byproducts, and every outcome record has probability 2^{-|M|}.",
+      "kind": "semantic",
+      "depends_on": []
+    },
+    {
+      "suffix": "thm3_readout",
+      "title": "Theorem 3: corrected ancilla readout has the circuit's statistics",
+      "statement": "In the setting of Theorem 3 (pattern P for circuit C, outcome records over its measured set M, each with probability 2^{-|M|}, frame C_q and byproducts L_v as recorded), the ancilla X and Y readouts of P, corrected by the recorded Pauli frame, have the same statistics as the ancilla X and Y measurements of C.",
+      "kind": "semantic",
+      "depends_on": ["thm3_branch"]
+    },
+    {
+      "suffix": "depth",
+      "title": "Proposition 4: adaptive depth bound, independent of N",
+      "statement": "For the paper's compiled pattern with k Trotter steps, the adaptive depth D (the number of rounds of the paper's round rule) satisfies D <= 1 + (number of group occurrences), and hence D <= 1 + 3k + D_prep, where 3 is the number of Trotter groups per step, k the number of Trotter steps and D_prep the adaptive depth of the state preparation; this bound does not depend on N.",
+      "kind": "resource",
+      "depends_on": []
+    },
+    {
+      "suffix": "live_qubits",
+      "title": "Proposition 4: streaming holds at most n + 2 live qubits",
+      "statement": "For the paper's compiled pattern on n system qubits plus the ancilla, executed under the streaming schedule (vertices allocated and measured in compilation order), at no time are more than n + 2 qubits live. (Whether the bound is stated with the preparation circuit included is not given in the supplied text.)",
+      "kind": "resource",
+      "depends_on": []
+    },
+    {
+      "suffix": "a_exact",
+      "title": "Theorem 5: f_A(k) is exactly a sum of exponentials",
+      "statement": "For scheme A (the controlled step of source Fig. 9, U = 1, V = S(dt)^k, sample time t_k = k dt), where S(dt) is the first-order Trotter step operator, the product of the exponentials of the paper's Trotter groups in order, the sample f_A(k) is exactly a sum of exponentials at the eigenphases of S(dt).",
+      "kind": "semantic",
+      "depends_on": []
+    },
+    {
+      "suffix": "a_bound",
+      "title": "Theorem 5: scheme A frequencies are within delta_A of eigenvalues of H",
+      "statement": "Let epsilon(dt) be the commutator bound on the first-order Trotter step S(dt) cited from Childs et al., taken as the paper gives it. If epsilon(dt) < 2, every frequency of f_A (a frequency of the sum of exponentials of Theorem 5) lies within delta_A = (2/dt) arcsin(epsilon/2) of an eigenvalue of H, with epsilon = epsilon(dt).",
+      "kind": "error_bound",
+      "depends_on": ["a_exact"]
+    },
+    {
+      "suffix": "shift",
+      "title": "Proposition 6: leading Trotter shift, its vanishing for real symmetric groups, and symmetric splitting of degenerate levels",
+      "statement": "For the first-order Trotter step S(dt) of the paper, with K the paper's leading Trotter error operator, the leading shift of the frequency of the level |n> is dt <n|K|n>. For real symmetric Trotter groups this shift vanishes for nondegenerate levels, so the error there is O(dt^2). Also for real symmetric Trotter groups, a degenerate level of H may split under S(dt) symmetrically, with the level's centroid unchanged to the order of the proposition (an existence statement: there are real symmetric H and groups for which this occurs).",
+      "kind": "lemma",
+      "depends_on": ["a_exact"]
+    },
+    {
+      "suffix": "b_bound",
+      "title": "Theorem 7: scheme B frequencies are within delta_B of midpoints",
+      "statement": "For scheme B (the gate-saving variant of source Fig. 12 with the Trotterised H~, sample t_k = k dt), with epsilon the commutator bound cited from Childs et al., as in Theorem 5, the frequencies of f_B lie within delta_B = (4/dt) arcsin(epsilon(dt/2)/2) of midpoints (lambda_a + lambda_b)/2 of pairs of eigenvalues lambda_a, lambda_b of H.",
+      "kind": "error_bound",
+      "depends_on": []
+    },
+    {
+      "suffix": "b_noshift",
+      "title": "Theorem 7: scheme B has no first-order frequency shift, for any Hamiltonian",
+      "statement": "For scheme B, for every Hamiltonian H (not only real ones), the leading (first-order in dt) Trotter frequency shift cancels: there is no first-order frequency shift. This is stated for scheme B directly; it is not derived from Proposition 6's real-symmetric statement.",
+      "kind": "semantic",
+      "depends_on": []
+    },
+    {
+      "suffix": "b_midpoint",
+      "title": "Theorem 7: midpoint peaks of amplitude O(dt), Eq. (4)",
+      "statement": "For scheme B, there are midpoint peaks, at the midpoints (lambda_a + lambda_b)/2, of amplitude O(dt), as given in Eq. (4) of the paper.",
+      "kind": "semantic",
+      "depends_on": ["b_bound"]
+    },
+    {
+      "suffix": "b_real",
+      "title": "Theorem 7: for real H and phi, B at dt has the A frequencies at dt/2",
+      "statement": "For the same Hamiltonian H and the same Trotter groups in schemes A and B, and for real H and phi (phi as in the paper's Theorem 7; the supplied text does not say more about it), the frequencies of scheme B at step dt are the frequencies of scheme A at step dt/2.",
+      "kind": "semantic",
+      "depends_on": ["a_exact", "b_bound"]
+    },
+    {
+      "suffix": "prop8",
+      "title": "Proposition 8: the two-bin inversion is exact for one (possibly damped) tone",
+      "statement": "For a signal consisting of a single, possibly damped, tone, the paper's two-bin inversion (its peak-refinement formula on the two largest DFT bins, taken as the paper gives it) recovers the tone's frequency exactly.",
+      "kind": "lemma",
+      "depends_on": []
+    }
+  ],
+  "coverage": [
+    {"claim": "Theorem 3: for every outcome record the output equals the gate circuit up to the recorded frame and byproducts", "part": "thm3_branch"},
+    {"claim": "Theorem 3: every record has probability 2^{-|M|}", "part": "thm3_branch"},
+    {"claim": "Theorem 3: the corrected ancilla readout has the circuit's statistics", "part": "thm3_readout"},
+    {"claim": "Proposition 4: D <= 1 + (number of group occurrences), hence D <= 1 + 3k + D_prep independently of N", "part": "depth"},
+    {"claim": "Proposition 4: streaming never holds more than n + 2 live qubits", "part": "live_qubits"},
+    {"claim": "Theorem 5: f_A(k) is exactly a sum of exponentials at the eigenphases of S(dt)", "part": "a_exact"},
+    {"claim": "Theorem 5: if epsilon(dt) < 2 every frequency lies within delta_A = (2/dt) arcsin(epsilon/2) of an eigenvalue of H", "part": "a_bound"},
+    {"claim": "Proposition 6: the leading Trotter shift is dt<n|K|n>; for real symmetric groups it vanishes for nondegenerate levels (error O(dt^2))", "part": "shift"},
+    {"claim": "Proposition 6: a degenerate level may split symmetrically with its centroid unchanged", "part": "shift"},
+    {"claim": "Theorem 7: frequencies lie within delta_B = (4/dt) arcsin(epsilon(dt/2)/2) of midpoints (lambda_a + lambda_b)/2", "part": "b_bound"},
+    {"claim": "Theorem 7: no first-order frequency shift for any Hamiltonian; the leading Trotter frequency shift cancels for every Hamiltonian, not only for real ones", "part": "b_noshift"},
+    {"claim": "Theorem 7: midpoint peaks of amplitude O(dt) (Eq. 4)", "part": "b_midpoint"},
+    {"claim": "Theorem 7: for real H and phi, B at dt has the A frequencies at dt/2", "part": "b_real"},
+    {"claim": "Proposition 8 proves the two-bin inversion exact for one (possibly damped) tone only", "part": "prop8"}
+  ]
+}
