@@ -1,0 +1,34 @@
+id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__seq_volume
+kind: theorem
+title: Worst-case sequential total volume (Eq. 14)
+statement: Assume worst-case sequential execution. With n~_logical, L_prep, d, V_G as in prep_volume,
+  N^seq_consump and N^seq_distill as in seq_counts, C the factory cycles per T-state, and l_transfer-bus
+  the logical length of the T-transfer bus, the upper bound on the full space-time volume is V^sequential_total
+  = 2 n~_logical L_prep d + (2 n~_logical + l_transfer-bus)(N^seq_consump d + N^seq_distill C). Consumption
+  and distillation share the memory, bus and transfer-bus area. T-factory space-time volumes are not included,
+  because their errors are folded into p_out.
+description: Part of paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali (resource),
+  split from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__seq_volume
+  paper_id: p_95c1e708730c
+  module_id: m_a809f12c5d25
+  paper_title: 'Superconducting qubits in the millions: the potential and limitations of modularity'
+  pages:
+  - 13
+  - 14
+  - 15
+  - 28
+  part_of: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali
+  part_kind: resource
+tags:
+- paper
+- open
+- part
+- part:resource
+depends_on:
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__prep_volume
+  kind: uses
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__seq_counts
+  kind: uses

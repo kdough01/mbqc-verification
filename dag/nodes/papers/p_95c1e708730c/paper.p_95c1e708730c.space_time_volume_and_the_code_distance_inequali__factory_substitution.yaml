@@ -1,0 +1,29 @@
+id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__factory_substitution
+kind: theorem
+title: Substitution n' -> 4n' for (20-to-4) second-layer factories
+statement: For factories with a (20-to-4) second layer, the sequential counts N^seq_consump and N^seq_distill
+  of seq_counts, and hence the volume of seq_volume, are evaluated with the substitution n' -> 4n' (n'
+  the number of simultaneous T-states served, as in seq_counts).
+description: Part of paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali (resource),
+  split from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__factory_substitution
+  paper_id: p_95c1e708730c
+  module_id: m_a809f12c5d25
+  paper_title: 'Superconducting qubits in the millions: the potential and limitations of modularity'
+  pages:
+  - 13
+  - 14
+  - 15
+  - 28
+  part_of: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali
+  part_kind: resource
+tags:
+- paper
+- open
+- part
+- part:resource
+depends_on:
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__seq_counts
+  kind: uses

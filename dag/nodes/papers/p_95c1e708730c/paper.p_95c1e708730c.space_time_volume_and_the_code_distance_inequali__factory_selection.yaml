@@ -1,0 +1,35 @@
+id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__factory_selection
+kind: theorem
+title: Precision and factory selection (Eq. 18)
+statement: The distillation output must be at least as good as a unit cell in the space-time volume. Let
+  d be the code distance, p_C = kappa (p/p_thresh)^((d+1)/2) the per-cell failure rate of cell_failure,
+  and p_logical = 1 - (1 - p_C)^d. Nested loops (i) set the synthesis error eps below the tock failure
+  rate, eps < p_logical, and (ii) pick the smallest-C factory in Table I (factory cycles C, output error
+  p_out), taking the table in its order, whose output satisfies p_logical = 1 - (1 - p_C)^d > p_out (Eq.
+  18, strict inequality as written, although the prose says 'at least as good as'); if it does not hold,
+  the next factory in the table is tried.
+description: Part of paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali (error_bound),
+  split from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__factory_selection
+  paper_id: p_95c1e708730c
+  module_id: m_a809f12c5d25
+  paper_title: 'Superconducting qubits in the millions: the potential and limitations of modularity'
+  pages:
+  - 13
+  - 14
+  - 15
+  - 28
+  part_of: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali
+  part_kind: error_bound
+tags:
+- paper
+- open
+- part
+- part:error_bound
+depends_on:
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__factory_table
+  kind: uses
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__cell_failure
+  kind: uses

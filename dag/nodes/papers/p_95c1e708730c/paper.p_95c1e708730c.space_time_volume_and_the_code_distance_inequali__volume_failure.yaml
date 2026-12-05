@@ -1,0 +1,29 @@
+id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__volume_failure
+kind: theorem
+title: Algorithm failure bound from the volume
+statement: Let p_algo-fail be the user error budget for the whole circuit, V the space-time volume (number
+  of cells), and p_logical the logical failure probability per cell. Then p_algo-fail > 1 - (1 - p_logical)^V,
+  and, with p_C the per-cell logical failure rate of cell_failure and for p_C << 1, p_logical ~ p_C d.
+description: Part of paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali (lemma), split
+  from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__volume_failure
+  paper_id: p_95c1e708730c
+  module_id: m_a809f12c5d25
+  paper_title: 'Superconducting qubits in the millions: the potential and limitations of modularity'
+  pages:
+  - 13
+  - 14
+  - 15
+  - 28
+  part_of: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali
+  part_kind: lemma
+tags:
+- paper
+- open
+- part
+- part:lemma
+depends_on:
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__cell_failure
+  kind: uses

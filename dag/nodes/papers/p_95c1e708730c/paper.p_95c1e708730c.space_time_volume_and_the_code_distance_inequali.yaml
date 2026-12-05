@@ -29,4 +29,42 @@ paper:
   - 28
 tags:
 - paper
-- open
+- family
+depends_on:
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__prep_volume
+  kind: part_of
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__seq_counts
+  kind: part_of
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__seq_volume
+  kind: part_of
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__factory_substitution
+  kind: part_of
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__cell_failure
+  kind: part_of
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__volume_failure
+  kind: part_of
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__distance_ineq
+  kind: part_of
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__factory_table
+  kind: part_of
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__factory_selection
+  kind: part_of
+notes: '[2026-12-05] split into 9 parts by the theorem splitter (The theorem makes several separable claims:
+  the graph-preparation volume (Eq. 12), the sequential consumption/distillation counts and the total
+  worst-case volume (Eq. 14), the factory substitution n'' -> 4n'', the per-cell failure rate p_C read
+  off Eq. (17), the derivation of the failure bound from the volume, the code-distance inequality (Eq.
+  17), the factory-selection criterion (Eq. 18), and the contents of Table I. Notes: (1) Eq. (14) multiplies
+  l_transfer-bus by 1 while Eq. (17) multiplies it by n_per-leg^modules; each is stated exactly as the
+  paper writes it, with no reconciliation. (2) The). Coverage: prep_volume: Graph preparation volume V_G
+  = 2 n~_logical L_prep d (Eq. 12); seq_counts: Arbitrary-angle node cost L_eps = ceil(c_0 log(1/eps)+c_1),
+  c_0=0.57, c_1=8.83; N^seq_consump, N^seq_distill, N^T_tot; seq_volume: Worst-case sequential upper bound
+  on the full space-time volume (Eq. 14); factory volumes excluded; factory_substitution: For (20-to-4)
+  second-layer factories n'' -> 4n''; cell_failure: p_logical ~ p_C d with p_C = kappa (p/p_thresh)^((d+1)/2)
+  (per-cell failure appearing in Eq. 17); volume_failure: Follows from p_algo-fail > 1-(1-p_logical)^V
+  and p_logical ~ p_C d; distance_ineq: Inequality Eq. (17) with J_1 = log(1-p_algo-fail); distance_ineq:
+  The minimum code distance required is the smallest integer d that satisfies eq. (17); factory_selection:
+  Distillation output must be at least as good as a unit cell: p_logical = 1-(1-p_C)^d > p_out (Eq. 18);
+  eps < p_logical; ; factory_table: T-factory Lookup Table: Litinski''s T-factories at p = 10^-3 (Table
+  I, seven factories)
+
+  '

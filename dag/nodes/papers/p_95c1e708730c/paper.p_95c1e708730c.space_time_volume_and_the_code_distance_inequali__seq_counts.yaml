@@ -1,0 +1,34 @@
+id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__seq_counts
+kind: theorem
+title: Synthesis length and sequential consumption/distillation counts
+statement: Let eps be the diamond-norm synthesis precision of an arbitrary-angle rotation. Each arbitrary-angle
+  node costs a Clifford+T chain of worst-case length L_eps = ceil(c_0 log(1/eps) + c_1), with c_0 = 0.57
+  and c_1 = 8.83 (mixed-fallback synthesis; log as in the paper, base unspecified). Let n^T_init be the
+  initial T-gate count and n^{R_z}_init the initial arbitrary-angle R_z count. Let n' = min(n_T-factories,
+  n^row_qbus) be the maximum number of simultaneous T-states served by the T-transfer bus, where n_T-factories
+  is the number of T-factories per module and n^row_qbus = floor((ceil(n~_logical / n^modules_per-leg)
+  + 1) / l_qbus) is the number of rows of the bilinear pattern (n~_logical the logical memory register
+  size, n^modules_per-leg the modules per leg, l_qbus the width of the bilinear pattern). Then the sequential
+  consumption count is N^seq_consump = ceil(n^T_init / n') + L_eps * ceil(n^{R_z}_init / n'), the T-count
+  proxy is N^T_tot = n^{R_z}_init L_eps + n^T_init, and the sequential distillation count is N^seq_distill
+  = ceil(N^T_tot / n').
+description: Part of paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali (resource),
+  split from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__seq_counts
+  paper_id: p_95c1e708730c
+  module_id: m_a809f12c5d25
+  paper_title: 'Superconducting qubits in the millions: the potential and limitations of modularity'
+  pages:
+  - 13
+  - 14
+  - 15
+  - 28
+  part_of: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali
+  part_kind: resource
+tags:
+- paper
+- open
+- part
+- part:resource

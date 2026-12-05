@@ -1,0 +1,28 @@
+id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__factory_table
+kind: theorem
+title: T-factory lookup table (Table I)
+statement: 'Table I is a lookup table of seven Litinski-style T-factories matching the superconducting
+  architecture with physical error rate p = 10^-3, each with output error p_out, physical qubits Q and
+  cycles C. Only the count and the two endpoint rows are asserted: it starts with the (15-to-1)_{17,7,7}
+  factory with p_out = 4.5e-8, 4620 qubits and 42.6 cycles, and ends with a two-level factory with p_out
+  = 9.0e-23, 133,842 qubits and 157.5 cycles. The remaining five rows are not stated.'
+description: Part of paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali (lemma), split
+  from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__factory_table
+  paper_id: p_95c1e708730c
+  module_id: m_a809f12c5d25
+  paper_title: 'Superconducting qubits in the millions: the potential and limitations of modularity'
+  pages:
+  - 13
+  - 14
+  - 15
+  - 28
+  part_of: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali
+  part_kind: lemma
+tags:
+- paper
+- open
+- part
+- part:lemma

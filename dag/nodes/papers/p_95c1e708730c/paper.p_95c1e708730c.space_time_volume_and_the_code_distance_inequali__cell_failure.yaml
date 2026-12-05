@@ -1,0 +1,28 @@
+id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__cell_failure
+kind: theorem
+title: Per-cell logical failure rate p_C
+statement: Let p be the physical error rate (homogeneous for all operations; p = 10^-3 in the paper),
+  p_thresh the threshold of the surface code, kappa a fixed constant scaling prefactor, and d the surface-code
+  distance. The logical failure rate p_C of one cell (one cycle of one patch) is p_C = kappa (p/p_thresh)^((d+1)/2),
+  the quantity that multiplies d in Eq. (17); the paper's p_logical per d-cycle cell is p_logical ~ p_C
+  d for p_C << 1.
+description: Part of paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali (lemma), split
+  from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__cell_failure
+  paper_id: p_95c1e708730c
+  module_id: m_a809f12c5d25
+  paper_title: 'Superconducting qubits in the millions: the potential and limitations of modularity'
+  pages:
+  - 13
+  - 14
+  - 15
+  - 28
+  part_of: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali
+  part_kind: lemma
+tags:
+- paper
+- open
+- part
+- part:lemma

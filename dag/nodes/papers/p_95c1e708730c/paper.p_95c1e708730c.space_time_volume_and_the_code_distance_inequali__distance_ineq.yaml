@@ -1,0 +1,40 @@
+id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__distance_ineq
+kind: theorem
+title: Code-distance inequality (Eq. 17) and minimal distance
+statement: 'Let J_1 = log(1 - p_algo-fail) (a negative number), p, p_thresh, kappa and p_C = kappa (p/p_thresh)^((d+1)/2)
+  as in cell_failure, n_per-leg^modules the number of modules per leg, and n~_logical, L_prep, l_transfer-bus,
+  N^seq_consump, N^seq_distill, C as in seq_volume, all used as defined there. Eq. (17) is the inequality
+  kappa d (p/p_thresh)^((d+1)/2) ( 2 n~_logical L_prep d + (2 n~_logical + n_per-leg^modules l_transfer-bus)(N^seq_consump
+  d + N^seq_distill C) ) < -J_1, i.e. p_C d times the bracketed volume stays below the error budget. The
+  bracket is Eq. (17)''s own volume expression: its coefficient on l_transfer-bus is n_per-leg^modules,
+  not the coefficient 1 of V^sequential_total in seq_volume, so it is not identical to that quantity.
+  Eq. (17) is the paper''s approximate form (it follows from the bound of volume_failure with p_logical
+  ~ p_C d) and is taken as written. The minimum code distance required is the smallest integer d that
+  satisfies Eq. (17).'
+description: Part of paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali (error_bound),
+  split from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__distance_ineq
+  paper_id: p_95c1e708730c
+  module_id: m_a809f12c5d25
+  paper_title: 'Superconducting qubits in the millions: the potential and limitations of modularity'
+  pages:
+  - 13
+  - 14
+  - 15
+  - 28
+  part_of: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali
+  part_kind: error_bound
+tags:
+- paper
+- open
+- part
+- part:error_bound
+depends_on:
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__seq_volume
+  kind: uses
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__volume_failure
+  kind: uses
+- node: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__cell_failure
+  kind: uses

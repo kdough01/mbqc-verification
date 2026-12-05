@@ -1,0 +1,28 @@
+id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__prep_volume
+kind: theorem
+title: Graph preparation volume (Eq. 12)
+statement: Let n~_logical be the logical memory register size (number of logical qubits shared across
+  one leg), L_prep the total number of distinct preparation measurement steps, and d the surface-code
+  distance (each step lasts d cycles). The space-time volume of building the graph, whose bilinear pattern
+  occupies 2 n~_logical patches for L_prep distinct preparation measurement steps each lasting d cycles,
+  is V_G = 2 n~_logical L_prep d.
+description: Part of paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali (resource),
+  split from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__prep_volume
+  paper_id: p_95c1e708730c
+  module_id: m_a809f12c5d25
+  paper_title: 'Superconducting qubits in the millions: the potential and limitations of modularity'
+  pages:
+  - 13
+  - 14
+  - 15
+  - 28
+  part_of: paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali
+  part_kind: resource
+tags:
+- paper
+- open
+- part
+- part:resource

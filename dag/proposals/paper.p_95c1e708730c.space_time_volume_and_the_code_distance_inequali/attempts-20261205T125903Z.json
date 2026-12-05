@@ -1,0 +1,34 @@
+[
+ {
+  "n": 1,
+  "fingerprint": "347b104c635e8327",
+  "files": [
+   "split.json"
+  ],
+  "rationale": "Revised split.json. Blocking finding (p_C undefined): I added one part, `cell_failure`, that states p_C = kappa (p/p_thresh)^((d+1)/2) once, with kappa a fixed constant, p the physical error rate (p = 10^-3 in the paper) and p_thresh the threshold. `distance_ineq`, `volume_failure` and `factory_selection` now depend on it. I did not put the definition inside `distance_ineq`, as the review suggested. `distance_ineq` already depends on `volume_failure`, which uses p_C, so that placement would make a dependency cycle. Minor findings: `distance_ineq` now says its bracket is Eq. (17)'s own expression and not V^sequential_total (the l_transfer-bus coefficient is n_per-leg^modules rather than 1). It also says Eq. (17) is the paper's approximate form, taken as written, with N^seq, L_eps and the other quantities used as defined and no d-dependence added. `factory_table` asserts only the count and the two endpoint rows. `factory_selection` lists the two conditions separately, uses the table order as an explicit hypothesis, and quotes the strict '>' of Eq. (18) while noting the prose says 'at least as good as'. `seq_counts` fixes the n' typo and defines n' = min(n_T-factories, n^row_qbus) with the paper's n^row_qbus formula. It also uses n^{R_z}_init throughout and leaves the base of log as the paper's unspecified base.",
+  "passed": true,
+  "accepted": true,
+  "summary": "split: The theorem makes several separable claims: the graph-preparation volume (Eq. 12), the sequential consumption/distillation counts and the total worst-case volume (Eq. 14), the factory substitution n' -> 4n', the per-cell failure rate p_C read off Eq. (17), the derivation of the failure bound from the volume, the code-distance inequality (Eq. 17), the factory-selection criterion (Eq. 18), and the contents of Table I. Notes: (1) Eq. (14) multiplies l_transfer-bus by 1 while Eq. (17) multiplies it by n_per-leg^modules; each is stated exactly as the paper writes it, with no reconciliation. (2) The",
+  "checks": [],
+  "report": null,
+  "feedback": {
+   "node": "paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali",
+   "dry_run": true,
+   "outcome": "split",
+   "reason": "The theorem makes several separable claims: the graph-preparation volume (Eq. 12), the sequential consumption/distillation counts and the total worst-case volume (Eq. 14), the factory substitution n' -> 4n', the per-cell failure rate p_C read off Eq. (17), the derivation of the failure bound from the volume, the code-distance inequality (Eq. 17), the factory-selection criterion (Eq. 18), and the contents of Table I. Notes: (1) Eq. (14) multiplies l_transfer-bus by 1 while Eq. (17) multiplies it by n_per-leg^modules; each is stated exactly as the paper writes it, with no reconciliation. (2) The",
+   "accepted": true,
+   "parts": [
+    "paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__prep_volume",
+    "paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__seq_counts",
+    "paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__seq_volume",
+    "paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__factory_substitution",
+    "paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__cell_failure",
+    "paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__volume_failure",
+    "paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__distance_ineq",
+    "paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__factory_table",
+    "paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali__factory_selection"
+   ]
+  },
+  "time": "2026-12-05T12:56:14Z"
+ }
+]
