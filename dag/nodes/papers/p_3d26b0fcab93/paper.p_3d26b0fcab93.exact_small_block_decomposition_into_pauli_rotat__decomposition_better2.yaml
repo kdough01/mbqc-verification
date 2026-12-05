@@ -1,0 +1,79 @@
+id: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better2
+kind: theorem
+title: 'Exact decomposition of a k-qubit unitary into at most M_k Pauli rotations: improved bound 1: improved
+  bound 2'
+statement: 'Every k-qubit unitary admits an exact decomposition, up to global phase, into at most 2^k*P
+  + 2(2^k-1)(k*4^(k-1)-P) + 2^k - 1 Pauli rotations of weight at most k, where P = 2^(k-1)(2^k-1); this
+  equals the previous bound at k=1 and is strictly smaller for every k>=2 (k=2: 39 vs 57).'
+description: An improved bound for paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better1,
+  proposed by an agent; checked by bound/holds and bound/improves; the statement awaits human review.
+depends_on:
+- node: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better1
+  kind: variant_of
+tags:
+- paper
+- bound-record
+- improved-bound
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better2
+  paper_id: p_3d26b0fcab93
+  module_id: m_fdf829808ce2
+  paper_title: A compositional measurement-based implementation of basic THRIFT with a sharper TFIM error
+    bound and conditional physical resources
+  pages:
+  - 5
+  - 6
+  part_of: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat
+  part_kind: semantic
+bound:
+  quantity: number of Pauli rotations R_P(a) (weight at most k) in the QR / Gray-path decomposition of
+    a k-qubit unitary
+  unit: Pauli rotations
+  direction: upper
+  expression: N_k = 2^k * P + 2 (2^k - 1) (k 4^(k-1) - P) + 2^k - 1, with P = 2^(k-1) (2^k - 1)
+  domain: &id001
+    k:
+      range:
+      - 1
+      - 8
+  source: 'Sharper analysis of the same QR / Gray-path construction. Changed: a two-level factor on basis
+    states a,b at Hamming distance h is conjugated by only 2(h-1) generalized controlled-X swaps (move
+    a along a shortest bit-flip path to a neighbour of b, apply controlled Rz and controlled Ry on the
+    last differing bit, undo the swaps), instead of the worst case 2(k-1) for every pair. Each swap is
+    the exact permutation exchanging two path states, so the conjugation by a permutation P gives P^dagger
+    G P = G acting on (a,b) exactly; b is never on the shortest path so it is untouched. Each bit differs
+    in 4^(k-1) of the pairs, so the sum of Hamming distances over all D(D-1)/2 pairs is k*4^(k-1). Swap
+    words (2^k-1 each), controlled Rz/Ry words (2^k per factor) and the 2^k-1 Z-word diagonal remainder
+    are unchanged. Equal to the current bound at k=1, strictly smaller for k>=2.'
+  construction: QR elimination by D(D-1)/2 two-level SU(2) Givens factors on pairs (a,b); factor for a
+    pair at Hamming distance h is conjugated by 2(h-1) Gray-path controlled-X swaps (2^k-1 words each)
+    around a controlled Rz and controlled Ry (2^(k-1) words each); the remaining diagonal unitary uses
+    2^k-1 Z-words.
+  quantity_fn: quantity
+  bound_fn: bound
+  root: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition
+  improves: paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better1
+  gain: 0.531423
+checks:
+- test: bound/holds
+  name: bound_holds
+  params:
+    functions: dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better2.py
+    quantity: quantity
+    bound: bound
+    direction: upper
+    domain: *id001
+  origin: verifier
+- test: bound/improves
+  name: bound_improves
+  origin: verifier
+  params:
+    functions: dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better2.py
+    bound: bound
+    original: dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better1.py:bound
+    direction: upper
+    domain: *id001
+code:
+- dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better1.py
+- dag/predicates/paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better2.py
