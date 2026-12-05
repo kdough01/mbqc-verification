@@ -1,0 +1,30 @@
+id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__b_bound
+kind: theorem
+title: 'Theorem 7: scheme B frequencies are within delta_B of midpoints'
+statement: For scheme B (the gate-saving variant of source Fig. 12 with the Trotterised H~, sample t_k
+  = k dt), with epsilon the commutator bound cited from Childs et al., as in Theorem 5, the frequencies
+  of f_B lie within delta_B = (4/dt) arcsin(epsilon(dt/2)/2) of midpoints (lambda_a + lambda_b)/2 of pairs
+  of eigenvalues lambda_a, lambda_b of H.
+description: Part of paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics (error_bound),
+  split from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__b_bound
+  paper_id: p_97ca943c6c03
+  module_id: m_a1b10962495c
+  paper_title: '[Skill · Opus 5.5/high · 2026-11-23] Measurement-based one-ancilla spectroscopy of fermionic
+    chains: Pauli-gadget patterns, Trotter-echo structure and logical resources for the time-series eigenvalue
+    method of Somma et al.'
+  pages:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  part_of: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics
+  part_kind: error_bound
+tags:
+- paper
+- open
+- part
+- part:error_bound

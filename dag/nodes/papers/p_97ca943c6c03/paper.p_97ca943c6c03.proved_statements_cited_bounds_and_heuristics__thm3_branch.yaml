@@ -1,0 +1,33 @@
+id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__thm3_branch
+kind: theorem
+title: 'Theorem 3: every outcome record gives the circuit up to frame and byproducts, with probability
+  2^{-|M|}'
+statement: 'Let P be the paper''s compiled Pauli-gadget measurement pattern (wire and gadget vertices,
+  ancilla measured last), M its set of measured vertices, and C the gate circuit (program of Pauli rotations
+  on the n system qubits plus the ancilla, input |b> tensor |+>_a) that it compiles. The recorded frame
+  and byproducts are the compiler''s Clifford frames C_q and byproducts L_v. Theorem 3: for every outcome
+  record of the measurements in M, the output of P equals the output of C up to the recorded frame and
+  byproducts, and every outcome record has probability 2^{-|M|}.'
+description: Part of paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics (semantic), split
+  from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__thm3_branch
+  paper_id: p_97ca943c6c03
+  module_id: m_a1b10962495c
+  paper_title: '[Skill · Opus 5.5/high · 2026-11-23] Measurement-based one-ancilla spectroscopy of fermionic
+    chains: Pauli-gadget patterns, Trotter-echo structure and logical resources for the time-series eigenvalue
+    method of Somma et al.'
+  pages:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  part_of: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics
+  part_kind: semantic
+tags:
+- paper
+- open
+- part
+- part:semantic

@@ -1,0 +1,29 @@
+id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__prop8
+kind: theorem
+title: 'Proposition 8: the two-bin inversion is exact for one (possibly damped) tone'
+statement: For a signal consisting of a single, possibly damped, tone, the paper's two-bin inversion (its
+  peak-refinement formula on the two largest DFT bins, taken as the paper gives it) recovers the tone's
+  frequency exactly.
+description: Part of paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics (lemma), split
+  from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__prop8
+  paper_id: p_97ca943c6c03
+  module_id: m_a1b10962495c
+  paper_title: '[Skill · Opus 5.5/high · 2026-11-23] Measurement-based one-ancilla spectroscopy of fermionic
+    chains: Pauli-gadget patterns, Trotter-echo structure and logical resources for the time-series eigenvalue
+    method of Somma et al.'
+  pages:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  part_of: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics
+  part_kind: lemma
+tags:
+- paper
+- open
+- part
+- part:lemma

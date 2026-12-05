@@ -28,4 +28,51 @@ paper:
   - 9
 tags:
 - paper
-- open
+- family
+depends_on:
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__thm3_branch
+  kind: part_of
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__thm3_readout
+  kind: part_of
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__depth
+  kind: part_of
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__live_qubits
+  kind: part_of
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__a_exact
+  kind: part_of
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__a_bound
+  kind: part_of
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__shift
+  kind: part_of
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__b_bound
+  kind: part_of
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__b_noshift
+  kind: part_of
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__b_midpoint
+  kind: part_of
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__b_real
+  kind: part_of
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__prop8
+  kind: part_of
+notes: '[2026-12-05] split into 12 parts by the theorem splitter (The theorem bundles claims of Theorem
+  3, Proposition 4, Theorem 5, Proposition 6, Theorem 7 and Proposition 8, so it is split by the paper_text.
+  Intentionally uncovered, because they are not proved claims (the paper says so): the multi-tone leakage
+  scaling (heuristic), the flip bound 2*sqrt(2)*p*m(k) (valid but crude), the decay law (1-2p)^{m_c(k)}
+  (checked numerically), and the brief''s remarks ''it is not a bound, and we only check its order of
+  magnitude numerically'' and ''we need only the localisation above, which is what peak assignment requires''.
+  Proposition 8 is claimed only for one (possib). Coverage: thm3_branch: Theorem 3: for every outcome
+  record the output equals the gate circuit up to the recorded frame and byproducts; thm3_branch: Theorem
+  3: every record has probability 2^{-|M|}; thm3_readout: Theorem 3: the corrected ancilla readout has
+  the circuit''s statistics; depth: Proposition 4: D <= 1 + (number of group occurrences), hence D <=
+  1 + 3k + D_prep independently of N; live_qubits: Proposition 4: streaming never holds more than n +
+  2 live qubits; a_exact: Theorem 5: f_A(k) is exactly a sum of exponentials at the eigenphases of S(dt);
+  a_bound: Theorem 5: if epsilon(dt) < 2 every frequency lies within delta_A = (2/dt) arcsin(epsilon/2)
+  of an eigenvalue of H; shift: Proposition 6: the leading Trotter shift is dt<n|K|n>; for real symmetric
+  groups it vanishes for nondegenerate levels (e; shift: Proposition 6: a degenerate level may split symmetrically
+  with its centroid unchanged; b_bound: Theorem 7: frequencies lie within delta_B = (4/dt) arcsin(epsilon(dt/2)/2)
+  of midpoints (lambda_a + lambda_b)/2; b_noshift: Theorem 7: no first-order frequency shift for any Hamiltonian;
+  the leading Trotter frequency shift cancels for every Ham; b_midpoint: Theorem 7: midpoint peaks of
+  amplitude O(dt) (Eq. 4); b_real: Theorem 7: for real H and phi, B at dt has the A frequencies at dt/2;
+  prop8: Proposition 8 proves the two-bin inversion exact for one (possibly damped) tone only
+
+  '

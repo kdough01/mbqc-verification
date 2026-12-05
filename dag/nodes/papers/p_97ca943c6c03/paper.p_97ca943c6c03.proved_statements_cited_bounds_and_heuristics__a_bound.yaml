@@ -1,0 +1,33 @@
+id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__a_bound
+kind: theorem
+title: 'Theorem 5: scheme A frequencies are within delta_A of eigenvalues of H'
+statement: Let epsilon(dt) be the commutator bound on the first-order Trotter step S(dt) cited from Childs
+  et al., taken as the paper gives it. If epsilon(dt) < 2, every frequency of f_A (a frequency of the
+  sum of exponentials of Theorem 5) lies within delta_A = (2/dt) arcsin(epsilon/2) of an eigenvalue of
+  H, with epsilon = epsilon(dt).
+description: Part of paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics (error_bound),
+  split from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__a_bound
+  paper_id: p_97ca943c6c03
+  module_id: m_a1b10962495c
+  paper_title: '[Skill · Opus 5.5/high · 2026-11-23] Measurement-based one-ancilla spectroscopy of fermionic
+    chains: Pauli-gadget patterns, Trotter-echo structure and logical resources for the time-series eigenvalue
+    method of Somma et al.'
+  pages:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  part_of: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics
+  part_kind: error_bound
+tags:
+- paper
+- open
+- part
+- part:error_bound
+depends_on:
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__a_exact
+  kind: uses

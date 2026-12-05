@@ -1,0 +1,62 @@
+[
+ {
+  "n": 1,
+  "fingerprint": "5df22a8f8571cba5",
+  "files": [
+   "split.json"
+  ],
+  "rationale": "Revised split (13 parts). Blocking fixes: b_noshift now only the no-first-order-shift claim for every Hamiltonian, with the spurious dependency on shift removed; Eq. (4) midpoint peaks moved to a new part b_midpoint; b_real uses the paper's wording 'real H and \u03d5', adds same-H/same-groups hypotheses and flags the undefined \u03d5 in the reason; thm3_*, a_exact, shift now state S(dt) (first-order Trotter product), K (leading error operator), and frame/byproducts (C_q, L_v) as the compiler's; a_bound no longer inserts 'eigenphases divided by dt' and states epsilon as the cited Childs et al. commutator bound taken as given. Minor fixes: k and group count in depth, preparation caveat in live_qubits, existence reading in degenerate, prop8 scope remark moved to reason, readout names Pauli-frame correction.",
+  "passed": false,
+  "accepted": false,
+  "summary": "rejected: a split has 2 to 12 parts (use outcome no_split for a single claim)",
+  "checks": [],
+  "report": null,
+  "feedback": {
+   "node": "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics",
+   "dry_run": true,
+   "outcome": "rejected",
+   "reason": "a split has 2 to 12 parts (use outcome no_split for a single claim)"
+  },
+  "time": "2026-12-05T13:02:39Z",
+  "diagnosis_after": "proof",
+  "explanation_after": "The verifier rejected the split only because it had 13 parts and the limit is 12. I merged the two Proposition 6 parts (shift and degenerate) into one part, 'shift'. 'degenerate' depended on 'shift' and both come from the same proposition. All other parts, statements and dependencies are unchanged, and the coverage map now points the degenerate-level claim at 'shift'. I did not run the verifier on the revised file."
+ },
+ {
+  "n": 2,
+  "fingerprint": "ee41212b59868183",
+  "files": [
+   "split.json"
+  ],
+  "rationale": "Merged degenerate into shift to reach 12 parts. The merged part states both Proposition 6 claims: the leading shift dt<n|K|n> that vanishes for nondegenerate levels with real symmetric groups, and the existence reading for a symmetric split of a degenerate level with unchanged centroid. Coverage is updated to match.",
+  "diagnosis": "proof",
+  "explanation": "The verifier rejected the split only because it had 13 parts and the limit is 12. I merged the two Proposition 6 parts (shift and degenerate) into one part, 'shift'. 'degenerate' depended on 'shift' and both come from the same proposition. All other parts, statements and dependencies are unchanged, and the coverage map now points the degenerate-level claim at 'shift'. I did not run the verifier on the revised file.",
+  "suite_diff": null,
+  "passed": true,
+  "accepted": true,
+  "summary": "split: The theorem bundles claims of Theorem 3, Proposition 4, Theorem 5, Proposition 6, Theorem 7 and Proposition 8, so it is split by the paper_text. Intentionally uncovered, because they are not proved claims (the paper says so): the multi-tone leakage scaling (heuristic), the flip bound 2*sqrt(2)*p*m(k) (valid but crude), the decay law (1-2p)^{m_c(k)} (checked numerically), and the brief's remarks 'it is not a bound, and we only check its order of magnitude numerically' and 'we need only the localisation above, which is what peak assignment requires'. Proposition 8 is claimed only for one (possib",
+  "checks": [],
+  "report": null,
+  "feedback": {
+   "node": "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics",
+   "dry_run": true,
+   "outcome": "split",
+   "reason": "The theorem bundles claims of Theorem 3, Proposition 4, Theorem 5, Proposition 6, Theorem 7 and Proposition 8, so it is split by the paper_text. Intentionally uncovered, because they are not proved claims (the paper says so): the multi-tone leakage scaling (heuristic), the flip bound 2*sqrt(2)*p*m(k) (valid but crude), the decay law (1-2p)^{m_c(k)} (checked numerically), and the brief's remarks 'it is not a bound, and we only check its order of magnitude numerically' and 'we need only the localisation above, which is what peak assignment requires'. Proposition 8 is claimed only for one (possib",
+   "accepted": true,
+   "parts": [
+    "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__thm3_branch",
+    "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__thm3_readout",
+    "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__depth",
+    "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__live_qubits",
+    "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__a_exact",
+    "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__a_bound",
+    "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__shift",
+    "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__b_bound",
+    "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__b_noshift",
+    "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__b_midpoint",
+    "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__b_real",
+    "paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__prop8"
+   ]
+  },
+  "time": "2026-12-05T13:03:14Z"
+ }
+]

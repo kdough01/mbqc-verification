@@ -1,0 +1,29 @@
+id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__a_exact
+kind: theorem
+title: 'Theorem 5: f_A(k) is exactly a sum of exponentials'
+statement: For scheme A (the controlled step of source Fig. 9, U = 1, V = S(dt)^k, sample time t_k = k
+  dt), where S(dt) is the first-order Trotter step operator, the product of the exponentials of the paper's
+  Trotter groups in order, the sample f_A(k) is exactly a sum of exponentials at the eigenphases of S(dt).
+description: Part of paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics (semantic), split
+  from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__a_exact
+  paper_id: p_97ca943c6c03
+  module_id: m_a1b10962495c
+  paper_title: '[Skill · Opus 5.5/high · 2026-11-23] Measurement-based one-ancilla spectroscopy of fermionic
+    chains: Pauli-gadget patterns, Trotter-echo structure and logical resources for the time-series eigenvalue
+    method of Somma et al.'
+  pages:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  part_of: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics
+  part_kind: semantic
+tags:
+- paper
+- open
+- part
+- part:semantic

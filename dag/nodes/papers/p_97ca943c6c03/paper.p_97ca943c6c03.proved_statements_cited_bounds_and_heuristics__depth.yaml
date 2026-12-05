@@ -1,0 +1,30 @@
+id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__depth
+kind: theorem
+title: 'Proposition 4: adaptive depth bound, independent of N'
+statement: For the paper's compiled pattern with k Trotter steps, the adaptive depth D (the number of
+  rounds of the paper's round rule) satisfies D <= 1 + (number of group occurrences), and hence D <= 1
+  + 3k + D_prep, where 3 is the number of Trotter groups per step, k the number of Trotter steps and D_prep
+  the adaptive depth of the state preparation; this bound does not depend on N.
+description: Part of paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics (resource), split
+  from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__depth
+  paper_id: p_97ca943c6c03
+  module_id: m_a1b10962495c
+  paper_title: '[Skill · Opus 5.5/high · 2026-11-23] Measurement-based one-ancilla spectroscopy of fermionic
+    chains: Pauli-gadget patterns, Trotter-echo structure and logical resources for the time-series eigenvalue
+    method of Somma et al.'
+  pages:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  part_of: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics
+  part_kind: resource
+tags:
+- paper
+- open
+- part
+- part:resource

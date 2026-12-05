@@ -1,0 +1,30 @@
+id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__live_qubits
+kind: theorem
+title: 'Proposition 4: streaming holds at most n + 2 live qubits'
+statement: For the paper's compiled pattern on n system qubits plus the ancilla, executed under the streaming
+  schedule (vertices allocated and measured in compilation order), at no time are more than n + 2 qubits
+  live. (Whether the bound is stated with the preparation circuit included is not given in the supplied
+  text.)
+description: Part of paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics (resource), split
+  from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__live_qubits
+  paper_id: p_97ca943c6c03
+  module_id: m_a1b10962495c
+  paper_title: '[Skill · Opus 5.5/high · 2026-11-23] Measurement-based one-ancilla spectroscopy of fermionic
+    chains: Pauli-gadget patterns, Trotter-echo structure and logical resources for the time-series eigenvalue
+    method of Somma et al.'
+  pages:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  part_of: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics
+  part_kind: resource
+tags:
+- paper
+- open
+- part
+- part:resource

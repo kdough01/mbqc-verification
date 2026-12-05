@@ -1,0 +1,33 @@
+id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__thm3_readout
+kind: theorem
+title: 'Theorem 3: corrected ancilla readout has the circuit''s statistics'
+statement: In the setting of Theorem 3 (pattern P for circuit C, outcome records over its measured set
+  M, each with probability 2^{-|M|}, frame C_q and byproducts L_v as recorded), the ancilla X and Y readouts
+  of P, corrected by the recorded Pauli frame, have the same statistics as the ancilla X and Y measurements
+  of C.
+description: Part of paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics (semantic), split
+  from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__thm3_readout
+  paper_id: p_97ca943c6c03
+  module_id: m_a1b10962495c
+  paper_title: '[Skill · Opus 5.5/high · 2026-11-23] Measurement-based one-ancilla spectroscopy of fermionic
+    chains: Pauli-gadget patterns, Trotter-echo structure and logical resources for the time-series eigenvalue
+    method of Somma et al.'
+  pages:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  part_of: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics
+  part_kind: semantic
+tags:
+- paper
+- open
+- part
+- part:semantic
+depends_on:
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__thm3_branch
+  kind: uses

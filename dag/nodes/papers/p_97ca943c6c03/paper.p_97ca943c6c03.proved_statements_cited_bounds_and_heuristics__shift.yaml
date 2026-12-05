@@ -1,0 +1,36 @@
+id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__shift
+kind: theorem
+title: 'Proposition 6: leading Trotter shift, its vanishing for real symmetric groups, and symmetric splitting
+  of degenerate levels'
+statement: 'For the first-order Trotter step S(dt) of the paper, with K the paper''s leading Trotter error
+  operator, the leading shift of the frequency of the level |n> is dt <n|K|n>. For real symmetric Trotter
+  groups this shift vanishes for nondegenerate levels, so the error there is O(dt^2). Also for real symmetric
+  Trotter groups, a degenerate level of H may split under S(dt) symmetrically, with the level''s centroid
+  unchanged to the order of the proposition (an existence statement: there are real symmetric H and groups
+  for which this occurs).'
+description: Part of paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics (lemma), split
+  from it by the theorem splitter; the statement awaits human review.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__shift
+  paper_id: p_97ca943c6c03
+  module_id: m_a1b10962495c
+  paper_title: '[Skill · Opus 5.5/high · 2026-11-23] Measurement-based one-ancilla spectroscopy of fermionic
+    chains: Pauli-gadget patterns, Trotter-echo structure and logical resources for the time-series eigenvalue
+    method of Somma et al.'
+  pages:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  part_of: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics
+  part_kind: lemma
+tags:
+- paper
+- open
+- part
+- part:lemma
+depends_on:
+- node: paper.p_97ca943c6c03.proved_statements_cited_bounds_and_heuristics__a_exact
+  kind: uses
