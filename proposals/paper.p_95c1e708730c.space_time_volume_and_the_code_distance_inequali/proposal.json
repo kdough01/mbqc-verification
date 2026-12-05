@@ -1,0 +1,82 @@
+{
+  "node": "paper.p_95c1e708730c.space_time_volume_and_the_code_distance_inequali",
+  "outcome": "split",
+  "reason": "The theorem makes several separable claims: the graph-preparation volume (Eq. 12), the sequential consumption/distillation counts and the total worst-case volume (Eq. 14), the factory substitution n' -> 4n', the per-cell failure rate p_C read off Eq. (17), the derivation of the failure bound from the volume, the code-distance inequality (Eq. 17), the factory-selection criterion (Eq. 18), and the contents of Table I. Notes: (1) Eq. (14) multiplies l_transfer-bus by 1 while Eq. (17) multiplies it by n_per-leg^modules; each is stated exactly as the paper writes it, with no reconciliation. (2) The paper's prose says the distilled state must be 'at least as good as' a cell, while Eq. (18) is written with a strict '>'; Eq. (18) is quoted as written. (3) The statement that factory volumes are excluded because their errors are folded into p_out is carried in seq_volume. (4) Only the count and the two endpoint factories of Table I are quoted in the supplied text; the middle five rows are not given and are not invented. (5) p_C is not given a separate formula in the paper text; it is read off Eq. (17), where the per-cell failure appears as kappa (p/p_thresh)^((d+1)/2), and is stated once in cell_failure so that distance_ineq, volume_failure and factory_selection share it. (6) The paper text does not give the base of log in L_eps.",
+  "parts": [
+    {
+      "suffix": "prep_volume",
+      "title": "Graph preparation volume (Eq. 12)",
+      "statement": "Let n~_logical be the logical memory register size (number of logical qubits shared across one leg), L_prep the total number of distinct preparation measurement steps, and d the surface-code distance (each step lasts d cycles). The space-time volume of building the graph, whose bilinear pattern occupies 2 n~_logical patches for L_prep distinct preparation measurement steps each lasting d cycles, is V_G = 2 n~_logical L_prep d.",
+      "kind": "resource",
+      "depends_on": []
+    },
+    {
+      "suffix": "seq_counts",
+      "title": "Synthesis length and sequential consumption/distillation counts",
+      "statement": "Let eps be the diamond-norm synthesis precision of an arbitrary-angle rotation. Each arbitrary-angle node costs a Clifford+T chain of worst-case length L_eps = ceil(c_0 log(1/eps) + c_1), with c_0 = 0.57 and c_1 = 8.83 (mixed-fallback synthesis; log as in the paper, base unspecified). Let n^T_init be the initial T-gate count and n^{R_z}_init the initial arbitrary-angle R_z count. Let n' = min(n_T-factories, n^row_qbus) be the maximum number of simultaneous T-states served by the T-transfer bus, where n_T-factories is the number of T-factories per module and n^row_qbus = floor((ceil(n~_logical / n^modules_per-leg) + 1) / l_qbus) is the number of rows of the bilinear pattern (n~_logical the logical memory register size, n^modules_per-leg the modules per leg, l_qbus the width of the bilinear pattern). Then the sequential consumption count is N^seq_consump = ceil(n^T_init / n') + L_eps * ceil(n^{R_z}_init / n'), the T-count proxy is N^T_tot = n^{R_z}_init L_eps + n^T_init, and the sequential distillation count is N^seq_distill = ceil(N^T_tot / n').",
+      "kind": "resource",
+      "depends_on": []
+    },
+    {
+      "suffix": "seq_volume",
+      "title": "Worst-case sequential total volume (Eq. 14)",
+      "statement": "Assume worst-case sequential execution. With n~_logical, L_prep, d, V_G as in prep_volume, N^seq_consump and N^seq_distill as in seq_counts, C the factory cycles per T-state, and l_transfer-bus the logical length of the T-transfer bus, the upper bound on the full space-time volume is V^sequential_total = 2 n~_logical L_prep d + (2 n~_logical + l_transfer-bus)(N^seq_consump d + N^seq_distill C). Consumption and distillation share the memory, bus and transfer-bus area. T-factory space-time volumes are not included, because their errors are folded into p_out.",
+      "kind": "resource",
+      "depends_on": ["prep_volume", "seq_counts"]
+    },
+    {
+      "suffix": "factory_substitution",
+      "title": "Substitution n' -> 4n' for (20-to-4) second-layer factories",
+      "statement": "For factories with a (20-to-4) second layer, the sequential counts N^seq_consump and N^seq_distill of seq_counts, and hence the volume of seq_volume, are evaluated with the substitution n' -> 4n' (n' the number of simultaneous T-states served, as in seq_counts).",
+      "kind": "resource",
+      "depends_on": ["seq_counts"]
+    },
+    {
+      "suffix": "cell_failure",
+      "title": "Per-cell logical failure rate p_C",
+      "statement": "Let p be the physical error rate (homogeneous for all operations; p = 10^-3 in the paper), p_thresh the threshold of the surface code, kappa a fixed constant scaling prefactor, and d the surface-code distance. The logical failure rate p_C of one cell (one cycle of one patch) is p_C = kappa (p/p_thresh)^((d+1)/2), the quantity that multiplies d in Eq. (17); the paper's p_logical per d-cycle cell is p_logical ~ p_C d for p_C << 1.",
+      "kind": "lemma",
+      "depends_on": []
+    },
+    {
+      "suffix": "volume_failure",
+      "title": "Algorithm failure bound from the volume",
+      "statement": "Let p_algo-fail be the user error budget for the whole circuit, V the space-time volume (number of cells), and p_logical the logical failure probability per cell. Then p_algo-fail > 1 - (1 - p_logical)^V, and, with p_C the per-cell logical failure rate of cell_failure and for p_C << 1, p_logical ~ p_C d.",
+      "kind": "lemma",
+      "depends_on": ["cell_failure"]
+    },
+    {
+      "suffix": "distance_ineq",
+      "title": "Code-distance inequality (Eq. 17) and minimal distance",
+      "statement": "Let J_1 = log(1 - p_algo-fail) (a negative number), p, p_thresh, kappa and p_C = kappa (p/p_thresh)^((d+1)/2) as in cell_failure, n_per-leg^modules the number of modules per leg, and n~_logical, L_prep, l_transfer-bus, N^seq_consump, N^seq_distill, C as in seq_volume, all used as defined there. Eq. (17) is the inequality kappa d (p/p_thresh)^((d+1)/2) ( 2 n~_logical L_prep d + (2 n~_logical + n_per-leg^modules l_transfer-bus)(N^seq_consump d + N^seq_distill C) ) < -J_1, i.e. p_C d times the bracketed volume stays below the error budget. The bracket is Eq. (17)'s own volume expression: its coefficient on l_transfer-bus is n_per-leg^modules, not the coefficient 1 of V^sequential_total in seq_volume, so it is not identical to that quantity. Eq. (17) is the paper's approximate form (it follows from the bound of volume_failure with p_logical ~ p_C d) and is taken as written. The minimum code distance required is the smallest integer d that satisfies Eq. (17).",
+      "kind": "error_bound",
+      "depends_on": ["seq_volume", "volume_failure", "cell_failure"]
+    },
+    {
+      "suffix": "factory_table",
+      "title": "T-factory lookup table (Table I)",
+      "statement": "Table I is a lookup table of seven Litinski-style T-factories matching the superconducting architecture with physical error rate p = 10^-3, each with output error p_out, physical qubits Q and cycles C. Only the count and the two endpoint rows are asserted: it starts with the (15-to-1)_{17,7,7} factory with p_out = 4.5e-8, 4620 qubits and 42.6 cycles, and ends with a two-level factory with p_out = 9.0e-23, 133,842 qubits and 157.5 cycles. The remaining five rows are not stated.",
+      "kind": "lemma",
+      "depends_on": []
+    },
+    {
+      "suffix": "factory_selection",
+      "title": "Precision and factory selection (Eq. 18)",
+      "statement": "The distillation output must be at least as good as a unit cell in the space-time volume. Let d be the code distance, p_C = kappa (p/p_thresh)^((d+1)/2) the per-cell failure rate of cell_failure, and p_logical = 1 - (1 - p_C)^d. Nested loops (i) set the synthesis error eps below the tock failure rate, eps < p_logical, and (ii) pick the smallest-C factory in Table I (factory cycles C, output error p_out), taking the table in its order, whose output satisfies p_logical = 1 - (1 - p_C)^d > p_out (Eq. 18, strict inequality as written, although the prose says 'at least as good as'); if it does not hold, the next factory in the table is tried.",
+      "kind": "error_bound",
+      "depends_on": ["factory_table", "cell_failure"]
+    }
+  ],
+  "coverage": [
+    {"claim": "Graph preparation volume V_G = 2 n~_logical L_prep d (Eq. 12)", "part": "prep_volume"},
+    {"claim": "Arbitrary-angle node cost L_eps = ceil(c_0 log(1/eps)+c_1), c_0=0.57, c_1=8.83; N^seq_consump, N^seq_distill, N^T_tot", "part": "seq_counts"},
+    {"claim": "Worst-case sequential upper bound on the full space-time volume (Eq. 14); factory volumes excluded", "part": "seq_volume"},
+    {"claim": "For (20-to-4) second-layer factories n' -> 4n'", "part": "factory_substitution"},
+    {"claim": "p_logical ~ p_C d with p_C = kappa (p/p_thresh)^((d+1)/2) (per-cell failure appearing in Eq. 17)", "part": "cell_failure"},
+    {"claim": "Follows from p_algo-fail > 1-(1-p_logical)^V and p_logical ~ p_C d", "part": "volume_failure"},
+    {"claim": "Inequality Eq. (17) with J_1 = log(1-p_algo-fail)", "part": "distance_ineq"},
+    {"claim": "The minimum code distance required is the smallest integer d that satisfies eq. (17)", "part": "distance_ineq"},
+    {"claim": "Distillation output must be at least as good as a unit cell: p_logical = 1-(1-p_C)^d > p_out (Eq. 18); eps < p_logical; smallest-C factory", "part": "factory_selection"},
+    {"claim": "T-factory Lookup Table: Litinski's T-factories at p = 10^-3 (Table I, seven factories)", "part": "factory_table"}
+  ]
+}
