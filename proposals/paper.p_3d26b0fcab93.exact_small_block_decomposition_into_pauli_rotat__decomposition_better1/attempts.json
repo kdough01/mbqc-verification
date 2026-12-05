@@ -1,0 +1,100 @@
+[
+ {
+  "n": 1,
+  "fingerprint": "277636c6595e0305",
+  "files": [
+   "bound.json",
+   "checks.py"
+  ],
+  "rationale": "Improved bound: pairs at Hamming distance h need only 2(h-1) Gray-path swaps instead of 2(k-1). Sum of Hamming distances over all pairs is k*4^(k-1), giving N_k = 2^k*P + 2(2^k-1)(k*4^(k-1)-P) + 2^k - 1 with P = 2^(k-1)(2^k-1). Equal at k=1 (3), strictly better for k>=2 (k=2: 39 vs 57). Same unitary up to global phase; swaps are exact permutations. Not executed (tools disabled); checked by hand arithmetic only.",
+  "passed": true,
+  "accepted": true,
+  "summary": "improved: A pair of basis states at Hamming distance h needs only 2(h-1) Gray-path swaps, not 2(k-1); summing h over all pairs gives k*4^(k-1). | bound_holds pass; bound_improves pass",
+  "checks": [
+   {
+    "name": "bound_holds",
+    "test": "bound/holds",
+    "kind": "bound",
+    "outcome": "pass",
+    "grants": "bounded",
+    "summary": "quantity \u2264 bound at all 8 points of k in [1, 8]; tightest at {'k': 1}: 3 vs 3",
+    "origin": "verifier"
+   },
+   {
+    "name": "bound_improves",
+    "test": "bound/improves",
+    "kind": "bound",
+    "outcome": "pass",
+    "grants": "bounded",
+    "summary": "better at 7 of 8 points, never worse; overall gain 53.1%; largest at {'k': 6}: 649215 vs 1399167",
+    "origin": "verifier"
+   }
+  ],
+  "report": {
+   "verdict": "proved",
+   "reason": "bounded by bound_holds, bound_improves",
+   "tool": "bound/holds",
+   "delta": null,
+   "witness": null,
+   "violation_margin": null,
+   "minimized_counterexample": null,
+   "faithfulness": "unreviewed"
+  },
+  "feedback": {
+   "node": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better1",
+   "dry_run": true,
+   "kind": "improve",
+   "outcome": "improved",
+   "reason": "A pair of basis states at Hamming distance h needs only 2(h-1) Gray-path swaps, not 2(k-1); summing h over all pairs gives k*4^(k-1).",
+   "accepted": true,
+   "target": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better2",
+   "checks": [
+    {
+     "name": "bound_holds",
+     "test": "bound/holds",
+     "kind": "bound",
+     "outcome": "pass",
+     "grants": "bounded",
+     "summary": "quantity \u2264 bound at all 8 points of k in [1, 8]; tightest at {'k': 1}: 3 vs 3",
+     "origin": "verifier"
+    },
+    {
+     "name": "bound_improves",
+     "test": "bound/improves",
+     "kind": "bound",
+     "outcome": "pass",
+     "grants": "bounded",
+     "summary": "better at 7 of 8 points, never worse; overall gain 53.1%; largest at {'k': 6}: 649215 vs 1399167",
+     "origin": "verifier"
+    }
+   ],
+   "bound": {
+    "quantity": "number of Pauli rotations R_P(a) (weight at most k) in the QR / Gray-path decomposition of a k-qubit unitary",
+    "unit": "Pauli rotations",
+    "direction": "upper",
+    "expression": "N_k = 2^k * P + 2 (2^k - 1) (k 4^(k-1) - P) + 2^k - 1, with P = 2^(k-1) (2^k - 1)",
+    "domain": {
+     "k": {
+      "range": [
+       1,
+       8
+      ]
+     }
+    },
+    "source": "Sharper analysis of the same QR / Gray-path construction. Changed: a two-level factor on basis states a,b at Hamming distance h is conjugated by only 2(h-1) generalized controlled-X swaps (move a along a shortest bit-flip path to a neighbour of b, apply controlled Rz and controlled Ry on the last differing bit, undo the swaps), instead of the worst case 2(k-1) for every pair. Each swap is the exact permutation exchanging two path states, so the conjugation by a permutation P gives P^dagger G P = G acting on (a,b) exactly; b is never on the shortest path so it is untouched. Each bit differs in 4^(k-1) of the pairs, so the sum of Hamming distances over all D(D-1)/2 pairs is k*4^(k-1). Swap words (2^k-1 each), controlled Rz/Ry words (2^k per factor) and the 2^k-1 Z-word diagonal remainder are unchanged. Equal to the current bound at k=1, strictly smaller for k>=2.",
+    "construction": "QR elimination by D(D-1)/2 two-level SU(2) Givens factors on pairs (a,b); factor for a pair at Hamming distance h is conjugated by 2(h-1) Gray-path controlled-X swaps (2^k-1 words each) around a controlled Rz and controlled Ry (2^(k-1) words each); the remaining diagonal unitary uses 2^k-1 Z-words.",
+    "quantity_fn": "quantity",
+    "bound_fn": "bound",
+    "root": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition",
+    "improves": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better1",
+    "gain": 0.531423
+   },
+   "variant_of": "paper.p_3d26b0fcab93.exact_small_block_decomposition_into_pauli_rotat__decomposition_better1",
+   "title": "Exact decomposition of a k-qubit unitary into at most M_k Pauli rotations: improved bound 1: improved bound 2",
+   "statement": "Every k-qubit unitary admits an exact decomposition, up to global phase, into at most 2^k*P + 2(2^k-1)(k*4^(k-1)-P) + 2^k - 1 Pauli rotations of weight at most k, where P = 2^(k-1)(2^k-1); this equals the previous bound at k=1 and is strictly smaller for every k>=2 (k=2: 39 vs 57).",
+   "relative_gap": 0.0,
+   "gain": 0.531423
+  },
+  "time": "2026-12-05T08:24:13Z"
+ }
+]
