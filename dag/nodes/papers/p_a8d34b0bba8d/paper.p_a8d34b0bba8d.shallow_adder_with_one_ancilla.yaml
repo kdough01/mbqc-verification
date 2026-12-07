@@ -1,0 +1,24 @@
+id: paper.p_a8d34b0bba8d.shallow_adder_with_one_ancilla
+kind: theorem
+title: Shallow adder with one ancilla
+statement: 'the circuit in Figure 7 has T-depth of 3n + 2, T-count of 12n −5, CNOT-depth of 8n + 2 and
+  CNOT-count of 16n −10
+
+
+  In total, a CNOT-depth of 13n −3, CNOT-count of 17n −10, T-depth of 6n −3 and T-count of 14n −7 are
+  exepected.'
+description: From "Optimizing T and CNOT Gates in Quantum Ripple-Carry Adders and Comparators", pages
+  8, 9 on the review site. Added by `dagtool pull-papers`; it stays open until depends_on edges and checks
+  are added.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_a8d34b0bba8d.shallow_adder_with_one_ancilla
+  paper_id: p_a8d34b0bba8d
+  module_id: m_1b94c1f75a11
+  paper_title: Optimizing T and CNOT Gates in Quantum Ripple-Carry Adders and Comparators
+  pages:
+  - 8
+  - 9
+tags:
+- paper
+- open

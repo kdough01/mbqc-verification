@@ -1,0 +1,22 @@
+id: paper.p_ed382fc6b0e6.path_strings_form_a_code_with_girth_like_distanc
+kind: theorem
+title: Path strings form a code with girth-like distance
+statement: 'The Hamming distance between the strings of two distinct s–t paths is at least g(G), with
+  equality for some pair.
+
+
+  Without parallel arcs g(G) ≥3.'
+description: From "On Multi-Constrained Path Finding utilizing Grover Search and Decoded Quantum Interferometry",
+  pages 3 on the review site. Added by `dagtool pull-papers`; it stays open until depends_on edges and
+  checks are added.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_ed382fc6b0e6.path_strings_form_a_code_with_girth_like_distanc
+  paper_id: p_ed382fc6b0e6
+  module_id: m_ec429131d579
+  paper_title: On Multi-Constrained Path Finding utilizing Grover Search and Decoded Quantum Interferometry
+  pages:
+  - 3
+tags:
+- paper
+- open

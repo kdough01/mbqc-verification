@@ -1,0 +1,23 @@
+id: paper.p_ed382fc6b0e6.dqi_state_level_simulation_on_opi_fabrics
+kind: theorem
+title: DQI state-level simulation on OPI fabrics
+statement: 'Classical hardness of OPI at these parameters is open; the advantage is evidence, not a theorem.
+
+
+  Brute force beats both everywhere.'
+description: From "On Multi-Constrained Path Finding utilizing Grover Search and Decoded Quantum Interferometry",
+  pages 7, 8, 9 on the review site. Added by `dagtool pull-papers`; it stays open until depends_on edges
+  and checks are added.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_ed382fc6b0e6.dqi_state_level_simulation_on_opi_fabrics
+  paper_id: p_ed382fc6b0e6
+  module_id: m_a08857ae588e
+  paper_title: On Multi-Constrained Path Finding utilizing Grover Search and Decoded Quantum Interferometry
+  pages:
+  - 7
+  - 8
+  - 9
+tags:
+- paper
+- open

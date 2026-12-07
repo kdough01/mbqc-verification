@@ -1,0 +1,18 @@
+id: paper.p_ed382fc6b0e6.success_probability_and_number_of_rounds
+kind: theorem
+title: Success probability and number of rounds
+statement: on I2 one round gives 0.784 and three give 0.994
+description: From "On Multi-Constrained Path Finding utilizing Grover Search and Decoded Quantum Interferometry",
+  pages 4 on the review site. Added by `dagtool pull-papers`; it stays open until depends_on edges and
+  checks are added.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_ed382fc6b0e6.success_probability_and_number_of_rounds
+  paper_id: p_ed382fc6b0e6
+  module_id: m_91a61bb3cc74
+  paper_title: On Multi-Constrained Path Finding utilizing Grover Search and Decoded Quantum Interferometry
+  pages:
+  - 4
+tags:
+- paper
+- open

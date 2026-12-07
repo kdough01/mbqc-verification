@@ -1,0 +1,23 @@
+id: paper.p_a8d34b0bba8d.optimized_comparators
+kind: theorem
+title: Optimized comparators
+statement: 'T-depth of 4n −1, T-count of 10n −3, CNOT-depth of 8n + 5 and CNOT-count of 14n −6
+
+
+  T-depth of 4n −3, T-count of 10n −3, CNOT-depth of 10n −6 and CNOT-count of 14n −9'
+description: From "Optimizing T and CNOT Gates in Quantum Ripple-Carry Adders and Comparators", pages
+  6, 12, 13 on the review site. Added by `dagtool pull-papers`; it stays open until depends_on edges and
+  checks are added.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_a8d34b0bba8d.optimized_comparators
+  paper_id: p_a8d34b0bba8d
+  module_id: m_8b00cdbae3c7
+  paper_title: Optimizing T and CNOT Gates in Quantum Ripple-Carry Adders and Comparators
+  pages:
+  - 6
+  - 12
+  - 13
+tags:
+- paper
+- open

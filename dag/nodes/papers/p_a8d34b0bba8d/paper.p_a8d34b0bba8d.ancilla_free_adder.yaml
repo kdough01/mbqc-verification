@@ -1,0 +1,19 @@
+id: paper.p_a8d34b0bba8d.ancilla_free_adder
+kind: theorem
+title: Ancilla-free adder
+statement: T-depth of 3n + 2, T-count of 12n −5, CNOT-depth of 10n −3 and CNOT-count of 16n −12
+description: From "Optimizing T and CNOT Gates in Quantum Ripple-Carry Adders and Comparators", pages
+  5, 11 on the review site. Added by `dagtool pull-papers`; it stays open until depends_on edges and checks
+  are added.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_a8d34b0bba8d.ancilla_free_adder
+  paper_id: p_a8d34b0bba8d
+  module_id: m_7dfabbcbb1c5
+  paper_title: Optimizing T and CNOT Gates in Quantum Ripple-Carry Adders and Comparators
+  pages:
+  - 5
+  - 11
+tags:
+- paper
+- open

@@ -1,0 +1,26 @@
+id: paper.p_ed382fc6b0e6.oracle_design_and_logical_gate_counts
+kind: theorem
+title: Oracle design and logical gate counts
+statement: '2|E| X i (bi −1) + 2 X i bi + 2K −1
+
+
+  No error-correction overhead is included.
+
+
+  4 × 9 310 20 4,669 441,968 36,432 18,754'
+description: From "On Multi-Constrained Path Finding utilizing Grover Search and Decoded Quantum Interferometry",
+  pages 3, 4, 8 on the review site. Added by `dagtool pull-papers`; it stays open until depends_on edges
+  and checks are added.
+paper:
+  server: https://genesis-thrust2-review.northcentralus.cloudapp.azure.com
+  theorem_id: paper.p_ed382fc6b0e6.oracle_design_and_logical_gate_counts
+  paper_id: p_ed382fc6b0e6
+  module_id: m_b00fb2e3d1b2
+  paper_title: On Multi-Constrained Path Finding utilizing Grover Search and Decoded Quantum Interferometry
+  pages:
+  - 3
+  - 4
+  - 8
+tags:
+- paper
+- open
