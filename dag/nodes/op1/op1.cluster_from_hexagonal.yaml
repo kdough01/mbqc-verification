@@ -1,0 +1,74 @@
+id: op1.cluster_from_hexagonal
+kind: theorem
+title: 'OP1 deliverable: the a × b cluster state from a convex hexagonal patch of at most 4ab sites'
+statement: |
+  For all natural numbers a and b there is a hole-free convex patch of the hexagonal lattice with at most 4ab sites, and a sequence of local complementations and Pauli-Z measurements on its graph state (hence Pauli X, Y and Z measurements), each on a site not yet measured, that leaves exactly the a × b square-lattice cluster state on ab output sites, every other site measured out, up to local Cliffords and Pauli corrections.
+
+  The challenge below is frozen; the solution (formal/MBQCDiscoveries) fills in cost, protocol and out, with cost a b = 4 * a * b.
+
+  Lean (formal/MBQCChallenges/Universality/ClusterFromHexagonal.lean):
+
+  namespace GraphState.ClusterFromHexagonal
+
+  /-- Claimed number of sites of the patch for the `a × b` cluster state. -/
+  def cost (a b : ℕ) : ℕ := sorry
+
+  /-- The protocol for the `a × b` cluster state. -/
+  def protocol (a b : ℕ) : PatchProtocol := sorry
+
+  /-- The site holding each vertex `r * b + c` of the target. -/
+  def out (a b : ℕ) : ℕ → Site := sorry
+
+  /-- The patch is convex: it contains every lattice site in its convex hull. -/
+  theorem convex (a b : ℕ) : ConvexPatch hexagonal (protocol a b).patch := by sorry
+
+  /-- The patch has at most `cost a b` sites. -/
+  theorem size (a b : ℕ) : (protocol a b).patch.card ≤ cost a b := by sorry
+
+  /-- The protocol is valid and leaves exactly the `a × b` square-lattice cluster state. -/
+  theorem correctness (a b : ℕ) : (protocol a b).Produces hexagonal (a * b) (grid a b) (out a b) := by sorry
+description: |
+  Four sites per output qubit. The published count is 16 per qubit in the bulk (Van den Nest, Dür, Miyake, Briegel, NJP 9, 204 (2007), Thm 11 and Sec. 7, p. 32, from eight hexagons per unit square); the strongest baseline the team assembled from published rules is 6 per qubit (Wei, Affleck, Raussendorf, PRA 86, 032328 (2012), Sec. V.A, rule 37c, with Z-deletion of a third of the lattice). Construction: a skewed parallelogram patch (−3 ≤ 3i + s ≤ 6a − 5, 0 ≤ i + 2j + s ≤ 2b − 1) in 4-site cells (one output, one Y, one X, one Z measurement), swept row by row (formal/MBQCDiscoveries/Universality/ClusterFromHexagonal/Solution/HexPatch.lean).
+
+  What the Lean proves: `size` bounds the patch by `cost a b`, a hole the solution fills; the check's fact `cost a b = 4 * a * b` (by rfl) is what makes the bound 4ab. The proof gives at most 4ab sites; the package's write-ups say exactly 4ab for a, b ≥ 1, which the Lean statement does not claim. No lower bound is claimed.
+
+  Source: doe-genesis-ai-quantum commit fb9e897, thrusts/2-theorem-transfer/formal-lean/OP1_Core_Theorem_Hexagonal_4ab (review checklist, baselines and fairness notes, 21-source literature audit, stabilizer-tableau cross-checks).
+code:
+- formal/MBQCChallenges.lean
+- formal/MBQCChallenges/ChallengeJsons/Universality/ClusterFromHexagonal.json
+- formal/MBQCChallenges/Universality/ClusterFromHexagonal.lean
+- formal/MBQCDiscoveries/Universality/ClusterFromHexagonal.lean
+- formal/MBQCDiscoveries/Universality/ClusterFromHexagonal/Solution/HexChain.lean
+- formal/MBQCDiscoveries/Universality/ClusterFromHexagonal/Solution/HexFinal.lean
+- formal/MBQCDiscoveries/Universality/ClusterFromHexagonal/Solution/HexGraph.lean
+- formal/MBQCDiscoveries/Universality/ClusterFromHexagonal/Solution/HexPatch.lean
+- formal/MBQCDiscoveries/Universality/ClusterFromHexagonal/Solution/HexStep.lean
+- formal/MBQCDiscoveries/Universality/ClusterFromHexagonal/Solution/HexSweep.lean
+- formal/MBQCSpec.lean
+- formal/MBQCSpec/GraphState.lean
+- formal/MBQCSpec/LatticePatch.lean
+- formal/lake-manifest.json
+- formal/lakefile.toml
+- formal/lean-toolchain
+depends_on:
+- node: def.op1.convex_patch
+  kind: uses
+- node: def.op1.patch_protocol
+  kind: uses
+- node: def.op1.square_grid
+  kind: uses
+checks:
+- test: lean/comparator
+  params:
+    config: MBQCChallenges/ChallengeJsons/Universality/ClusterFromHexagonal.json
+    facts:
+    - '∀ a b : ℕ, GraphState.ClusterFromHexagonal.cost a b = 4 * a * b'
+tags:
+- op1
+- formal
+- deliverable
+- universality
+- hexagonal
+- graph-state
+notes: |
+  Human review: HUMAN_REVIEW_CHECKLIST.md items 2.5 and 3.1–3.2 of the OP1 package (is the statement physically faithful, and is any hole-free convex patch a fair comparison with the published 16). The definitions it rests on are reviewed on their own nodes.

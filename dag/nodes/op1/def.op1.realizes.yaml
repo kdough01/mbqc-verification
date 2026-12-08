@@ -1,0 +1,28 @@
+id: def.op1.realizes
+kind: definition
+title: A graph realizes a target graph on its output qubits
+statement: |
+  G realizes the target graph T on n vertices at output qubits out 0, …, out (n−1) when the outputs are distinct, they are exactly the qubits still present (every other qubit has been measured out), and G's adjacency between outputs equals T's.
+
+  Lean (formal/MBQCSpec/GraphState.lean):
+
+  /-- `G` holds the target graph `T` on vertices `0, …, n - 1`, with logical vertex `i` located at qubit `out i`:
+  the output labels are distinct, `G.alive` consists of `out 0, …, out (n - 1)` (all other sites measured out),
+  and the adjacency on `G` matches `T` identically. -/
+  def Realizes (G : Graph) (n : ℕ) (T : ℕ → ℕ → Bool) (out : ℕ → ℕ) : Prop :=
+    (∀ i < n, ∀ j < n, out i = out j → i = j) ∧ G.alive = (Finset.range n).image out ∧
+      ∀ i < n, ∀ j < n, G.adj (out i) (out j) = T i j
+description: |
+  Lean: GraphState.Realizes. Exact graph equality on the outputs; the state is then |T⟩ up to local Cliffords and Pauli corrections.
+code:
+- formal/MBQCSpec/GraphState.lean
+depends_on:
+- node: def.op1.graph_rules
+  kind: uses
+tags:
+- op1
+- formal
+- graph-state
+- trusted-definition
+notes: |
+  Human review: HUMAN_REVIEW_CHECKLIST.md item 1.4 of the OP1 package (doe-genesis-ai-quantum, thrusts/2-theorem-transfer/formal-lean/OP1_Core_Theorem_Hexagonal_4ab). Record it with the review workflow on this node.

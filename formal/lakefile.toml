@@ -1,0 +1,31 @@
+name = "formal-mbqc"
+version = "0.1.0"
+defaultTargets = ["MBQCSpec", "MBQCChallenges"]
+
+# Google DeepMind's formal quantum computation library (Apache-2.0), pinned.
+# Brings Mathlib4 and Physlib (QuantumInfo) at pinned v4.35.0 versions.
+[[require]]
+name = "formal-quantum-computation"
+git = "https://github.com/google-deepmind/formal-quantum-computation"
+rev = "489edc7039aa4cdded53724b39ea90e33d2c88b4"
+
+[[lean_lib]]
+name = "MBQCSpec"
+[lean_lib.leanOptions]
+autoImplicit = false
+
+# Frozen problem specifications with `sorry` placeholders, mirroring QuantumComputationSpecs.
+[[lean_lib]]
+name = "MBQCChallenges"
+[lean_lib.leanOptions]
+autoImplicit = false
+warn.sorry = false
+
+# Verified solutions and proofs, one module per challenge, checked against `MBQCChallenges`
+# via `lake comparator` (configs in `MBQCChallenges/ChallengeJsons/`), mirroring QuantumComputationDiscoveries.
+[[lean_lib]]
+name = "MBQCDiscoveries"
+globs = ["MBQCDiscoveries.+"]
+[lean_lib.leanOptions]
+autoImplicit = true
+warn.sorry = false

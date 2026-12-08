@@ -45,7 +45,7 @@ runs:
       uses: actions/cache@v4
       with:
         path: ~/.elan
-        key: elan-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain') }}
+        key: elan-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'formal/lean-toolchain') }}
 
     - name: Install elan
       if: inputs.lean == 'true'
@@ -95,4 +95,50 @@ runs:
       if: inputs.lean == 'true'
       shell: bash
       working-directory: lean
+      run: lake build
+
+    # formal/: a second Lake project on a newer toolchain (Lean 4.35, Mathlib, Physlib, DeepMind's comparator) for
+    # lean/comparator. Its Mathlib build is a second copy of several GB, so make room first.
+    - name: Make room for formal/'s Mathlib
+      if: inputs.lean == 'true' && hashFiles('formal/lakefile.toml') != '' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+        df -h / | tail -1
+
+    - name: Cache formal/'s Lean packages
+      if: inputs.lean == 'true' && hashFiles('formal/lakefile.toml') != ''
+      uses: actions/cache@v4
+      with:
+        path: formal/.lake/packages
+        key: formal-packages-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lake-manifest.json') }}
+
+    - name: Fetch Mathlib's prebuilt build for formal/
+      if: inputs.lean == 'true' && hashFiles('formal/lakefile.toml') != ''
+      shell: bash
+      working-directory: formal
+      run: |
+        for attempt in 1 2 3 4; do
+          if lake exe cache get; then exit 0; fi
+          echo "::warning::lake exe cache get failed in formal/ (attempt $attempt of 4); retrying"
+          rm -f ~/.cache/mathlib/leantar*
+          sleep $((attempt * 20))
+        done
+        echo "::error::could not fetch Mathlib's prebuilt build for formal/ after 4 attempts"
+        exit 1
+
+    - name: Cache formal/'s build
+      if: inputs.lean == 'true' && hashFiles('formal/lakefile.toml') != ''
+      uses: actions/cache@v4
+      with:
+        path: |
+          formal/.lake
+          !formal/.lake/packages
+        key: formal-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lake-manifest.json', 'formal/lakefile.toml', 'formal/**/*.lean') }}
+        restore-keys: formal-${{ runner.os }}-
+
+    - name: Build formal/ (specs and frozen statements; lean/comparator builds the solutions)
+      if: inputs.lean == 'true' && hashFiles('formal/lakefile.toml') != ''
+      shell: bash
+      working-directory: formal
       run: lake build

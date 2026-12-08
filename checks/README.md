@@ -81,7 +81,7 @@ a row in `checks/_kinds.py` (its question and ceiling) and a README in its folde
 | [mutation](mutation/README.md) | faithfulness | tested | Perturbed statements are rejected | [`scaling_coefficients`](mutation/scaling_coefficients.py) |
 | [nonvacuity](nonvacuity/README.md) | faithfulness | tested | The hypotheses are jointly satisfiable (witness) | [`witness`](nonvacuity/witness.py) |
 | [equivalence](equivalence/README.md) | faithfulness | tested | Independent formalizations are provably equivalent | [`iff_proof`](equivalence/iff_proof.py), [`implies_original`](equivalence/implies_original.py) |
-| [lean](lean/README.md) | truth | proved | Lean proof; #print axioms lists only standard axioms and declared assumptions | [`disproof`](lean/disproof.py), [`proof`](lean/proof.py) |
+| [lean](lean/README.md) | truth | proved | Lean proof; #print axioms lists only standard axioms and declared assumptions | [`comparator`](lean/comparator.py), [`disproof`](lean/disproof.py), [`proof`](lean/proof.py) |
 | [lean_proof](lean_proof/README.md) | truth | proved | Another Lean proof of the same statement, written separately: identical statement, a different proof term, no access to the other proofs | [`independent_proof`](lean_proof/independent_proof.py) |
 | [finite](finite/README.md) | truth | bounded | Exhaustive check on a stated finite domain | [`exhaustive`](finite/exhaustive.py) |
 | [symbolic](symbolic/README.md) | truth | empirical | Computer-algebra certificate (sympy); proved only once Lean checks it | [`slide_positivity`](symbolic/slide_positivity.py) |

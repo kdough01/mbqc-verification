@@ -1,0 +1,24 @@
+id: def.op1.square_grid
+kind: definition
+title: The a × b square-lattice cluster state
+statement: |
+  The target grid a b is the a × b square lattice: vertex (r, c) is numbered r·b + c, and two vertices are adjacent when they are horizontal or vertical nearest neighbours.
+
+  Lean (formal/MBQCSpec/GraphState.lean):
+
+  /-- Target `a × b` 2D square-lattice cluster state (`_rows = a`, `cols = b`), with vertex `(r, c)` indexed as
+  `r * cols + c` (`0 ≤ r < a`, `0 ≤ c < b`) and nearest-neighbour horizontal and vertical grid edges. -/
+  def grid (_rows cols : ℕ) (i j : ℕ) : Bool :=
+    (i / cols == j / cols && (i % cols + 1 == j % cols || j % cols + 1 == i % cols)) ||
+    (i % cols == j % cols && (i / cols + 1 == j / cols || j / cols + 1 == i / cols))
+description: |
+  Lean: GraphState.grid. The universal resource the conversion must produce (Raussendorf–Briegel cluster state).
+code:
+- formal/MBQCSpec/GraphState.lean
+tags:
+- op1
+- formal
+- graph-state
+- trusted-definition
+notes: |
+  Human review: HUMAN_REVIEW_CHECKLIST.md item 1.5 of the OP1 package (doe-genesis-ai-quantum, thrusts/2-theorem-transfer/formal-lean/OP1_Core_Theorem_Hexagonal_4ab). Record it with the review workflow on this node.

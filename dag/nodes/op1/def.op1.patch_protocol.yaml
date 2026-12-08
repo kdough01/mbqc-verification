@@ -1,0 +1,48 @@
+id: def.op1.patch_protocol
+kind: definition
+title: A conversion protocol on a lattice patch and what it produces
+statement: |
+  A protocol is a finite patch and a list of operations, each a local complementation or a Pauli-Z measurement of a site. Run from the patch's graph state, every operation must act on a site still present (otherwise the run fails). The protocol produces target T on n vertices at output sites out when every patch site is a lattice site and the run ends in a graph that realizes T at those outputs.
+
+  Lean (formal/MBQCSpec/LatticePatch.lean):
+
+  /-- Allowed local operations on the patch: local complementation (`lc`) and Pauli-Z vertex measurement (`measureZ`). -/
+  inductive POp
+    | lc (p : Site)
+    | measureZ (p : Site)
+
+  /-- Single protocol step; returns `none` if the targeted site is absent or already measured. -/
+  def POp.step : POp → Graph → Option Graph
+    | .lc p, G => if name p ∈ G.alive then some (GraphState.lc (name p) G) else none
+    | .measureZ p, G => if name p ∈ G.alive then some (remove (name p) G) else none
+
+  /-- A conversion protocol: finite initial patch `patch` and ordered sequence of operations `ops`. -/
+  structure PatchProtocol where
+    patch : Finset Site
+    ops : List POp
+
+  /-- Result of executing `P.ops` sequentially on `source L P.patch`, or `none` if any step is invalid. -/
+  def PatchProtocol.run (L : Lattice) (P : PatchProtocol) : Option Graph :=
+    P.ops.foldlM (fun G op => op.step G) (source L P.patch)
+
+  /-- Exact correctness predicate: all patch sites belong to `L`, every operation in `P.ops` succeeds on a live site,
+  all non-output sites are measured out, and the unmeasured output sites realize target graph `T` on `n` vertices. -/
+  def PatchProtocol.Produces (P : PatchProtocol) (L : Lattice) (n : ℕ) (T : ℕ → ℕ → Bool) (out : ℕ → Site) :
+      Prop :=
+    (∀ p ∈ P.patch, L.site p = true) ∧ ∃ G, P.run L = some G ∧ Realizes G n T (name ∘ out)
+description: |
+  Lean: GraphState.POp, GraphState.POp.step, GraphState.PatchProtocol, GraphState.PatchProtocol.run, GraphState.PatchProtocol.Produces.
+code:
+- formal/MBQCSpec/LatticePatch.lean
+depends_on:
+- node: def.op1.hexagonal_lattice
+  kind: uses
+- node: def.op1.realizes
+  kind: uses
+tags:
+- op1
+- formal
+- graph-state
+- trusted-definition
+notes: |
+  Human review: HUMAN_REVIEW_CHECKLIST.md item 2.4 of the OP1 package (doe-genesis-ai-quantum, thrusts/2-theorem-transfer/formal-lean/OP1_Core_Theorem_Hexagonal_4ab). Record it with the review workflow on this node.

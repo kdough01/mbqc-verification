@@ -13,6 +13,7 @@ dag/build/
 
 # Lean build output
 lean/.lake/
+formal/.lake/
 
 # experiments/rre build environment (environment.sh)
 .rre/
