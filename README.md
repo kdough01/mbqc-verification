@@ -109,6 +109,8 @@ Other commands: `dagtool show <id>`, `dagtool queue`, `dagtool render`, `dagtool
 
 ## Papers from the Thrust 2 review site
 
+> **Paused for the first iteration.** The `papers` and `proposals` workflows described below are parked on the `agentic-loop` branch: the repository currently pulls no new theorems from the site and gates no proposals. The paper nodes already in `dag/nodes/papers/` stay and are still checked; the review site shows only the `op1` area (`MODULUS_DAG_AREAS`). To resume, restore `.github/workflows/papers.yml` and `.github/workflows/proposals.yml` from `agentic-loop`.
+
 The team's review site ([genesis-thrust2-review.northcentralus.cloudapp.azure.com](https://genesis-thrust2-review.northcentralus.cloudapp.azure.com), code in
 `doe-genesis-ai-quantum/thrusts/2-theorem-transfer/review-site`) splits each uploaded paper into modules. Every theorem
 module becomes a DAG theorem, and the site's **Theorem DAG** tab shows this DAG.
