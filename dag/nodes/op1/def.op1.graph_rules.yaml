@@ -1,0 +1,34 @@
+id: def.op1.graph_rules
+kind: definition
+title: 'Graph states up to Pauli corrections: graph, local complementation, Pauli-Z removal'
+statement: |
+  A stabilizer graph state |G⟩ is recorded by its graph G (the qubits still present and their adjacency), up to single-qubit Pauli corrections from earlier outcomes. Local complementation at v toggles the edge between every two distinct neighbours of v (a free local Clifford). A Pauli-Z measurement of v removes v and its edges. Pauli-Y and Pauli-X measurements are compositions of these: Y(v) = lc v, then Z(v); X(v) = lc u, lc v, lc u, then Z(v) for a neighbour u.
+
+  Lean (formal/MBQCSpec/GraphState.lean):
+
+  /-- A graph on qubits named by natural numbers: the qubits still present (`alive`), and adjacency (`adj`). -/
+  structure Graph where
+    alive : Finset ℕ
+    adj : ℕ → ℕ → Bool
+
+  /-- Local complementation at `v`: toggles every edge between two distinct neighbours of `v`. -/
+  def lc (v : ℕ) (G : Graph) : Graph :=
+    ⟨G.alive, fun x y => xor (G.adj x y) (x != y && G.adj v x && G.adj v y)⟩
+
+  /-- Removal of `v` (a Pauli-Z measurement). -/
+  def remove (v : ℕ) (G : Graph) : Graph :=
+    ⟨G.alive.erase v, fun x y => G.adj x y && x != v && y != v⟩
+description: |
+  Lean: GraphState.Graph, GraphState.lc, GraphState.remove. Rules: Van den Nest, Dehaene, De Moor, PRA 69, 022316 (2004) (local complementation); Hein, Eisert, Briegel, PRA 69, 062311 (2004) (Pauli measurements). The package cross-checks lc and remove against an Aaronson–Gottesman stabilizer-tableau simulator on every graph up to 6 vertices (scripts/checkers/graph_rules_check.py there).
+code:
+- formal/MBQCSpec/GraphState.lean
+depends_on:
+- node: def.graph_state
+  kind: uses
+tags:
+- op1
+- formal
+- graph-state
+- trusted-definition
+notes: |
+  Human review: HUMAN_REVIEW_CHECKLIST.md item 1.1–1.3 of the OP1 package (doe-genesis-ai-quantum, thrusts/2-theorem-transfer/formal-lean/OP1_Core_Theorem_Hexagonal_4ab). Record it with the review workflow on this node.

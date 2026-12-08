@@ -1,0 +1,48 @@
+id: def.op1.hexagonal_lattice
+kind: definition
+title: The hexagonal (honeycomb) lattice and the graph state of a patch
+statement: |
+  Sites are (i, j, s) with i, j integers and sublattice s ∈ {0, 1}. Site (i, j, 1) is bonded to (i, j, 0), (i+1, j, 0) and (i, j+1, 0), so every site has degree 3: the honeycomb lattice. The graph state of a finite patch P is the lattice's induced graph on P (equivalently the infinite honeycomb graph state with every site outside P measured in Z).
+
+  Lean (formal/MBQCSpec/LatticePatch.lean):
+
+  /-- A bipartite lattice site label `(i, j, s)` with integer cell coordinates `(i, j)` and sublattice `s ∈ {0, 1}`. -/
+  abbrev Site := ℤ × ℤ × Fin 2
+
+  /-- A 2D crystal lattice: valid site predicate (`site`) and nearest-neighbour adjacency (`adj`). -/
+  structure Lattice where
+    site : Site → Bool
+    adj : Site → Site → Bool
+
+  /-- Honeycomb bond from an `s = 1` site `(i, j, 1)` to its three `s = 0` neighbours `(i, j, 0)`, `(i + 1, j, 0)`,
+  and `(i, j + 1, 0)` (standard brick-wall / skew-basis embedding of the degree-3 hexagonal lattice). -/
+  def hexUp (p q : Site) : Bool :=
+    decide (p.2.2 = 1 ∧ q.2.2 = 0 ∧ (q.1 - p.1, q.2.1 - p.2.1) ∈ [((0 : ℤ), (0 : ℤ)), (1, 0), (0, 1)])
+
+  /-- Hexagonal (honeycomb) lattice: every `(i, j, s)` with `s ∈ {0, 1}` is a valid degree-3 lattice site. -/
+  def hexagonal : Lattice where
+    site _ := true
+    adj p q := hexUp p q || hexUp q p
+
+  /-- Encoding of a lattice site as a natural-number qubit ID (`Encodable.encode`). Only injectivity matters. -/
+  def name (p : Site) : ℕ := Encodable.encode p
+
+  theorem name_injective : Function.Injective name := Encodable.encode_injective
+
+  /-- Initial graph state on patch `P`: the induced subgraph of lattice `L` on `P` (sites outside `P` Z-deleted). -/
+  def source (L : Lattice) (P : Finset Site) : Graph :=
+    ⟨P.image name, fun x y => decide (∃ p ∈ P, ∃ q ∈ P, name p = x ∧ name q = y ∧ L.adj p q)⟩
+description: |
+  Lean: GraphState.Site, GraphState.Lattice, GraphState.hexUp, GraphState.hexagonal, GraphState.name, GraphState.source. The resource family of Van den Nest, Miyake, Dür, Briegel, PRL 97, 150504 (2006).
+code:
+- formal/MBQCSpec/LatticePatch.lean
+depends_on:
+- node: def.op1.graph_rules
+  kind: uses
+tags:
+- op1
+- formal
+- graph-state
+- trusted-definition
+notes: |
+  Human review: HUMAN_REVIEW_CHECKLIST.md item 2.1–2.2 of the OP1 package (doe-genesis-ai-quantum, thrusts/2-theorem-transfer/formal-lean/OP1_Core_Theorem_Hexagonal_4ab). Record it with the review workflow on this node.

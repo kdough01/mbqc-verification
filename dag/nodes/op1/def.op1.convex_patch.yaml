@@ -1,0 +1,31 @@
+id: def.op1.convex_patch
+kind: definition
+title: Hole-free convex patch (every site in the convex hull counts)
+statement: |
+  A patch P of a lattice is convex when every lattice site whose point lies in the real convex hull of P's points belongs to P, with site (i, j, s) placed at (3i + s, 3j + s), an affine image of the honeycomb's Euclidean embedding. Sites inside the patch that the protocol measures out therefore count toward |P|.
+
+  Lean (formal/MBQCSpec/LatticePatch.lean):
+
+  /-- Integer plane coordinates of a site `(3i + s, 3j + s)`. -/
+  def pt (p : Site) : ℤ × ℤ := (3 * p.1 + (p.2.2 : ℕ), 3 * p.2.1 + (p.2.2 : ℕ))
+
+  /-- Embedding of `pt p` into `ℝ × ℝ` for Mathlib's `convexHull ℝ`. -/
+  def point (p : Site) : ℝ × ℝ := ((pt p).1, (pt p).2)
+
+  /-- `P` is a convex, hole-free patch of `L`: every lattice site inside `convexHull ℝ` of `P` belongs to `P`. -/
+  def ConvexPatch (L : Lattice) (P : Finset Site) : Prop :=
+    ∀ q, L.site q = true → point q ∈ convexHull ℝ (point '' (P : Set Site)) → q ∈ P
+description: |
+  Lean: GraphState.pt, GraphState.point, GraphState.ConvexPatch (Mathlib's convexHull ℝ). This is the area convention behind the published 16 sites per qubit (Van den Nest, Dür, Miyake, Briegel, NJP 9, 204 (2007), Sec. 7, p. 32). Whether any convex patch is a fair comparison, rather than a fixed rhombus, is checklist item 2.5 and is part of reviewing the theorem.
+code:
+- formal/MBQCSpec/LatticePatch.lean
+depends_on:
+- node: def.op1.hexagonal_lattice
+  kind: uses
+tags:
+- op1
+- formal
+- graph-state
+- trusted-definition
+notes: |
+  Human review: HUMAN_REVIEW_CHECKLIST.md item 2.3 of the OP1 package (doe-genesis-ai-quantum, thrusts/2-theorem-transfer/formal-lean/OP1_Core_Theorem_Hexagonal_4ab). Record it with the review workflow on this node.

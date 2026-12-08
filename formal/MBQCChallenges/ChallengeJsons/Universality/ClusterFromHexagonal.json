@@ -1,0 +1,20 @@
+{
+  "challenge_module": "MBQCChallenges.Universality.ClusterFromHexagonal",
+  "solution_module": "MBQCDiscoveries.Universality.ClusterFromHexagonal",
+  "theorem_names": [
+    "GraphState.ClusterFromHexagonal.convex",
+    "GraphState.ClusterFromHexagonal.size",
+    "GraphState.ClusterFromHexagonal.correctness"
+  ],
+  "definition_names": [
+    "GraphState.ClusterFromHexagonal.cost",
+    "GraphState.ClusterFromHexagonal.protocol",
+    "GraphState.ClusterFromHexagonal.out"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "allow_disproofs": false
+}
