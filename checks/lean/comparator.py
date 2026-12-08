@@ -23,6 +23,10 @@ How it works
 
 Parameters
     config    the challenge configuration, relative to the project (required)
+    solution  the Lean module that proves it (default: the configuration's solution_module). Give each further proof
+              of the same statement its own module and its own named check (`name: lean-2`, ...): the comparator
+              holds every one to the identical frozen statement
+    approach  optional one-line description of how this proof goes, shown with the node's proofs
     project   the Lake project's directory, relative to the repository root (default: formal)
     facts     optional list of Lean propositions that must hold by `rfl` once the solution's definitions are in
 
@@ -63,6 +67,8 @@ PARAMS = {
     "config": {"type": "string", "pattern": "^[A-Za-z0-9_./-]+\\.json$"},
     "project": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
     "facts": {"type": "array", "items": {"type": "string", "minLength": 3}},
+    "solution": {"type": "string", "pattern": "^[A-Z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+$"},
+    "approach": {"type": "string", "minLength": 3},
 }
 REQUIRED = ["config"]
 
@@ -75,9 +81,12 @@ def run(node, params, ctx) -> Result:
         cfg = _formal.read_config(root, config)
     except (FileNotFoundError, ValueError) as e:
         return Result("error", summary=str(e))
+    if params.get("solution"):
+        cfg["solution_module"] = params["solution"]
     ev = {"project": project, "config": config, "challenge_module": cfg["challenge_module"],
           "solution_module": cfg["solution_module"], "theorems": cfg["theorem_names"],
-          "definitions": cfg.get("definition_names", []), "pins": _formal.pins(root)}
+          "definitions": cfg.get("definition_names", []), "pins": _formal.pins(root),
+          "solution_file": _formal.module_file(root, project, cfg["solution_module"]), "approach": params.get("approach")}
     problems = _formal.config_problems(cfg)
     if problems:
         return Result("fail", summary="; ".join(problems), evidence=ev)
@@ -113,7 +122,7 @@ def run(node, params, ctx) -> Result:
             return Result("fail", summary="does not hold by rfl: " + "; ".join(wrong), evidence=ev)
 
     try:
-        ok, sandboxed, out = _formal.comparator(root, config)
+        ok, sandboxed, out = _formal.comparator(root, config, cfg["solution_module"])
     except LeanUnavailable as e:
         return Result("error", summary=str(e), evidence=ev)
     ev |= {"sandboxed": sandboxed, "comparator_tail": out[-1500:]}
