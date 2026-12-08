@@ -112,6 +112,59 @@ def test_facts_are_checked_by_rfl_and_a_wrong_one_fails(tmp_path, monkeypatch):
     assert r.outcome == "fail" and "rfl" in r.summary
 
 
+def test_a_further_proof_is_held_to_the_same_frozen_statement_under_its_own_module(tmp_path, monkeypatch):
+    ctx = make_project(tmp_path)
+    root = tmp_path / "formal"
+    alt = "MBQCDiscoveries.Universality.ClusterFromHexagonalProof2"
+    (root / "MBQCDiscoveries/Universality").mkdir(parents=True)
+    (root / "MBQCDiscoveries/Universality/ClusterFromHexagonalProof2.lean").write_text("-- proof 2\n")
+    run, calls = fake_lake(STANDARD)
+    seen = {}
+
+    def spy(args, cwd, timeout=3600):
+        if args[1] == "comparator":
+            cfg_file = cwd / args[3]
+            seen["config"] = json.loads(cfg_file.read_text())
+            seen["path"] = cfg_file
+        if args[1] == "env":
+            seen.setdefault("imports", []).append((cwd / args[-1]).read_text().splitlines()[0])
+        return run(args, cwd, timeout)
+    monkeypatch.setattr(_formal, "_run", spy)
+    r = comparator.run(None, {"config": CONFIG, "solution": alt, "approach": "induction on rows"}, ctx)
+    assert r.outcome == "pass"
+    assert ["build", alt] in calls and seen["imports"] == [f"import {alt}"]
+    original = json.loads((root / CONFIG).read_text())
+    assert seen["config"] == original | {"solution_module": alt}          # same statement, theorems and holes
+    assert not seen["path"].exists() and seen["path"] != root / CONFIG     # a temporary copy, removed after
+    assert r.evidence["solution_module"] == alt and r.evidence["approach"] == "induction on rows"
+    assert r.evidence["solution_file"] == "formal/MBQCDiscoveries/Universality/ClusterFromHexagonalProof2.lean"
+
+
+def test_the_challenge_module_is_not_accepted_as_a_further_proof(tmp_path, monkeypatch):
+    ctx = make_project(tmp_path)
+    monkeypatch.setattr(_formal, "_run", lambda *a, **k: pytest.fail("Lean should not run"))
+    r = comparator.run(None, {"config": CONFIG, "solution": "MBQCChallenges.Universality.ClusterFromHexagonal"}, ctx)
+    assert r.outcome == "fail" and "no solution" in r.summary
+
+
+def test_each_comparator_check_is_listed_as_a_proof():
+    import dataclasses
+    from dagtool.model import CheckSpec, load_dag
+    from dagtool.render import comparator_proofs
+    dag = load_dag()
+    node = dag.nodes["op1.cluster_from_hexagonal"]
+    first = comparator_proofs(node, dag.root)
+    assert [(p["index"], p["decl"], p["check"]) for p in first] == [
+        (1, "MBQCDiscoveries.Universality.ClusterFromHexagonal", "lean")]
+    assert first[0]["file"] == "formal/MBQCDiscoveries/Universality/ClusterFromHexagonal.lean"
+    second = CheckSpec(test="lean/comparator", name="lean-2", params={
+        "config": node.checks[0].params["config"], "solution": "MBQCDiscoveries.Universality.Other",
+        "approach": "a different sweep"})
+    two = comparator_proofs(dataclasses.replace(node, checks=[*node.checks, second]), dag.root)
+    assert [(p["index"], p["decl"], p["check"], p["approach"], p["file"]) for p in two][1] == (
+        2, "MBQCDiscoveries.Universality.Other", "lean-2", "a different sweep", None)
+
+
 def test_comparator_rejection_fails(tmp_path, monkeypatch):
     ctx = make_project(tmp_path)
     run, _ = fake_lake(STANDARD, comparator_out="theorem statement mismatch", comparator_rc=1)

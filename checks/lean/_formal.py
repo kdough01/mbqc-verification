@@ -117,13 +117,30 @@ def sandbox_works() -> bool:
         return False
 
 
-def comparator(root: Path, config: str) -> tuple[bool, bool, str]:
-    """(passed, sandboxed, output) of `lake comparator --config <config>`."""
+def comparator(root: Path, config: str, solution: str | None = None) -> tuple[bool, bool, str]:
+    """(passed, sandboxed, output) of `lake comparator --config <config>`, with the configuration's solution module
+    replaced by `solution` when given (a further proof of the same frozen statement; the copy is removed after)."""
     sandboxed = sandbox_works()
-    args = [lake(), "comparator", "--config", config] + ([] if sandboxed else ["--inadvisably-no-sandbox"])
-    p = _run(args, root)
+    cfg_path, tmp = root / config, None
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    if solution and solution != cfg["solution_module"]:
+        tmp = cfg_path.with_name(f".{cfg_path.stem}.{solution.rsplit('.', 1)[-1]}.json")
+        tmp.write_text(json.dumps(cfg | {"solution_module": solution}, indent=2), encoding="utf-8")
+        config = tmp.relative_to(root).as_posix()
+    try:
+        args = [lake(), "comparator", "--config", config] + ([] if sandboxed else ["--inadvisably-no-sandbox"])
+        p = _run(args, root)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
     out = p.stdout + p.stderr
     return p.returncode == 0 and OKAY in out, sandboxed, out
+
+
+def module_file(root: Path, project: str, module: str) -> str | None:
+    """The repository path of a module's file in the project, if it exists."""
+    rel = Path(*module.split(".")).with_suffix(".lean")
+    return f"{project}/{rel.as_posix()}" if (root / rel).exists() else None
 
 
 def pins(root: Path) -> dict:

@@ -246,6 +246,16 @@ def test_lean_edge_against_declared_order(repo):
     assert any(f.code == "edge_mismatch" for f in s.flags)
 
 
+def test_a_lean_check_that_reports_no_node_deps_leaves_declared_edges_alone(repo):
+    # lean/comparator proves a frozen statement in a separate project and cannot say which nodes it reaches
+    node(repo, "t.d", kind="definition")
+    node(repo, "t.thm", deps=[("t.d", "uses")], checks=[{"test": "lean/comparator", "params": {"config": "x.json"}}])
+    evidence(repo, "t.thm", "lean", grants="proved", params={"config": "x.json"}, payload={"axioms": {"T.x": ["propext"]}})
+    s = status(repo)["t.thm"]
+    assert s.eff_truth == "proved"
+    assert not any(f.code in ("edge_unused", "edge_mismatch") for f in s.flags)
+
+
 def test_prune_removes_orphaned_evidence(repo):
     from dagtool.evidence import prune
     node(repo, "t.a", checks=[{"test": "numerical/hamsim_accuracy"}])
