@@ -1,11 +1,11 @@
 {
- "input_hash": "78135be7465eeed6",
+ "input_hash": "59bc40d774a2fc1e",
  "inputs": {
   "check_code": {
    "checks/_shared/graph_states.py": "ca0b36b19e86d36e20e417fa77654b28a1cbdf23ce0a311678756af0a2136ce0",
    "checks/_shared/lean.py": "2a2901de98a2fcc7261dd2d3cfeb4e6ad73014ebedc11bfa22ec700c91448fc1",
-   "checks/differential/_formal_eval.py": "51f29ee2e6df8b6dbd3137f5d18a83329d5c1b3469dc0118bb3f343026fc0bb5",
-   "checks/differential/formal_patch_runs.py": "439854cbb0a051b332b25a8b076a6dc14ccb649c0b51362b80f4106cdf9e4114"
+   "checks/differential/_formal_eval.py": "74375d7a7bdc5d31ae7c674ee49a0d85a1715256d0bd23c0a7bb4c82e41e391f",
+   "checks/differential/formal_patch_runs.py": "28553eae79fdaf8bd239d72281afd44aa2cce24662856a3dac66532e997459a2"
   },
   "check_params": "13b2cc63fe213fe7",
   "code": {
@@ -35,11 +35,11 @@
   "runs": 400
  },
  "provenance": {
-  "commit": "39687811313bcc5987ebe106d64f1da85579bd04",
-  "dirty": false,
-  "finished": "2026-12-09T20:24:23+00:00",
+  "commit": "d97b62b0492dffd877a3a8fce1715fc19ef7286a",
+  "dirty": true,
+  "finished": "2026-12-09T21:32:17+00:00",
   "quick": false,
-  "seconds": 8.64,
+  "seconds": 6.5,
   "versions": {
    "graphix": "0.4.1",
    "numpy": "2.5.4",
@@ -52,13 +52,17 @@
  "result": {
   "domain": null,
   "evidence": {
-   "log": "\u2022 `Submonoid.FG.map`\n  \u2022 `Submonoid.LocalizationMap.map`\n  \u2022 `Sym2.IsDiag.map`\n  \u2022 `TensorProduct.AlgebraTensorModule.map`\n  \u2022 `TopologicalSpace.CompactOpens.map`\n  \u2022 `TopologicalSpace.Compacts.map`\n  \u2022 `TopologicalSpace.IrreducibleCloseds.map`\n  \u2022 `TopologicalSpace.NonemptyCompacts.map`\n  \u2022 `TopologicalSpace.PositiveCompacts.map`\n  \u2022 `UniformSpace.Completion.map`\n  \u2022 `Valuation.IsEquiv.map`\n  \u2022 `Vector.mapFinIdxM.map`\n  \u2022 `CategoryTheory.Limits.BinaryCofan.map`\n  \u2022 `CategoryTheory.Limits.BinaryFan.map`\n  \u2022 `CategoryTheory.Limits.ImageMap.map`\n  \u2022 `CategoryTheory.Limits.IsColimit.map`\n  \u2022 `CategoryTheory.Limits.IsLimit.map`\n  \u2022 `CategoryTheory.Limits.IsZero.map`\n  \u2022 `CategoryTheory.Limits.Pi.map`\n  \u2022 `CategoryTheory.Limits.PullbackCone.map`\n  \u2022 `CategoryTheory.Limits.PushoutCocone.map`\n  \u2022 `CategoryTheory.Limits.Sigma.map`\n  \u2022 `CategoryTheory.Limits.cokernel.map`\n  \u2022 `CategoryTheory.Limits.coprod.map`\n  \u2022 `CategoryTheory.Limits.image.map`\n  \u2022 `CategoryTheory.Limits.kernel.map`\n  \u2022 `CategoryTheory.Limits.prod.map`\n  \u2022 `CategoryTheory.Limits.pullback.map`\n  \u2022 `CategoryTheory.Limits.pushout.map`\n  \u2022 `CategoryTheory.MorphismProperty.strictMap.map`\n  \u2022 `CommRingCat.Colimits.Relation.map`\n  \u2022 `ImportGraph.Shake.Needs.map`\n  \u2022 `Lean.Language.SnapshotTask.map`\n  \u2022 `Lean.Meta.CustomEliminators.map`\n  \u2022 `Lean.Meta.FVarSubst.map`\n  \u2022 `Lean.Meta.KExprMap.map`\n  \u2022 `Lean.Meta.MVarRenaming.map`\n  \u2022 `Lean.Omega.Coeffs.map`\n  \u2022 `Lean.Omega.Constraint.map`\n  \u2022 `Lean.ScopedEnvExtension.ScopedEntries.map`\n  \u2022 `Lean.Widget.TaggedText.map`\n  \u2022 `OmegaCompletePartialOrder.ContinuousHom.\u03c9ScottContinuous.map`\n  \u2022 `RingCat.Colimits.Relation.map`\n  \u2022 `Std.DHashMap.Equiv.map`\n  \u2022 `Std.DHashMap.Raw.map`\n  \u2022 `Std.DTreeMap.Equiv.map`\n  \u2022 `Std.Do.Spec.map`\n  \u2022 `Std.Do.WP.map`\n  \u2022 `Std.HashMap.Equiv.map`\n  \u2022 `Std.HashMap.Raw.map`\n  \u2022 `Std.Internal.Small.map`\n  \u2022 `Std.IterM.Equiv.map`\n  \u2022 `Std.IterM.InternalCombinators.map`\n  \u2022 `Std.Iterators.HetT.map`\n  \u2022 `Std.Iterators.PostconditionT.map`\n  \u2022 `Std.TreeMap.Equiv.map`\n  \u2022 `CommRingCat.Colimits.Relation.below.map`\n  \u2022 `Lean.Compiler.CSimp.State.map`\n  \u2022 `Lean.Meta.Grind.SymbolPriorities.map`\n  \u2022 `Lean.Meta.Match.MatchEqnsExtState.map`\n  \u2022 `Lean.Meta.Match.Overlaps.map`\n  \u2022 `Lean.Meta.Simp.UsedSimps.map`\n  \u2022 `RingCat.Colimits.Relation.below.map`\n  \u2022 `Std.DHashMap.Internal.AssocList.map`\n  \u2022 `Std.DHashMap.Internal.Raw\u2080.map`\n  \u2022 `Std.DHashMap.Raw.Equiv.map`\n  \u2022 `Std.DHashMap.Raw.WF.map`\n  \u2022 `Std.DTreeMap.Internal.Impl.map`\n  \u2022 `Std.HashMap.Raw.Equiv.map`\n  \u2022 `Std.HashMap.Raw.WF.map`\n  \u2022 `Std.Internal.List.DistinctKeys.map`\n  \u2022 `Tactic.ComputeAsymptotics.MultiseriesExpansion.Multiseries.map`\n  \u2022 `Lean.Compiler.LCNF.CSE.State.map`\n  \u2022 `Lean.Compiler.LCNF.NormLevelParam.State.map`\n  \u2022 `Lean.Compiler.LCNF.Simp.FunDeclInfoMap.map`\n  \u2022 `Lean.Meta.Grind.UnitLike.State.map`\n  \u2022 `Lean.Meta.Match.Extension.State.map`\n  \u2022 `Std.DTreeMap.Internal.Impl.Balanced.map`\n  \u2022 `Std.DTreeMap.Internal.Impl.Equiv.map`\n  \u2022 `Std.DTreeMap.Internal.Impl.WF.map`\n"
+   "completed": 187,
+   "disagreements": [],
+   "refused": 213,
+   "runs": 400,
+   "seed": 0
   },
   "frontier": [],
   "grants": null,
-  "outcome": "error",
+  "outcome": "pass",
   "seed": null,
-  "summary": "the Lean export failed:"
+  "summary": "Lean's PatchProtocol.run agrees with the simulated operations on all 400 random patches and operation sequences: 187 completed with the same final graph (state checked for both measurement outcomes), 213 refused exactly because an operation targets a missing site"
  },
  "test": "differential/formal_patch_runs"
 }

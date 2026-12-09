@@ -1,11 +1,11 @@
 {
- "input_hash": "4350dbd982bf4809",
+ "input_hash": "b4196b5841083f27",
  "inputs": {
   "check_code": {
    "checks/_shared/graph_states.py": "ca0b36b19e86d36e20e417fa77654b28a1cbdf23ce0a311678756af0a2136ce0",
    "checks/_shared/lean.py": "2a2901de98a2fcc7261dd2d3cfeb4e6ad73014ebedc11bfa22ec700c91448fc1",
-   "checks/differential/_formal_eval.py": "51f29ee2e6df8b6dbd3137f5d18a83329d5c1b3469dc0118bb3f343026fc0bb5",
-   "checks/differential/formal_protocol.py": "b0901ec0a3acc6dca724a235e8d9dbdbae4be22c47538cd842c57e7598781a81"
+   "checks/differential/_formal_eval.py": "74375d7a7bdc5d31ae7c674ee49a0d85a1715256d0bd23c0a7bb4c82e41e391f",
+   "checks/differential/formal_protocol.py": "4db1d7ff684d925b70413f4bafe9805c590f05084c245d1c550600175132de70"
   },
   "check_params": "9ab087a44e028fcd",
   "code": {
@@ -54,11 +54,11 @@
   "max_side": 5
  },
  "provenance": {
-  "commit": "39687811313bcc5987ebe106d64f1da85579bd04",
+  "commit": "d97b62b0492dffd877a3a8fce1715fc19ef7286a",
   "dirty": true,
-  "finished": "2026-12-09T20:25:08+00:00",
+  "finished": "2026-12-09T21:32:47+00:00",
   "quick": false,
-  "seconds": 16.44,
+  "seconds": 27.6,
   "versions": {
    "graphix": "0.4.1",
    "numpy": "2.5.4",
