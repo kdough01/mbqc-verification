@@ -1,0 +1,41 @@
+id: op1.baseline_vdn2007
+kind: theorem
+title: 'Published baseline: hexagonal lattice to 2D cluster state at 16 sites per qubit (Van den Nest et al. 2007)'
+statement: |
+  The construction of Van den Nest, Dür, Miyake and Briegel (New J. Phys. 9, 204 (2007), Theorem 11 and Fig. 2) turns the hexagonal-lattice graph state into the 2D cluster state with Pauli-Y and Pauli-Z measurements only: σy on one sublattice of the honeycomb (giving the triangular lattice), σz on every second vertex of every second row (giving the kagome lattice), then σy, σy and σz on three classes of kagome vertices. Counting every honeycomb site in the convex hull of the patch it uses, as the OP1 theorem counts, it needs 16 sites per cluster qubit in the bulk.
+description: |
+  The baseline the OP1 deliverable (op1.cluster_from_hexagonal, at most 4ab sites) is compared with. The check rebuilds the construction from the paper alone and applies the OP1 theorem's count to it, so the two figures are measured the same way: per qubit it falls from 19 (1 × 1) to 16.21 (10 × 10) towards 16, the paper's eight hexagons per unit square. The count includes the sites that are only measured in σz (2 per qubit in step (b), 1 in step 3), as the paper's area count does; without them the bulk figure would be 13.
+
+  The text of the paper gives the first two steps; the third (kagome to square) is given only in Fig. 2(c). Its 59 markers, read from the arXiv PDF at 1200 dpi, are listed in checks/_shared/vdn2007.py (FIGURE_2C) for a reader to compare with the figure; tests/test_vdn2007.py checks the rule used against every one of them.
+depends_on:
+- node: def.op1.hexagonal_lattice
+  kind: uses
+- node: def.op1.graph_rules
+  kind: uses
+- node: def.op1.convex_patch
+  kind: uses
+- node: def.op1.square_grid
+  kind: uses
+checks:
+- test: numerical/vdn2007_hexagonal
+  params:
+    max_side: 10
+    stim_max_side: 4
+source:
+  citation: M. Van den Nest, W. Dür, A. Miyake, H. J. Briegel, Fundamentals of universality in one-way quantum computation,
+    New J. Phys. 9, 204 (2007), Sec. 7, Theorem 11, Fig. 2; also Fig. 1 of PRL 97, 150504 (2006)
+  url: https://arxiv.org/abs/quant-ph/0702116
+  exact_form: 'Theorem 11 (hexagonal, triangular and Kagome lattice graph states are efficient universal resources), proved
+    by the LOCC protocol of Fig. 2; overhead (p. 32): "a unit square on (d) is obtained from eight hexagons in (a)".'
+  convention_map: 'Eight hexagons = 16 honeycomb sites (two per hexagon), every site in the area counted, including those
+    removed by σz: the same count as ConvexPatch (every lattice site in the patch''s convex hull). The paper''s σy measurement
+    is a local complementation followed by a Z measurement, as in formal/MBQCSpec; both hold up to local Cliffords and Pauli
+    corrections. Panel (c)''s labels 1, 2, 3 are the order of the three kagome steps.'
+tags:
+- op1
+- baseline
+- published
+- graph-state
+- universality
+notes: |
+  Human review: compare FIGURE_2C in checks/_shared/vdn2007.py with Fig. 2(c) of the paper (red squares 1, green squares 2, cyan diamonds 3), and confirm the count convention above.
