@@ -52,7 +52,7 @@ def run(node, params, ctx):
     except fe.LeanUnavailable as e:
         return Result("error", summary=str(e))
     except (RuntimeError, FileNotFoundError) as e:
-        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[-3000:]})
+        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[:4500]})
     names = {tuple(map(int, r[1:4])): int(r[4]) for r in rows if r[0] == "SITE"}
     lean_adj = {(tuple(map(int, r[1:4])), tuple(map(int, r[4:7]))) for r in rows if r[0] == "ADJ"}
     geo_adj = {(p, q) for p in W for q in W if honeycomb_adjacent(p, q)}

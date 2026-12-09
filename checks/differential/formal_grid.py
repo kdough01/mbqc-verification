@@ -58,7 +58,7 @@ def run(node, params, ctx):
     except fe.LeanUnavailable as e:
         return Result("error", summary=str(e))
     except (RuntimeError, FileNotFoundError) as e:
-        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[-3000:]})
+        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[:4500]})
     got = {(int(r[1]), int(r[2])): {frozenset(int(x) for x in e.split("-")) for e in r[3].split(";") if e}
            for r in rows if r[0] == "GRID"}
     bad = []

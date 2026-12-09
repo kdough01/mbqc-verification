@@ -170,7 +170,7 @@ def run(node, params, ctx):
     except fe.LeanUnavailable as e:
         return Result("error", summary=str(e))
     except (RuntimeError, FileNotFoundError) as e:
-        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[-3000:]})
+        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[:4500]})
     data = {s: {"sites": [], "ops": [], "outs": {}} for s in sizes}
     for row in rows:
         tag, a, b = row[0], int(row[1]), int(row[2])

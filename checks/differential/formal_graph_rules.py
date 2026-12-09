@@ -92,7 +92,7 @@ def run(node, params, ctx):
     except fe.LeanUnavailable as e:
         return Result("error", summary=str(e))
     except (RuntimeError, FileNotFoundError) as e:
-        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[-3000:]})
+        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[:4500]})
     got = {(int(r[1]), int(r[2]), int(r[3])): (r[4], r[5]) for r in rows if r[0] == "RULE"}
     expected = {(n, m, v) for n, m in todo for v in range(n)}
     missing = sorted(expected - set(got))

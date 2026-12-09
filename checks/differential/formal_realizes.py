@@ -124,7 +124,7 @@ def run(node, params, ctx):
     except fe.LeanUnavailable as e:
         return Result("error", summary=str(e))
     except (RuntimeError, FileNotFoundError) as e:
-        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[-3000:]})
+        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[:4500]})
     got = {int(row[1]): row[2] == "true" for row in rows if row[0] == "REAL"}
     bad, tally = [], {}
     for k, (kind, c) in enumerate(cases):

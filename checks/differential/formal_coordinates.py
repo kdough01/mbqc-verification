@@ -74,7 +74,7 @@ def run(node, params, ctx):
     except fe.LeanUnavailable as e:
         return Result("error", summary=str(e))
     except (RuntimeError, FileNotFoundError) as e:
-        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[-3000:]})
+        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[:4500]})
     pt = {tuple(map(int, r[1:4])): (int(r[5]), int(r[6])) for r in rows if r[0] == "SITE"}
     if set(pt) != set(W):
         return Result("fail", summary=f"Lean printed pt for {len(pt)} of {len(W)} sites", evidence={})

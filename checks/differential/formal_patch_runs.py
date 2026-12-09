@@ -72,31 +72,31 @@ def make_cases(runs: int, seed: int):
 
 
 def lean_body(cases) -> str:
+    """Plain typed lists, one per case (no pattern-matching lambdas over tuples)."""
     def site(p):
-        return f"({fe.lean_int(p[0])}, {fe.lean_int(p[1])}, {p[2]})"
+        return f"site ({p[0]}) ({p[1]}) {p[2]}"
 
     def op(o):
-        kind, (i, j, s) = o
-        return f"({0 if kind == 'lc' else 1}, {fe.lean_int(i)}, {fe.lean_int(j)}, {s})"
-
-    def case(c):
-        patch, ops = c
-        return f"({fe.lean_list(patch, site)}, {fe.lean_list(ops, op)})"
+        kind, p = o
+        return f"POp.lc ({site(p)})" if kind == "lc" else f"POp.measureZ ({site(p)})"
+    sites = fe.lean_list([patch for patch, _ in cases], lambda ps: fe.lean_list(ps, site))
+    ops = fe.lean_list([ops for _, ops in cases], lambda os: fe.lean_list(os, op))
     return f"""
-def runCases : List (List (ℤ × ℤ × ℕ) × List (ℕ × ℤ × ℤ × ℕ)) :=
-  {fe.lean_list(cases, case)}
+def runSites : List (List Site) :=
+  {sites}
+
+def runOps : List (List POp) :=
+  {ops}
 
 #eval show IO Unit from do
   let mut k := 0
-  for (ps, os) in runCases do
-    let sites : List Site := ps.map fun (i, j, s) => site i j s
-    let P : PatchProtocol := ⟨sites.toFinset, os.map fun (t, i, j, s) =>
-      if t = 0 then POp.lc (site i j s) else POp.measureZ (site i j s)⟩
+  for sites in runSites do
+    let P : PatchProtocol := {{ patch := sites.toFinset, ops := runOps.getD k [] }}
     for p in sites do
       say (["NAME", toString k] ++ siteStr p ++ [toString (name p)])
-    match P.run hexagonal with
+    match PatchProtocol.run hexagonal P with
     | none => say ["RUN", toString k, "none"]
-    | some G => say ["RUN", toString k, dump G (sites.map name)]
+    | some G => say ["RUN", toString k, dump G (List.map name sites)]
     k := k + 1
 """
 
@@ -125,7 +125,7 @@ def run(node, params, ctx):
     except fe.LeanUnavailable as e:
         return Result("error", summary=str(e))
     except (RuntimeError, FileNotFoundError) as e:
-        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[-3000:]})
+        return Result("error", summary=str(e).splitlines()[0], evidence={"log": str(e)[:4500]})
     names: dict[int, dict] = {}
     results: dict[int, str] = {}
     for row in rows:

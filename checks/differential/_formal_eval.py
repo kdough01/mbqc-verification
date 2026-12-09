@@ -96,7 +96,8 @@ def run(ctx, body: str, project: str = "formal", timeout: int = 3600) -> list[li
         tmp.unlink(missing_ok=True)
     out = p.stdout + p.stderr
     if p.returncode != 0 or ": error" in out:
-        raise RuntimeError("the Lean export failed:\n" + out[-3000:])
+        head = out[:2000] if len(out) > 4000 else out
+        raise RuntimeError("the Lean export failed:\n" + head + ("\n...\n" + out[-2000:] if len(out) > 4000 else ""))
     rows = [line[line.index(MARK) + len(MARK):].split("\t") for line in out.splitlines() if MARK in line]
     ctx.cache[key] = rows
     return rows
