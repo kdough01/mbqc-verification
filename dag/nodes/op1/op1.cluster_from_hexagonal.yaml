@@ -63,6 +63,8 @@ checks:
     config: MBQCChallenges/ChallengeJsons/Universality/ClusterFromHexagonal.json
     facts:
     - '∀ a b : ℕ, GraphState.ClusterFromHexagonal.cost a b = 4 * a * b'
+- test: differential/formal_protocol
+  params: {max_side: 5, lean_run_max: 9}
 tags:
 - op1
 - formal

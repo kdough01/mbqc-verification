@@ -77,7 +77,7 @@ a row in `checks/_kinds.py` (its question and ceiling) and a README in its folde
 | Type | Question | Highest status | What it does | Tests |
 |---|---|---|---|---|
 | [vocabulary](vocabulary/README.md) | faithfulness | tested | Every constant in the Lean statement comes from the vetted definitions | [`vetted_constants`](vocabulary/vetted_constants.py) |
-| [differential](differential/README.md) | faithfulness | tested | Lean's computable definitions reproduce the independent implementation's numbers | [`lean_counts`](differential/lean_counts.py), [`lean_gate_streams`](differential/lean_gate_streams.py) |
+| [differential](differential/README.md) | faithfulness | tested | Lean's computable definitions reproduce the independent implementation's numbers | [`formal_coordinates`](differential/formal_coordinates.py), [`formal_graph_rules`](differential/formal_graph_rules.py), [`formal_grid`](differential/formal_grid.py), [`formal_lattice`](differential/formal_lattice.py), [`formal_patch_runs`](differential/formal_patch_runs.py), [`formal_protocol`](differential/formal_protocol.py), [`formal_realizes`](differential/formal_realizes.py), [`lean_counts`](differential/lean_counts.py), [`lean_gate_streams`](differential/lean_gate_streams.py) |
 | [mutation](mutation/README.md) | faithfulness | tested | Perturbed statements are rejected | [`scaling_coefficients`](mutation/scaling_coefficients.py) |
 | [nonvacuity](nonvacuity/README.md) | faithfulness | tested | The hypotheses are jointly satisfiable (witness) | [`witness`](nonvacuity/witness.py) |
 | [equivalence](equivalence/README.md) | faithfulness | tested | Independent formalizations are provably equivalent | [`iff_proof`](equivalence/iff_proof.py), [`implies_original`](equivalence/implies_original.py) |

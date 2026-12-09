@@ -19,6 +19,9 @@ code:
 depends_on:
 - node: def.op1.graph_rules
   kind: uses
+checks:
+- test: differential/formal_realizes
+  params: {cases_per_kind: 30}
 tags:
 - op1
 - formal
