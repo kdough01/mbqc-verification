@@ -32,6 +32,9 @@ description: |
 
   What the Lean proves: `size` bounds the patch by `cost a b`, a hole the solution fills; the check's fact `cost a b = 4 * a * b` (by rfl) is what makes the bound 4ab. The proof gives at most 4ab sites; the package's write-ups say exactly 4ab for a, b ≥ 1, which the Lean statement does not claim. No lower bound is claimed.
 
+  Same count on the published construction: op1.baseline_vdn2007 rebuilds Van den Nest et al.'s construction from
+  the paper and counts it the way this theorem does, giving 16 sites per qubit in the bulk.
+
   Source: doe-genesis-ai-quantum commit fb9e897, thrusts/2-theorem-transfer/formal-lean/OP1_Core_Theorem_Hexagonal_4ab (review checklist, baselines and fairness notes, 21-source literature audit, stabilizer-tableau cross-checks).
 code:
 - formal/MBQCChallenges.lean
@@ -63,6 +66,8 @@ checks:
     config: MBQCChallenges/ChallengeJsons/Universality/ClusterFromHexagonal.json
     facts:
     - '∀ a b : ℕ, GraphState.ClusterFromHexagonal.cost a b = 4 * a * b'
+- test: differential/formal_protocol
+  params: {max_side: 5, lean_run_max: 9}
 tags:
 - op1
 - formal

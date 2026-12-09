@@ -1,0 +1,68 @@
+{
+ "input_hash": "59bc40d774a2fc1e",
+ "inputs": {
+  "check_code": {
+   "checks/_shared/graph_states.py": "ca0b36b19e86d36e20e417fa77654b28a1cbdf23ce0a311678756af0a2136ce0",
+   "checks/_shared/lean.py": "2a2901de98a2fcc7261dd2d3cfeb4e6ad73014ebedc11bfa22ec700c91448fc1",
+   "checks/differential/_formal_eval.py": "74375d7a7bdc5d31ae7c674ee49a0d85a1715256d0bd23c0a7bb4c82e41e391f",
+   "checks/differential/formal_patch_runs.py": "28553eae79fdaf8bd239d72281afd44aa2cce24662856a3dac66532e997459a2"
+  },
+  "check_params": "13b2cc63fe213fe7",
+  "code": {
+   "formal/MBQCSpec/GraphState.lean": "2e5847eadaf4602059046ad86f412a4cb9e62565480add42660d13b3e2f363de",
+   "formal/MBQCSpec/LatticePatch.lean": "51320176b096229e8e9772bf86f6e48354d114192def59c8a6d83710708a5889"
+  },
+  "definitions": {
+   "def.graph_state": "49d988a8e94f1186",
+   "def.op1.graph_rules": "b7a511ffa06e18e1",
+   "def.op1.hexagonal_lattice": "abc9966774f74d0a",
+   "def.op1.realizes": "6a6f0d3dfdb6ec3c"
+  },
+  "lean_packages": "d4c5afb0cf89b07805e3494fa7f0c71fda1339f1dfbd9c6ba3da4523a8a7f160",
+  "lean_sources": "a3155dbf47a14f56845f0dadeeefeadc9584c9d3444a9ae909d7fe013ffc229d",
+  "lean_toolchain": "d24fed434d3b13adfaab57724a0a7f270ea8bf1c818b5ae5cf25cbce24dd685c",
+  "parents": {
+   "def.op1.hexagonal_lattice": "abc9966774f74d0a:ba7baa6f",
+   "def.op1.realizes": "6a6f0d3dfdb6ec3c:fb56d2aa"
+  },
+  "requirements": "a79e25868d2d4a93733dd6d224b84c7b8199b0584a086cee8522c5d2380bed46",
+  "statement": "1292b99d06a1bb9c"
+ },
+ "kind": "differential",
+ "name": "differential",
+ "node": "def.op1.patch_protocol",
+ "params": {
+  "runs": 400
+ },
+ "provenance": {
+  "commit": "d97b62b0492dffd877a3a8fce1715fc19ef7286a",
+  "dirty": true,
+  "finished": "2026-12-09T21:32:17+00:00",
+  "quick": false,
+  "seconds": 6.5,
+  "versions": {
+   "graphix": "0.4.1",
+   "numpy": "2.5.4",
+   "python": "3.13.18",
+   "qiskit": "2.5.0",
+   "scipy": "1.18.1",
+   "sympy": "1.14.0"
+  }
+ },
+ "result": {
+  "domain": null,
+  "evidence": {
+   "completed": 187,
+   "disagreements": [],
+   "refused": 213,
+   "runs": 400,
+   "seed": 0
+  },
+  "frontier": [],
+  "grants": null,
+  "outcome": "pass",
+  "seed": null,
+  "summary": "Lean's PatchProtocol.run agrees with the simulated operations on all 400 random patches and operation sequences: 187 completed with the same final graph (state checked for both measurement outcomes), 213 refused exactly because an operation targets a missing site"
+ },
+ "test": "differential/formal_patch_runs"
+}

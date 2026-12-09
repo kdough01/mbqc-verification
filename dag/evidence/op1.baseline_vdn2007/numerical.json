@@ -1,0 +1,185 @@
+{
+ "input_hash": "42b2761c2b7d15ab",
+ "inputs": {
+  "check_code": {
+   "checks/_shared/graph_states.py": "ca0b36b19e86d36e20e417fa77654b28a1cbdf23ce0a311678756af0a2136ce0",
+   "checks/_shared/vdn2007.py": "281bb01f2776f2e2bf004cd21c24765c672a2b6535ab3482be811b42fb2d567a",
+   "checks/numerical/vdn2007_hexagonal.py": "00afb5f3936034e22958a325797cda668dd318a1a7ae3ff3eccbfe04efe3ad2f"
+  },
+  "check_params": "4a80b7660759a4f3",
+  "code": {},
+  "definitions": {
+   "def.graph_state": "49d988a8e94f1186",
+   "def.op1.convex_patch": "2e4ae47218cae0fc",
+   "def.op1.graph_rules": "b7a511ffa06e18e1",
+   "def.op1.hexagonal_lattice": "abc9966774f74d0a",
+   "def.op1.square_grid": "9e958dae77cfe7ca"
+  },
+  "parents": {
+   "def.op1.convex_patch": "2e4ae47218cae0fc:920ff3ed",
+   "def.op1.graph_rules": "b7a511ffa06e18e1:180974e3",
+   "def.op1.hexagonal_lattice": "abc9966774f74d0a:ba7baa6f",
+   "def.op1.square_grid": "9e958dae77cfe7ca:6b0a6db8"
+  },
+  "requirements": "a79e25868d2d4a93733dd6d224b84c7b8199b0584a086cee8522c5d2380bed46",
+  "statement": "60d830c006c7e094"
+ },
+ "kind": "numerical",
+ "name": "numerical",
+ "node": "op1.baseline_vdn2007",
+ "params": {
+  "max_side": 10,
+  "stim_max_side": 4
+ },
+ "provenance": {
+  "commit": "39e0c82f9a9a8e9cad08c639062774fe91d42fc8",
+  "dirty": false,
+  "finished": "2026-12-09T20:56:23+00:00",
+  "quick": false,
+  "seconds": 0.56,
+  "versions": {
+   "graphix": "0.4.1",
+   "numpy": "2.5.4",
+   "python": "3.13.18",
+   "qiskit": "2.5.0",
+   "scipy": "1.18.1",
+   "sympy": "1.14.0"
+  }
+ },
+ "result": {
+  "domain": "a = b \u2264 10 and 2\u00d75, 3\u00d77, 5\u00d72",
+  "evidence": {
+   "bulk_sites_per_qubit": 16,
+   "output_lattice": [
+    [
+     5,
+     -3
+    ],
+    [
+     7,
+     -1
+    ]
+   ],
+   "problems": [],
+   "random_orders": 3,
+   "sizes": [
+    {
+     "a": 1,
+     "b": 1,
+     "grid": true,
+     "hull_sites": 19,
+     "per_qubit": 19.0,
+     "sites": 19,
+     "stim": true
+    },
+    {
+     "a": 2,
+     "b": 2,
+     "grid": true,
+     "hull_sites": 69,
+     "per_qubit": 17.25,
+     "sites": 69,
+     "stim": true
+    },
+    {
+     "a": 3,
+     "b": 3,
+     "grid": true,
+     "hull_sites": 151,
+     "per_qubit": 16.7778,
+     "sites": 151,
+     "stim": true
+    },
+    {
+     "a": 4,
+     "b": 4,
+     "grid": true,
+     "hull_sites": 265,
+     "per_qubit": 16.5625,
+     "sites": 265,
+     "stim": true
+    },
+    {
+     "a": 5,
+     "b": 5,
+     "grid": true,
+     "hull_sites": 411,
+     "per_qubit": 16.44,
+     "sites": 411
+    },
+    {
+     "a": 6,
+     "b": 6,
+     "grid": true,
+     "hull_sites": 589,
+     "per_qubit": 16.3611,
+     "sites": 589
+    },
+    {
+     "a": 7,
+     "b": 7,
+     "grid": true,
+     "hull_sites": 799,
+     "per_qubit": 16.3061,
+     "sites": 799
+    },
+    {
+     "a": 8,
+     "b": 8,
+     "grid": true,
+     "hull_sites": 1041,
+     "per_qubit": 16.2656,
+     "sites": 1041
+    },
+    {
+     "a": 9,
+     "b": 9,
+     "grid": true,
+     "hull_sites": 1315,
+     "per_qubit": 16.2346,
+     "sites": 1315
+    },
+    {
+     "a": 10,
+     "b": 10,
+     "grid": true,
+     "hull_sites": 1621,
+     "per_qubit": 16.21,
+     "sites": 1621
+    },
+    {
+     "a": 2,
+     "b": 5,
+     "grid": true,
+     "hull_sites": 168,
+     "per_qubit": 16.8,
+     "sites": 168
+    },
+    {
+     "a": 3,
+     "b": 7,
+     "grid": true,
+     "hull_sites": 347,
+     "per_qubit": 16.5238,
+     "sites": 347
+    },
+    {
+     "a": 5,
+     "b": 2,
+     "grid": true,
+     "hull_sites": 168,
+     "per_qubit": 16.8,
+     "sites": 168
+    }
+   ],
+   "source": "NJP 9, 204 (2007), Fig. 2 (arXiv:quant-ph/0702116v2, p. 32)",
+   "stim_max_side": 4
+  },
+  "frontier": [],
+  "grants": "empirical",
+  "outcome": "pass",
+  "seed": null,
+  "summary": "Rebuilt from the paper, the construction gives exactly the a \u00d7 b cluster state for all 13 sizes (Stim up to 4 \u00d7 4); its convex-patch count per qubit falls from 19 (1 \u00d7 1) to 16.21 (10 \u00d7 10) towards the bulk value 16, the paper's eight hexagons per unit square"
+ },
+ "test": "numerical/vdn2007_hexagonal"
+}

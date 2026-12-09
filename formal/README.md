@@ -36,6 +36,34 @@ lake build MBQCSpec MBQCChallenges MBQCDiscoveries.Universality.ClusterFromHexag
 lake comparator --config MBQCChallenges/ChallengeJsons/Universality/ClusterFromHexagonal.json   # add --inadvisably-no-sandbox without bwrap
 ```
 
+## Another proof of the same statement
+
+A theorem node can carry several proofs of its frozen statement, each checked on its own:
+
+1. Write the proof as a new module, for example
+   `MBQCDiscoveries/Universality/ClusterFromHexagonalProof2.lean` (with any helper files under a folder of the same
+   name). It must declare the challenge's names (`GraphState.ClusterFromHexagonal.cost`, `protocol`, `out`, `convex`,
+   `size`, `correctness`), so it never imports another solution.
+2. Add a second `lean/comparator` check to the node with `solution` set to that module and a one-line `approach`;
+   dagtool names it `lean-2` (then `lean-3`, ...). Keep the same `config` and `facts`.
+3. List the new files in the node's `code:`.
+
+```yaml
+checks:
+- test: lean/comparator
+  params: {config: MBQCChallenges/ChallengeJsons/Universality/ClusterFromHexagonal.json, facts: [...]}
+- test: lean/comparator
+  params:
+    config: MBQCChallenges/ChallengeJsons/Universality/ClusterFromHexagonal.json
+    solution: MBQCDiscoveries.Universality.ClusterFromHexagonalProof2
+    approach: one line on how this proof differs
+    facts: ["∀ a b : ℕ, GraphState.ClusterFromHexagonal.cost a b = 4 * a * b"]
+```
+
+The comparator holds every proof to the identical frozen statement. The holes (`cost`, `protocol`, `out`) may be
+filled differently, so a second proof can be a different construction; the `facts` keep its `cost` at 4ab. The site
+lists each proof under the theorem, with its file and whether it passes.
+
 ## Adding a theorem
 
 Add its spec to `MBQCSpec/`, its frozen statement and configuration to `MBQCChallenges/`, and its proof to

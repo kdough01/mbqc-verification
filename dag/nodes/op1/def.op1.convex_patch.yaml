@@ -18,10 +18,14 @@ statement: |
 description: |
   Lean: GraphState.pt, GraphState.point, GraphState.ConvexPatch (Mathlib's convexHull ℝ). This is the area convention behind the published 16 sites per qubit (Van den Nest, Dür, Miyake, Briegel, NJP 9, 204 (2007), Sec. 7, p. 32). Whether any convex patch is a fair comparison, rather than a fixed rhombus, is checklist item 2.5 and is part of reviewing the theorem.
 code:
+- formal/MBQCSpec/GraphState.lean
 - formal/MBQCSpec/LatticePatch.lean
 depends_on:
 - node: def.op1.hexagonal_lattice
   kind: uses
+checks:
+- test: differential/formal_coordinates
+  params: {radius: 4, patches: 200}
 tags:
 - op1
 - formal

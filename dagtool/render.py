@@ -138,12 +138,37 @@ def node_method(node) -> str | None:
     return None
 
 
-def lean_proofs(node, status) -> dict:
-    """How many Lean proofs the node records (its lean_decl, then each lean_proof check) and how many pass now."""
+def comparator_proofs(node, root) -> list[dict]:
+    """Each lean/comparator check is one proof of the node's frozen statement: its solution module (the check's
+    `solution`, else the configuration's), how it goes (`approach`) and the module's file."""
+    import json
+    from pathlib import Path
+    out = []
+    for c in node.checks:
+        if c.test != "lean/comparator":
+            continue
+        project = c.params.get("project", "formal")
+        module = c.params.get("solution")
+        if not module:
+            try:
+                cfg = json.loads((Path(root) / project / c.params["config"]).read_text(encoding="utf-8"))
+                module = cfg.get("solution_module")
+            except (OSError, ValueError, KeyError):
+                module = None
+        rel = Path(project, *module.split(".")).with_suffix(".lean") if module else None
+        out.append({"index": len(out) + 1, "decl": module, "check": c.name, "approach": c.params.get("approach"),
+                    "file": rel.as_posix() if rel is not None and (Path(root) / rel).exists() else None})
+    return out
+
+
+def lean_proofs(node, status, root=None) -> dict:
+    """How many Lean proofs the node records (its lean_decl, then each lean_proof check; or one per lean/comparator
+    check) and how many pass now."""
     from .proposals import proofs_of
     ev = {e.name: e for e in status.evidence}
     rows = []
-    for p in proofs_of(node):
+    proofs = proofs_of(node) or (comparator_proofs(node, root) if root is not None else [])
+    for p in proofs:
         e = ev.get(p["check"])
         rows.append({**p, "outcome": e.outcome if e else "not_run", "fresh": bool(e and e.fresh),
                      "summary": e.summary if e else "not run yet"})
@@ -216,7 +241,7 @@ def build_data(dag: Dag, circuits: bool = True) -> dict:
             "path": n.path.relative_to(dag.root).as_posix(), "x": x, "y": y, "col": c,
             "paper": n.raw.get("paper"), "bound": bound_view(dag, n),
             "checks": [{"test": ck.test, "kind": ck.kind, "name": ck.name} for ck in n.checks],
-            "proofs": lean_proofs(n, s),
+            "proofs": lean_proofs(n, s, dag.root),
             "verdict": verdict(dag, i, st),
             "status": {
                 "truth": s.display_truth, "own_truth": s.own_truth, "domain": s.own_domain,

@@ -1,0 +1,91 @@
+{
+ "input_hash": "5b78baaca47c9d6e",
+ "inputs": {
+  "check_code": {
+   "checks/_shared/lean.py": "2a2901de98a2fcc7261dd2d3cfeb4e6ad73014ebedc11bfa22ec700c91448fc1",
+   "checks/differential/_formal_eval.py": "74375d7a7bdc5d31ae7c674ee49a0d85a1715256d0bd23c0a7bb4c82e41e391f",
+   "checks/differential/formal_realizes.py": "f7d7ef56730699beaa92feffddac43603d0af5175d30a06dfcf1f326e24ed501"
+  },
+  "check_params": "5e00e41fd0310827",
+  "code": {
+   "formal/MBQCSpec/GraphState.lean": "2e5847eadaf4602059046ad86f412a4cb9e62565480add42660d13b3e2f363de"
+  },
+  "definitions": {
+   "def.graph_state": "49d988a8e94f1186",
+   "def.op1.graph_rules": "b7a511ffa06e18e1"
+  },
+  "lean_packages": "d4c5afb0cf89b07805e3494fa7f0c71fda1339f1dfbd9c6ba3da4523a8a7f160",
+  "lean_sources": "a3155dbf47a14f56845f0dadeeefeadc9584c9d3444a9ae909d7fe013ffc229d",
+  "lean_toolchain": "d24fed434d3b13adfaab57724a0a7f270ea8bf1c818b5ae5cf25cbce24dd685c",
+  "parents": {
+   "def.op1.graph_rules": "b7a511ffa06e18e1:180974e3"
+  },
+  "requirements": "a79e25868d2d4a93733dd6d224b84c7b8199b0584a086cee8522c5d2380bed46",
+  "statement": "6a6f0d3dfdb6ec3c"
+ },
+ "kind": "differential",
+ "name": "differential",
+ "node": "def.op1.realizes",
+ "params": {
+  "cases_per_kind": 30
+ },
+ "provenance": {
+  "commit": "d97b62b0492dffd877a3a8fce1715fc19ef7286a",
+  "dirty": true,
+  "finished": "2026-12-09T21:32:10+00:00",
+  "quick": false,
+  "seconds": 5.16,
+  "versions": {
+   "graphix": "0.4.1",
+   "numpy": "2.5.4",
+   "python": "3.13.18",
+   "qiskit": "2.5.0",
+   "scipy": "1.18.1",
+   "sympy": "1.14.0"
+  }
+ },
+ "result": {
+  "domain": null,
+  "evidence": {
+   "by_kind": {
+    "extra_alive": {
+     "cases": 30,
+     "true": 0
+    },
+    "extra_edge": {
+     "cases": 30,
+     "true": 0
+    },
+    "holds": {
+     "cases": 30,
+     "true": 30
+    },
+    "missing_edge": {
+     "cases": 30,
+     "true": 0
+    },
+    "missing_output": {
+     "cases": 30,
+     "true": 0
+    },
+    "permuted": {
+     "cases": 30,
+     "true": 11
+    },
+    "shared_output": {
+     "cases": 30,
+     "true": 0
+    }
+   },
+   "cases": 210,
+   "disagreements": [],
+   "seed": 0
+  },
+  "frontier": [],
+  "grants": null,
+  "outcome": "pass",
+  "seed": null,
+  "summary": "Lean's Realizes agrees with the three conditions on all 210 cases: 41 that hold and 169 that fail by a missing or extra edge, an extra or missing qubit, a shared output or a permuted output map"
+ },
+ "test": "differential/formal_realizes"
+}

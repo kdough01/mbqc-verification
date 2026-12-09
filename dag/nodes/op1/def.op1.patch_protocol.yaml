@@ -33,12 +33,16 @@ statement: |
 description: |
   Lean: GraphState.POp, GraphState.POp.step, GraphState.PatchProtocol, GraphState.PatchProtocol.run, GraphState.PatchProtocol.Produces.
 code:
+- formal/MBQCSpec/GraphState.lean
 - formal/MBQCSpec/LatticePatch.lean
 depends_on:
 - node: def.op1.hexagonal_lattice
   kind: uses
 - node: def.op1.realizes
   kind: uses
+checks:
+- test: differential/formal_patch_runs
+  params: {runs: 400}
 tags:
 - op1
 - formal

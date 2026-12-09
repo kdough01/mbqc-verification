@@ -15,6 +15,9 @@ description: |
   Lean: GraphState.grid. The universal resource the conversion must produce (Raussendorf–Briegel cluster state).
 code:
 - formal/MBQCSpec/GraphState.lean
+checks:
+- test: differential/formal_grid
+  params: {max_side: 7}
 tags:
 - op1
 - formal

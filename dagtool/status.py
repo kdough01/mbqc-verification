@@ -212,7 +212,10 @@ def compute(dag: Dag, evidence: dict | None = None, reviews: dict | None = None)
     from .lean_edges import extracted
     lean_parents: dict[str, list[Edge]] = {}
     for node_id, s in st.items():
-        rec = next((e.record for e in s.evidence if e.kind == "lean" and e.fresh and e.outcome == "pass"), None)
+        # only a check that reports what the proof reaches (lean/proof's node_deps) can confirm or deny edges;
+        # lean/comparator holds a separate project to a frozen statement and reports none
+        rec = next((e.record for e in s.evidence if e.kind == "lean" and e.fresh and e.outcome == "pass"
+                    and "node_deps" in e.record.get("result", {}).get("evidence", {})), None)
         if rec is None:
             continue
         lean_parents[node_id] = [Edge(src=p, dst=node_id, kind=k, declared=False)

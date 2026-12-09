@@ -12,4 +12,5 @@ Shared code: `_accuracy.py` (exact evolutions and errors), `_equal_accuracy.py` 
 | [`numerical/equal_accuracy`](equal_accuracy.py) | Which method needs the fewest vertices at the same accuracy ε. | Empirical on the cases listed. |
 | [`numerical/hamsim_accuracy`](hamsim_accuracy.py) | The repetitions the theory gives reach accuracy ε, checked against e^{-iHt}. | Empirical on the domain. |
 | [`numerical/trotter_circuit`](trotter_circuit.py) | The Trotter circuit implements the product formula it stands for. | Empirical on the cases listed. |
+| [`numerical/vdn2007_hexagonal`](vdn2007_hexagonal.py) | The published hexagonal-to-cluster construction, rebuilt from the paper, gives the a × b cluster state and costs 16 honeycomb sites per qubit in the bulk under the convex-patch count. | Empirical, on the sizes run. |
 <!-- tests:end -->

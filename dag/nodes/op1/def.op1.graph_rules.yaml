@@ -25,6 +25,9 @@ code:
 depends_on:
 - node: def.graph_state
   kind: uses
+checks:
+- test: differential/formal_graph_rules
+  params: {max_vertices: 5, random_graphs: 200}
 tags:
 - op1
 - formal

@@ -1,0 +1,57 @@
+{
+ "input_hash": "fc9de1ca4e35df8b",
+ "inputs": {
+  "check_code": {
+   "checks/_shared/graph_states.py": "ca0b36b19e86d36e20e417fa77654b28a1cbdf23ce0a311678756af0a2136ce0",
+   "checks/_shared/lean.py": "2a2901de98a2fcc7261dd2d3cfeb4e6ad73014ebedc11bfa22ec700c91448fc1",
+   "checks/differential/_formal_eval.py": "74375d7a7bdc5d31ae7c674ee49a0d85a1715256d0bd23c0a7bb4c82e41e391f",
+   "checks/differential/formal_grid.py": "6a559723edd057c5db2dca8830685028dccc3cdc8cbaacd9c3434fe0912d800b"
+  },
+  "check_params": "c5650bdf693a8462",
+  "code": {
+   "formal/MBQCSpec/GraphState.lean": "2e5847eadaf4602059046ad86f412a4cb9e62565480add42660d13b3e2f363de"
+  },
+  "definitions": {},
+  "lean_packages": "d4c5afb0cf89b07805e3494fa7f0c71fda1339f1dfbd9c6ba3da4523a8a7f160",
+  "lean_sources": "a3155dbf47a14f56845f0dadeeefeadc9584c9d3444a9ae909d7fe013ffc229d",
+  "lean_toolchain": "d24fed434d3b13adfaab57724a0a7f270ea8bf1c818b5ae5cf25cbce24dd685c",
+  "parents": {},
+  "requirements": "a79e25868d2d4a93733dd6d224b84c7b8199b0584a086cee8522c5d2380bed46",
+  "statement": "9e958dae77cfe7ca"
+ },
+ "kind": "differential",
+ "name": "differential",
+ "node": "def.op1.square_grid",
+ "params": {
+  "max_side": 7
+ },
+ "provenance": {
+  "commit": "d97b62b0492dffd877a3a8fce1715fc19ef7286a",
+  "dirty": true,
+  "finished": "2026-12-09T21:32:20+00:00",
+  "quick": false,
+  "seconds": 3.13,
+  "versions": {
+   "graphix": "0.4.1",
+   "numpy": "2.5.4",
+   "python": "3.13.18",
+   "qiskit": "2.5.0",
+   "scipy": "1.18.1",
+   "sympy": "1.14.0"
+  }
+ },
+ "result": {
+  "domain": null,
+  "evidence": {
+   "disagreements": [],
+   "max_side": 7,
+   "sizes": 49
+  },
+  "frontier": [],
+  "grants": null,
+  "outcome": "pass",
+  "seed": null,
+  "summary": "Lean's grid a b has exactly the edges of the a \u00d7 b square lattice for all 49 sizes with a, b \u2264 7"
+ },
+ "test": "differential/formal_grid"
+}
