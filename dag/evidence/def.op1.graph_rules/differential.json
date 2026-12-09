@@ -1,0 +1,70 @@
+{
+ "input_hash": "76edd751f8d144b4",
+ "inputs": {
+  "check_code": {
+   "checks/_shared/graph_states.py": "ca0b36b19e86d36e20e417fa77654b28a1cbdf23ce0a311678756af0a2136ce0",
+   "checks/_shared/lean.py": "2a2901de98a2fcc7261dd2d3cfeb4e6ad73014ebedc11bfa22ec700c91448fc1",
+   "checks/differential/_formal_eval.py": "51f29ee2e6df8b6dbd3137f5d18a83329d5c1b3469dc0118bb3f343026fc0bb5",
+   "checks/differential/formal_graph_rules.py": "0ba8e0f8b842e1c87e81cf509255ca5c57fd1499f605879c88ffd40f8402e0ed"
+  },
+  "check_params": "e15dadbc5dce496c",
+  "code": {
+   "formal/MBQCSpec/GraphState.lean": "2e5847eadaf4602059046ad86f412a4cb9e62565480add42660d13b3e2f363de"
+  },
+  "definitions": {
+   "def.graph_state": "49d988a8e94f1186"
+  },
+  "lean_packages": "d4c5afb0cf89b07805e3494fa7f0c71fda1339f1dfbd9c6ba3da4523a8a7f160",
+  "lean_sources": "a3155dbf47a14f56845f0dadeeefeadc9584c9d3444a9ae909d7fe013ffc229d",
+  "lean_toolchain": "d24fed434d3b13adfaab57724a0a7f270ea8bf1c818b5ae5cf25cbce24dd685c",
+  "parents": {
+   "def.graph_state": "49d988a8e94f1186:4f53cda1"
+  },
+  "requirements": "a79e25868d2d4a93733dd6d224b84c7b8199b0584a086cee8522c5d2380bed46",
+  "statement": "b7a511ffa06e18e1"
+ },
+ "kind": "differential",
+ "name": "differential",
+ "node": "def.op1.graph_rules",
+ "params": {
+  "max_vertices": 5,
+  "random_graphs": 200
+ },
+ "provenance": {
+  "commit": "39687811313bcc5987ebe106d64f1da85579bd04",
+  "dirty": false,
+  "finished": "2026-12-09T20:24:08+00:00",
+  "quick": false,
+  "seconds": 18.77,
+  "versions": {
+   "graphix": "0.4.1",
+   "numpy": "2.5.4",
+   "python": "3.13.18",
+   "qiskit": "2.5.0",
+   "scipy": "1.18.1",
+   "sympy": "1.14.0"
+  }
+ },
+ "result": {
+  "domain": null,
+  "evidence": {
+   "cases": 6817,
+   "disagreements": [],
+   "graphs": 1300,
+   "max_vertices": 5,
+   "missing": [],
+   "outcomes_per_measurement": [
+    0,
+    1
+   ],
+   "random_graphs": 200,
+   "seed": 0
+  },
+  "frontier": [],
+  "grants": null,
+  "outcome": "pass",
+  "seed": null,
+  "summary": "Lean's lc and remove match the simulated local Clifford and Pauli-Z measurement on 6,817 cases: every graph on up to 5 vertices and 200 random graphs on 6-8 vertices, every vertex; lc exactly, remove up to Pauli corrections for both outcomes"
+ },
+ "test": "differential/formal_graph_rules"
+}

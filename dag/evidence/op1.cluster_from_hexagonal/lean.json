@@ -1,10 +1,10 @@
 {
- "input_hash": "237191565b870115",
+ "input_hash": "30a50084425da36a",
  "inputs": {
   "check_code": {
    "checks/_shared/lean.py": "2a2901de98a2fcc7261dd2d3cfeb4e6ad73014ebedc11bfa22ec700c91448fc1",
-   "checks/lean/_formal.py": "ee0742101ec2d85e7e3609beb46df91d1d8aaef3dff985f15d154cde87054716",
-   "checks/lean/comparator.py": "e4b8c8b51ddb74de0bb6b4af1a41c6991fd28a82243114936ffab82424b22122"
+   "checks/lean/_formal.py": "5212cc99d3c4d4aadc15f8d255ce49c10723cdb61ea570b9b30450d5cbc03c83",
+   "checks/lean/comparator.py": "1691974927522f9e2d6a52eb819e3c0e8a5853927cbfce4b06f4c736647990e1"
   },
   "check_params": "27a0aaa9baa2297b",
   "code": {
@@ -38,9 +38,9 @@
   "lean_sources": "a3155dbf47a14f56845f0dadeeefeadc9584c9d3444a9ae909d7fe013ffc229d",
   "lean_toolchain": "d24fed434d3b13adfaab57724a0a7f270ea8bf1c818b5ae5cf25cbce24dd685c",
   "parents": {
-   "def.op1.convex_patch": "2e4ae47218cae0fc:4f53cda1",
-   "def.op1.patch_protocol": "1292b99d06a1bb9c:4f53cda1",
-   "def.op1.square_grid": "9e958dae77cfe7ca:4f53cda1"
+   "def.op1.convex_patch": "2e4ae47218cae0fc:920ff3ed",
+   "def.op1.patch_protocol": "1292b99d06a1bb9c:22806b9b",
+   "def.op1.square_grid": "9e958dae77cfe7ca:6b0a6db8"
   },
   "requirements": "a79e25868d2d4a93733dd6d224b84c7b8199b0584a086cee8522c5d2380bed46",
   "statement": "8a9778ed545f7f88"
@@ -55,11 +55,11 @@
   ]
  },
  "provenance": {
-  "commit": "13dc2b2cbde2b4312e3d4d2ff5785aac64b3f50c",
+  "commit": "39687811313bcc5987ebe106d64f1da85579bd04",
   "dirty": false,
-  "finished": "2026-12-08T22:05:07+00:00",
+  "finished": "2026-12-09T20:24:52+00:00",
   "quick": false,
-  "seconds": 172.01,
+  "seconds": 26.33,
   "versions": {
    "graphix": "0.4.1",
    "numpy": "2.5.4",
@@ -72,6 +72,7 @@
  "result": {
   "domain": "all values in the statement",
   "evidence": {
+   "approach": null,
    "axioms": {
     "GraphState.ClusterFromHexagonal.convex": [
      "Classical.choice",
@@ -108,6 +109,7 @@
    },
    "project": "formal",
    "sandboxed": true,
+   "solution_file": "formal/MBQCDiscoveries/Universality/ClusterFromHexagonal.lean",
    "solution_module": "MBQCDiscoveries.Universality.ClusterFromHexagonal",
    "theorems": [
     "GraphState.ClusterFromHexagonal.convex",

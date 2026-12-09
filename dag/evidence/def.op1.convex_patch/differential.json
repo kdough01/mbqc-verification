@@ -1,0 +1,79 @@
+{
+ "input_hash": "0eca2287f28be208",
+ "inputs": {
+  "check_code": {
+   "checks/_shared/graph_states.py": "ca0b36b19e86d36e20e417fa77654b28a1cbdf23ce0a311678756af0a2136ce0",
+   "checks/_shared/lean.py": "2a2901de98a2fcc7261dd2d3cfeb4e6ad73014ebedc11bfa22ec700c91448fc1",
+   "checks/differential/_formal_eval.py": "51f29ee2e6df8b6dbd3137f5d18a83329d5c1b3469dc0118bb3f343026fc0bb5",
+   "checks/differential/formal_coordinates.py": "19e2bd7b1756cce7ecbeb056d4b89e6d7928f57e1e11656893930ea7e19b20ce"
+  },
+  "check_params": "48b69a8d885eb411",
+  "code": {
+   "formal/MBQCSpec/GraphState.lean": "2e5847eadaf4602059046ad86f412a4cb9e62565480add42660d13b3e2f363de",
+   "formal/MBQCSpec/LatticePatch.lean": "51320176b096229e8e9772bf86f6e48354d114192def59c8a6d83710708a5889"
+  },
+  "definitions": {
+   "def.graph_state": "49d988a8e94f1186",
+   "def.op1.graph_rules": "b7a511ffa06e18e1",
+   "def.op1.hexagonal_lattice": "abc9966774f74d0a"
+  },
+  "lean_packages": "d4c5afb0cf89b07805e3494fa7f0c71fda1339f1dfbd9c6ba3da4523a8a7f160",
+  "lean_sources": "a3155dbf47a14f56845f0dadeeefeadc9584c9d3444a9ae909d7fe013ffc229d",
+  "lean_toolchain": "d24fed434d3b13adfaab57724a0a7f270ea8bf1c818b5ae5cf25cbce24dd685c",
+  "parents": {
+   "def.op1.hexagonal_lattice": "abc9966774f74d0a:ba7baa6f"
+  },
+  "requirements": "a79e25868d2d4a93733dd6d224b84c7b8199b0584a086cee8522c5d2380bed46",
+  "statement": "2e4ae47218cae0fc"
+ },
+ "kind": "differential",
+ "name": "differential",
+ "node": "def.op1.convex_patch",
+ "params": {
+  "patches": 200,
+  "radius": 4
+ },
+ "provenance": {
+  "commit": "39687811313bcc5987ebe106d64f1da85579bd04",
+  "dirty": false,
+  "finished": "2026-12-09T20:24:11+00:00",
+  "quick": false,
+  "seconds": 0.23,
+  "versions": {
+   "graphix": "0.4.1",
+   "numpy": "2.5.4",
+   "python": "3.13.18",
+   "qiskit": "2.5.0",
+   "scipy": "1.18.1",
+   "sympy": "1.14.0"
+  }
+ },
+ "result": {
+  "domain": null,
+  "evidence": {
+   "determinant": 10.392304845413266,
+   "disagreements": [],
+   "map_x": [
+    3.0000000000000004,
+    -1.7320508075688774,
+    0.0
+   ],
+   "map_y": [
+    0.0,
+    3.464101615137755,
+    0.0
+   ],
+   "max_residual": 3.552713678800501e-15,
+   "patches": 200,
+   "radius": 4,
+   "seed": 0,
+   "sites": 162
+  },
+  "frontier": [],
+  "grants": null,
+  "outcome": "pass",
+  "seed": null,
+  "summary": "Lean's pt is an invertible affine image of the honeycomb's Euclidean positions on all 162 sites of the window (determinant 10.392), and on 200 random patches the convex hulls in the two coordinate systems contain the same sites"
+ },
+ "test": "differential/formal_coordinates"
+}

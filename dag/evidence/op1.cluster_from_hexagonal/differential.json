@@ -1,0 +1,311 @@
+{
+ "input_hash": "4350dbd982bf4809",
+ "inputs": {
+  "check_code": {
+   "checks/_shared/graph_states.py": "ca0b36b19e86d36e20e417fa77654b28a1cbdf23ce0a311678756af0a2136ce0",
+   "checks/_shared/lean.py": "2a2901de98a2fcc7261dd2d3cfeb4e6ad73014ebedc11bfa22ec700c91448fc1",
+   "checks/differential/_formal_eval.py": "51f29ee2e6df8b6dbd3137f5d18a83329d5c1b3469dc0118bb3f343026fc0bb5",
+   "checks/differential/formal_protocol.py": "b0901ec0a3acc6dca724a235e8d9dbdbae4be22c47538cd842c57e7598781a81"
+  },
+  "check_params": "9ab087a44e028fcd",
+  "code": {
+   "formal/MBQCChallenges.lean": "0557825e5586489fc9f0fc28e4a21a3a57ed580b3cc4b381fba1606e836ca7b0",
+   "formal/MBQCChallenges/ChallengeJsons/Universality/ClusterFromHexagonal.json": "a59c71685faad054034bdbf46d6a96768e761f13cef3fd0e5fc31e91e45c333b",
+   "formal/MBQCChallenges/Universality/ClusterFromHexagonal.lean": "d547ff688a72be6e0db43af75a513b5172edbd7b4b04f0c36d507443af1bc316",
+   "formal/MBQCDiscoveries/Universality/ClusterFromHexagonal.lean": "fb21eb4e1e200b4e10c9bd42623b785fe6211976c1bd290feb17fbe91e03c917",
+   "formal/MBQCDiscoveries/Universality/ClusterFromHexagonal/Solution/HexChain.lean": "765a3196d8b4cb51a94f6a2ff363587ee0be14a35debac0a99bcad6306bb10b8",
+   "formal/MBQCDiscoveries/Universality/ClusterFromHexagonal/Solution/HexFinal.lean": "0227f822faed2d1e9cf65b3dd5ec45fe9e830d3b0476d84e11f42b444fbd233c",
+   "formal/MBQCDiscoveries/Universality/ClusterFromHexagonal/Solution/HexGraph.lean": "0a7a6c3a49599f7520a70534ef1fdd8959c98a2664eb52757420afd92dcd82fa",
+   "formal/MBQCDiscoveries/Universality/ClusterFromHexagonal/Solution/HexPatch.lean": "328ac2ca6d513e022df49608d49248c5215ef3a0d42eeb4258abcdf779e26271",
+   "formal/MBQCDiscoveries/Universality/ClusterFromHexagonal/Solution/HexStep.lean": "53fc19e3cdeb9bfbcd9af75a6896bd94987c338b7e572eef775a211cbb63f620",
+   "formal/MBQCDiscoveries/Universality/ClusterFromHexagonal/Solution/HexSweep.lean": "dfe422364d8e9f39ad641a363f3415827898be5d5bd99bfff6cce9380bdbff44",
+   "formal/MBQCSpec.lean": "ace4c3c3e304360983ff08e27a364fd399fbac27dc7f76e5b7aae872fadab2eb",
+   "formal/MBQCSpec/GraphState.lean": "2e5847eadaf4602059046ad86f412a4cb9e62565480add42660d13b3e2f363de",
+   "formal/MBQCSpec/LatticePatch.lean": "51320176b096229e8e9772bf86f6e48354d114192def59c8a6d83710708a5889",
+   "formal/lake-manifest.json": "bd9685077e1761ca17f8ec0fca8977585916906e326d6e6e7be350ba130e3fee",
+   "formal/lakefile.toml": "1b500248855a7ccd5536be997f47ca4bd9b62a3aaffc71b32fcae50519619e40",
+   "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "definitions": {
+   "def.graph_state": "49d988a8e94f1186",
+   "def.op1.convex_patch": "2e4ae47218cae0fc",
+   "def.op1.graph_rules": "b7a511ffa06e18e1",
+   "def.op1.hexagonal_lattice": "abc9966774f74d0a",
+   "def.op1.patch_protocol": "1292b99d06a1bb9c",
+   "def.op1.realizes": "6a6f0d3dfdb6ec3c",
+   "def.op1.square_grid": "9e958dae77cfe7ca"
+  },
+  "lean_packages": "d4c5afb0cf89b07805e3494fa7f0c71fda1339f1dfbd9c6ba3da4523a8a7f160",
+  "lean_sources": "a3155dbf47a14f56845f0dadeeefeadc9584c9d3444a9ae909d7fe013ffc229d",
+  "lean_toolchain": "d24fed434d3b13adfaab57724a0a7f270ea8bf1c818b5ae5cf25cbce24dd685c",
+  "parents": {
+   "def.op1.convex_patch": "2e4ae47218cae0fc:920ff3ed",
+   "def.op1.patch_protocol": "1292b99d06a1bb9c:22806b9b",
+   "def.op1.square_grid": "9e958dae77cfe7ca:6b0a6db8"
+  },
+  "requirements": "a79e25868d2d4a93733dd6d224b84c7b8199b0584a086cee8522c5d2380bed46",
+  "statement": "8a9778ed545f7f88"
+ },
+ "kind": "differential",
+ "name": "differential",
+ "node": "op1.cluster_from_hexagonal",
+ "params": {
+  "lean_run_max": 9,
+  "max_side": 5
+ },
+ "provenance": {
+  "commit": "39687811313bcc5987ebe106d64f1da85579bd04",
+  "dirty": true,
+  "finished": "2026-12-09T20:25:08+00:00",
+  "quick": false,
+  "seconds": 16.44,
+  "versions": {
+   "graphix": "0.4.1",
+   "numpy": "2.5.4",
+   "python": "3.13.18",
+   "qiskit": "2.5.0",
+   "scipy": "1.18.1",
+   "sympy": "1.14.0"
+  }
+ },
+ "result": {
+  "domain": null,
+  "evidence": {
+   "branches": [
+    "all outcomes 0",
+    "all outcomes 1",
+    "random outcomes"
+   ],
+   "failures": [],
+   "lean_direct_runs": 3,
+   "lean_runs": 15,
+   "seed": 0,
+   "sizes": [
+    {
+     "a": 1,
+     "b": 1,
+     "lean_direct_run": true,
+     "lean_run": true,
+     "ok": true,
+     "operations": 7,
+     "sites": 4,
+     "sites_in_hull": 4
+    },
+    {
+     "a": 1,
+     "b": 2,
+     "lean_direct_run": true,
+     "lean_run": true,
+     "ok": true,
+     "operations": 14,
+     "sites": 8,
+     "sites_in_hull": 8
+    },
+    {
+     "a": 1,
+     "b": 3,
+     "lean_run": true,
+     "ok": true,
+     "operations": 21,
+     "sites": 12,
+     "sites_in_hull": 12
+    },
+    {
+     "a": 1,
+     "b": 4,
+     "lean_run": true,
+     "ok": true,
+     "operations": 28,
+     "sites": 16,
+     "sites_in_hull": 16
+    },
+    {
+     "a": 1,
+     "b": 5,
+     "lean_run": true,
+     "ok": true,
+     "operations": 35,
+     "sites": 20,
+     "sites_in_hull": 20
+    },
+    {
+     "a": 2,
+     "b": 1,
+     "lean_direct_run": true,
+     "lean_run": true,
+     "ok": true,
+     "operations": 14,
+     "sites": 8,
+     "sites_in_hull": 8
+    },
+    {
+     "a": 2,
+     "b": 2,
+     "lean_run": true,
+     "ok": true,
+     "operations": 28,
+     "sites": 16,
+     "sites_in_hull": 16
+    },
+    {
+     "a": 2,
+     "b": 3,
+     "lean_run": true,
+     "ok": true,
+     "operations": 42,
+     "sites": 24,
+     "sites_in_hull": 24
+    },
+    {
+     "a": 2,
+     "b": 4,
+     "lean_run": true,
+     "ok": true,
+     "operations": 56,
+     "sites": 32,
+     "sites_in_hull": 32
+    },
+    {
+     "a": 2,
+     "b": 5,
+     "ok": true,
+     "operations": 70,
+     "sites": 40,
+     "sites_in_hull": 40
+    },
+    {
+     "a": 3,
+     "b": 1,
+     "lean_run": true,
+     "ok": true,
+     "operations": 21,
+     "sites": 12,
+     "sites_in_hull": 12
+    },
+    {
+     "a": 3,
+     "b": 2,
+     "lean_run": true,
+     "ok": true,
+     "operations": 42,
+     "sites": 24,
+     "sites_in_hull": 24
+    },
+    {
+     "a": 3,
+     "b": 3,
+     "lean_run": true,
+     "ok": true,
+     "operations": 63,
+     "sites": 36,
+     "sites_in_hull": 36
+    },
+    {
+     "a": 3,
+     "b": 4,
+     "ok": true,
+     "operations": 84,
+     "sites": 48,
+     "sites_in_hull": 48
+    },
+    {
+     "a": 3,
+     "b": 5,
+     "ok": true,
+     "operations": 105,
+     "sites": 60,
+     "sites_in_hull": 60
+    },
+    {
+     "a": 4,
+     "b": 1,
+     "lean_run": true,
+     "ok": true,
+     "operations": 28,
+     "sites": 16,
+     "sites_in_hull": 16
+    },
+    {
+     "a": 4,
+     "b": 2,
+     "lean_run": true,
+     "ok": true,
+     "operations": 56,
+     "sites": 32,
+     "sites_in_hull": 32
+    },
+    {
+     "a": 4,
+     "b": 3,
+     "ok": true,
+     "operations": 84,
+     "sites": 48,
+     "sites_in_hull": 48
+    },
+    {
+     "a": 4,
+     "b": 4,
+     "ok": true,
+     "operations": 112,
+     "sites": 64,
+     "sites_in_hull": 64
+    },
+    {
+     "a": 4,
+     "b": 5,
+     "ok": true,
+     "operations": 140,
+     "sites": 80,
+     "sites_in_hull": 80
+    },
+    {
+     "a": 5,
+     "b": 1,
+     "lean_run": true,
+     "ok": true,
+     "operations": 35,
+     "sites": 20,
+     "sites_in_hull": 20
+    },
+    {
+     "a": 5,
+     "b": 2,
+     "ok": true,
+     "operations": 70,
+     "sites": 40,
+     "sites_in_hull": 40
+    },
+    {
+     "a": 5,
+     "b": 3,
+     "ok": true,
+     "operations": 105,
+     "sites": 60,
+     "sites_in_hull": 60
+    },
+    {
+     "a": 5,
+     "b": 4,
+     "ok": true,
+     "operations": 140,
+     "sites": 80,
+     "sites_in_hull": 80
+    },
+    {
+     "a": 5,
+     "b": 5,
+     "ok": true,
+     "operations": 175,
+     "sites": 100,
+     "sites_in_hull": 100
+    }
+   ]
+  },
+  "frontier": [],
+  "grants": null,
+  "outcome": "pass",
+  "seed": null,
+  "summary": "For all 25 sizes with a, b \u2264 5, the protocol's operations, simulated as local Cliffords and Z measurements (all outcomes 0, all 1, random), leave exactly the a \u00d7 b cluster state on the outputs up to Pauli corrections; each patch has exactly 4ab sites and every honeycomb site in its convex hull; Lean's own run agrees for the 15 sizes with a\u00b7b \u2264 9"
+ },
+ "test": "differential/formal_protocol"
+}
